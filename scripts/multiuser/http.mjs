@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {Authentication} from './auth.mjs';
 import {error, digest} from './core.mjs';
 import {evidenceDataset} from '../workspace-projects-core.mjs';
-import {legacyNetworkCanvas} from './legacy-canvas.mjs';
+import {legacyNetworkCanvas,completeLegacySnapshot} from './legacy-canvas.mjs';
 import {readDisplayMetadata} from './display-metadata.mjs';
 import {snapshotBrowsePayload} from './snapshot-browse.mjs';
 import {SnapshotPartsCache} from './snapshot-parts.mjs';
@@ -192,7 +192,7 @@ export function createMultiuserServer({store,files,computations,config,authentic
      const snapshot=analysis.view_state?.snapshot,corpus=analysis.corpus_id?await store.legacy.get('corpora',analysis.corpus_id):null;
      if(corpus&&corpus.project_id!==analysis.project_id)throw error('The saved finding corpus belongs to a different project.',409);
      if(!snapshot){await deliver({analysis,legacy:true,...legacyNetworkCanvas(analysis,corpus)});return;}
-     const displaySnapshot=await readDisplayMetadata(store,files,user.id,analysis,snapshot);
+     const displaySnapshot=completeLegacySnapshot(analysis,await readDisplayMetadata(store,files,user.id,analysis,snapshot));
      await deliver({analysis,legacy:true,snapshot:displaySnapshot,packet:corpus?{projectId:analysis.project_id,corpusId:corpus.id,graph:snapshot.reference?.graph||snapshot.graph,evidence:evidenceDataset(corpus.works,corpus.id,{},[],false)}:null});return;
     }
     if(route==='/map'&&request.method==='POST'){const input=await body(request);send(response,202,await computations.analysis(user.id,input.projectId,input.evidenceId,input.settings||input,!!input.force));return;}
