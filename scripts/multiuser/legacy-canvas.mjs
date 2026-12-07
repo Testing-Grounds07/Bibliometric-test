@@ -36,7 +36,10 @@ export function legacyNetworkCanvas(analysis,corpus=null){
  const embedded=new Map((Array.isArray(analysis.corpus)?analysis.corpus:[]).filter(work=>work&&typeof work.id==='string').map(work=>[work.id,work]));
  const nodes=sourceNodes.map((node,index)=>{
   const meta=analysis.cited_works?.[node.id]||embedded.get(node.id),title=node.title||meta?.display_name||node.label||String(node.id),cluster=node.isolated===true?0:explicit?node.cluster:colors.get(node.community)||0;
-  return {...node,key:node.key??node.id,title,label:node.label||title,cluster,citations:node.citations??node.occurrence??0,degree:node.degree??degree.get(node.id),articles:[...articles.get(node.id)],variants:node.variants||[],rules:node.rules||[],year:node.year??meta?.publication_year??null,x:finite(node.x)?node.x:Math.cos(index*2.399963229728653)*Math.sqrt(index+1)*32,y:finite(node.y)?node.y:Math.sin(index*2.399963229728653)*Math.sqrt(index+1)*32};
+  const shown={...node,key:node.key??node.id,title,label:node.label||title,cluster,citations:node.citations??node.occurrence??0,degree:node.degree??degree.get(node.id),articles:[...articles.get(node.id)],variants:node.variants||[],rules:node.rules||[],year:node.year??meta?.publication_year??null,x:finite(node.x)?node.x:Math.cos(index*2.399963229728653)*Math.sqrt(index+1)*32,y:finite(node.y)?node.y:Math.sin(index*2.399963229728653)*Math.sqrt(index+1)*32};
+  // Frozen-result display (studyDisplay) inspects the exact recorded node and community.
+  if(legacyMethod!=='co_citation')Object.assign(shown,{engineNode:structuredClone(node),engineCommunity:node.isolated===true?null:node.community??null});
+  return shown;
  });
  const aliases=new Map();for(const id of ids){const key=workKey(id);if(key)aliases.set(key,aliases.has(key)?null:id);}
  const memberId=id=>ids.has(id)?id:aliases.get(workKey(id));
@@ -47,6 +50,15 @@ export function legacyNetworkCanvas(analysis,corpus=null){
  const order=network.order??parameters.order??(network.representation==='pairwise'||plainPairwise?2:'all'),maximumOrder=network.maximumOrder??network.maximum_included_order??parameters.maximum_included_order??2;
  const {edges:originalEdges,auto_cpm:originalAuto,...recordedGraph}=network;
  const graph={...recordedGraph,method:'cocitation',legacyMethod,nodes,links,bundles,order,maximumOrder,threshold:network.threshold??parameters.minimum_reference_occurrence,minimumSupport:network.minimumSupport??parameters.minimum_support,resolution:network.resolution??network.clustering?.resolution??parameters.clustering?.resolution,clustering:structuredClone(network.clustering||parameters.clustering||{}),autoCPM:network.autoCPM??network.auto_cpm??parameters.auto_cpm_audit,sourceCorpusId:corpusId,externalCorpus:true,networkModel:network.networkModel||(network.representation?.includes('projection')||order===2?'pairwise':'higher-order'),stats:{...network.stats,nodes:nodes.length,edges:links.length,clusters:new Set(nodes.map(n=>n.cluster).filter(Boolean)).size,isolated_nodes:nodes.filter(n=>!degree.get(n.id)).length},appliedSettings:{settings:{label:'Exact retained historical analysis; display adaptation only.'},validated:false},legacyCanvas:{version:1,layout:'retained coordinates where available; otherwise deterministic display spiral',refitted:false,unavailableBundles:rawBundles.length-bundles.length,sourceEvidenceAvailable:!!corpus}};
+ // Coupling and direct citation have no co-citation evidence panels; show them as frozen results
+ // under their own method so no co-citation wording or empty "supporting articles" appears.
+ if(legacyMethod!=='co_citation'){
+  const coupling=legacyMethod==='bibliographic_coupling',normalization=network.normalization||parameters.normalization||'see recorded settings';
+  graph.studyDisplay={title:coupling?'Bibliographic coupling':'Direct citation',node:coupling?'source article':'article',plural:coupling?'source articles':'articles',size:'Recorded occurrence',group:'Cluster',edge:coupling?'shared references':'citation links',lineMetric:coupling?'shared references':'citation links',clustered:true,uniformSize:false,
+   explanation:coupling?'Source articles are joined when their reference lists share references.':'Articles are joined when one cites the other. Citation direction is not drawn.',
+   weight:'Line strength is the exact saved analytical weight (normalization: '+normalization+'); raw support is the recorded '+(coupling?'number of shared references':'citation count')+'.',
+   caveat:'This is a display of a frozen historical result. Layout distance is not a measured similarity; isolated items remain unassigned.'};
+ }
  const snapshot={graph,evidenceCorpusId:corpusId,...legacyDisplay(analysis,graph,{sourceEvidence:!!corpus,unavailableBundles:rawBundles.length-bundles.length})};
  return {snapshot,packet:{projectId:analysis.project_id,corpusId,graph,evidence:evidenceDataset(corpus?.works||[],corpusId,{},[],false),legacyCanvas:graph.legacyCanvas}};
 }

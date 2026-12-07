@@ -78,11 +78,14 @@ test('legacy coupling and direct-citation networks open on the display canvas un
   assert.equal(JSON.stringify([record,corpus]),before);
   assert.equal(restored.graph.legacyMethod,method);assert.equal(restored.texts.methodTitle,title);assert.equal(restored.texts.nodeColumn,node);
   assert.deepEqual(restored.graph.nodes.map(n=>[n.id,n.cluster]),record.network.nodes.map((n,i)=>[n.id,[1,2,0][i]]));
+  assert.equal(restored.graph.studyDisplay.plural,method==='direct_citation'?'articles':'source articles');assert.equal(restored.graph.studyDisplay.size,'Recorded occurrence');
+  assert.deepEqual(restored.graph.nodes.map(n=>[n.engineNode,n.engineCommunity]),record.network.nodes.map(n=>[n,n.isolated?null:n.community]));
   assert.equal(restored.graph.nodes[0].label,'Embedded title');assert.equal(restored.graph.nodes[0].year,2001);
   // Citing-source attribution is co-citation only: nodes keep just their recorded edge evidence.
   assert.deepEqual(restored.graph.nodes[0].articles,['https://openalex.org/W90']);assert.deepEqual(restored.graph.nodes[2].articles,[]);
  }
  // Early trial networks record no order, representation or combined scores: they are pairwise.
+ assert.equal(legacyNetworkCanvas(legacyFixture()).snapshot.graph.studyDisplay,undefined);assert.equal('engineNode' in legacyNetworkCanvas(legacyFixture()).snapshot.graph.nodes[0],false);
  const trial=legacyFixture();trial.parameters={};delete trial.network.representation;delete trial.network.edges[0].combined_score;
  assert.equal(legacyNetworkCanvas(trial).snapshot.graph.order,2);assert.equal(legacyNetworkCanvas(legacyFixture()).snapshot.graph.order,'all');
  const other=legacyFixture();other.network.method='collaboration';assert.throws(()=>legacyNetworkCanvas(other),/method-specific canvas adapter/);
