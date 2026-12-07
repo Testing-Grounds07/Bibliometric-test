@@ -1,0 +1,575 @@
+[
+  {
+    "cluster": 0,
+    "size": 10,
+    "linked": 10,
+    "members": [
+      {
+        "id": "W2800597722",
+        "title": "Organizational Communication Design Logics: A Theory of Communicative Intervention and Collective Communication Design",
+        "year": 2018,
+        "strength": 0.4485525018122477,
+        "degree": 7,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W3046787538",
+        "title": "Addressing Organizational Cultural Conflicts in Engineering with Design Thinking",
+        "year": 2020,
+        "strength": 0.44277547301433384,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2079501173",
+        "title": "Becoming More Reflective about the Role of Design in Communication",
+        "year": 2014,
+        "strength": 0.30056654692157925,
+        "degree": 4,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2009611417",
+        "title": "Designing Communication Process for the Design of an Idea Zone at a Science Center",
+        "year": 2014,
+        "strength": 0.21984953984706657,
+        "degree": 5,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2014806649",
+        "title": "Communication as Design",
+        "year": 2007,
+        "strength": 0.19645605518853898,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2131764468",
+        "title": "Crafting Supportive Communication Online: A Communication Design Analysis of Conflict in an Online Support Group",
+        "year": 2010,
+        "strength": 0.13095238095238093,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W3039787196",
+        "title": "What You Need to Succeed: Examining Culture and Capital in Biomedical Engineering Undergraduate Education",
+        "year": 2020,
+        "strength": 0.12309149097933272,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2806770854",
+        "title": "An Integrative Methodology for Organizational Oppositions: Aligning Grounded Theory and Discourse Analysis",
+        "year": 2018,
+        "strength": 0.08199180458614412,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2036050124",
+        "title": "Enhancing Communication Interventions and Evaluations through Communication Design",
+        "year": 2013,
+        "strength": 0.04564354645876384,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2538824855",
+        "title": "Revitalizing Conflict Research with a Communication Perspective: Celebrating and Learning from Linda Putnam's Contributions to the Study of Conflict",
+        "year": 2016,
+        "strength": 0.019801980198019802,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 1,
+    "size": 8,
+    "linked": 8,
+    "members": [
+      {
+        "id": "W2083310192",
+        "title": "Doing gender in engineering workplace cultures. I. Observations from the field",
+        "year": 2009,
+        "strength": 0.536787832177537,
+        "degree": 4,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2030874059",
+        "title": "Student Engineers and Engineer Identity: Campus Engineer Identities as Figured World",
+        "year": 2006,
+        "strength": 0.4974082121301836,
+        "degree": 5,
+        "focal_reference": true,
+        "abstract_available": false
+      },
+      {
+        "id": "W2019006480",
+        "title": "Doing gender in engineering workplace cultures. II. Gender in/authenticity and the in/visibility paradox",
+        "year": 2009,
+        "strength": 0.45796122750751594,
+        "degree": 3,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2083566771",
+        "title": "Mapping the Cultural Landscape in Engineering Education",
+        "year": 2010,
+        "strength": 0.36307309427662604,
+        "degree": 6,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2647500623",
+        "title": "Cultures Within Cultures: Welcoming Or Unwelcoming For Women?",
+        "year": 2020,
+        "strength": 0.3561216581184647,
+        "degree": 3,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2744735080",
+        "title": "Board # 159 : Understanding the Professional Formation of Engineers through the Lens of Design Thinking: Unpacking the Wicked Problem of Diversity and Inclusion",
+        "year": 2018,
+        "strength": 0.1483605510867062,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2005206274",
+        "title": "WORK HARD, PLAY HARD",
+        "year": 1999,
+        "strength": 0.07537783614444091,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W1546088626",
+        "title": "Students' Ways of Experiencing Human‐Centered Design",
+        "year": 2012,
+        "strength": 0.042257712736425826,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 2,
+    "size": 3,
+    "linked": 3,
+    "members": [
+      {
+        "id": "W2783048652",
+        "title": "Design Thinking and Organizational Culture: A Review and Framework for Future Research",
+        "year": 2018,
+        "strength": 0.2823879872472949,
+        "degree": 5,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2141682775",
+        "title": "An Exploratory Study on the Evolution of Design Thinking: Comparison of Apple and Samsung",
+        "year": 2013,
+        "strength": 0.10811249552346708,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": false
+      },
+      {
+        "id": "W2543519626",
+        "title": "Design thinking as a disruptive discourse embracing conflict as a creative factor",
+        "year": 2013,
+        "strength": 0.0581675050747111,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 3,
+    "size": 3,
+    "linked": 3,
+    "members": [
+      {
+        "id": "W1978641147",
+        "title": "Between Rocks and Hard Places",
+        "year": 2012,
+        "strength": 0.5272857072212724,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2729497829",
+        "title": "Damned If I Do and Damned If I Don’t",
+        "year": 2015,
+        "strength": 0.5069202838659563,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": false
+      },
+      {
+        "id": "W3018979688",
+        "title": "Expanding structurational divergence theory by exploring the escalation of incompatible structures to conflict cycles in nursing",
+        "year": 2020,
+        "strength": 0.401750459053553,
+        "degree": 2,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 4,
+    "size": 2,
+    "linked": 2,
+    "members": [
+      {
+        "id": "W2050562235",
+        "title": "Rethinking intractable conflict: The perspective of dynamical systems.",
+        "year": 2010,
+        "strength": 0.11132127761689666,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2153660944",
+        "title": "Introduction",
+        "year": 2007,
+        "strength": 0.11132127761689666,
+        "degree": 1,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 5,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W1579325548",
+        "title": "Organizational Culture and Identity: Unity and Division at Work",
+        "year": 2000,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 6,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W1589454789",
+        "title": "Change by Design",
+        "year": 2011,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 7,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W178016035",
+        "title": "Change by design : how design thinking transforms organizations and inspires innovation",
+        "year": 2009,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 8,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W1889218672",
+        "title": "Worlds in the Making: Design, Management, and the Reform of Organizational Culture",
+        "year": 2015,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 9,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2032826709",
+        "title": "Wicked problems revisited",
+        "year": 2004,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": false
+      }
+    ]
+  },
+  {
+    "cluster": 10,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2076272996",
+        "title": "Promoting Sustained Engagement with Diversity: The Reciprocal Relationships between Informal and Formal College Diversity Experiences",
+        "year": 2012,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 11,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2081001058",
+        "title": "Learning Engineering: Design, Languages, and Experiences*",
+        "year": 1999,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 12,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2160660535",
+        "title": "Managing Ambivalent Prejudices",
+        "year": 2011,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 13,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2161411308",
+        "title": "Differences Between Tight and Loose Cultures: A 33-Nation Study",
+        "year": 2011,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 14,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2291288208",
+        "title": "Wicked Problems in Design Thinking",
+        "year": 1992,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 15,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2317359737",
+        "title": "Conversations about Diversity: Institutional Barriers for Underrepresented Engineering Students",
+        "year": 2016,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 16,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2593002250",
+        "title": "The Expansive (Dis)Integration of Electrical Engineering Education",
+        "year": 2017,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 17,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2611317624",
+        "title": "Conflict management systems for large scientific research projects",
+        "year": 2017,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 18,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2763761408",
+        "title": "Constituting Intercultural Harmony by Design Thinking",
+        "year": 2017,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 19,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2913935104",
+        "title": "A How-To Guide for Promoting Diversity and Inclusion in Biomedical Engineering",
+        "year": 2019,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": false
+      }
+    ]
+  },
+  {
+    "cluster": 20,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2914066619",
+        "title": "Pipelines, pathways, and ecosystems: An argument for participation paradigms",
+        "year": 2019,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": false
+      }
+    ]
+  },
+  {
+    "cluster": 21,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2917390862",
+        "title": "Learning from small numbers: Studying ruling relations that gender and race the structure of U.S. engineering education",
+        "year": 2019,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 22,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2951320737",
+        "title": "Diversity and Inclusion in Engineering: Students’ Perceptions of Learning and Engaging with Difference",
+        "year": 2020,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 23,
+    "size": 1,
+    "linked": 0,
+    "members": [
+      {
+        "id": "W2980277331",
+        "title": "Tensions in Applying a Design-Thinking Approach to Address Barriers to Increasing Diversity and Inclusion in a Large, Legacy Engineering Program",
+        "year": 2020,
+        "strength": 0,
+        "degree": 0,
+        "focal_reference": true,
+        "abstract_available": true
+      }
+    ]
+  }
+]

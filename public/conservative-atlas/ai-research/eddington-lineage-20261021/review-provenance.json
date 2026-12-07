@@ -1,0 +1,26 @@
+{
+  "status": "Accepted with limits by separate methods and statistics/reproducibility reviewers",
+  "scope": "Two fresh, isolated agent contexts reviewed supplied frozen evidence packets only. Neither reviewer inspected local files or independently retrieved sources. The numerical checker was separately authored and parent-executed; all sensitivity variants were parent-computed. No human expert approval, model diversity, or controlled-runtime review attestation is claimed.",
+  "candidate_sha256": "76804a559f8ab5cead51931c2635a7ee274a4329310ce0f59f1854662e6096a9",
+  "reviewers": [
+    {
+      "actor": "/root/frozen_methods_review",
+      "report": "methods-review.json",
+      "sha256": "4b2963045fdb94403f21ffbaa41fac98ad6f5524bac9308d126121912d8fb32c"
+    },
+    {
+      "actor": "/root/frozen_statistics_review",
+      "report": "statistics-review.json",
+      "sha256": "8ee6662c8a680c669370d45ef17a341b931300fe19f911d1e830c20c8c43524c"
+    }
+  ],
+  "major_objections_unresolved": 0,
+  "minor_objection_dispositions": [
+    "Added short passage transcriptions with source/page/retrieval locators; predecessor file-byte absence remains explicit.",
+    "Computational direction and unresolved cyclic ordering are stated; no strict chronological interpretation.",
+    "Custom constrained-route seed, tie, cap, prefix/suffix and deduplication rules are specified.",
+    "Seven source readbacks are identified as sampled and parent-executed; full source-file hashes remain not assessed.",
+    "Sensitivity variants are explicitly parent-computed; work-set overlap does not imply path-order, weight, SCC or tie equivalence.",
+    "Both reported primary global optima are exported in an additive tie appendix; primary output retains deterministic canonical selection."
+  ]
+}

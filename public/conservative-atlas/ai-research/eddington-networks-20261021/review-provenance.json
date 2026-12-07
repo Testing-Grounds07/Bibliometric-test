@@ -1,0 +1,24 @@
+{
+  "status": "Accepted with limits by fresh independent methods and statistics/reproducibility reviewers",
+  "candidate_sha256": "54b7553915976d30e066e2418a6462e9de72e92ac8c15b437b39e44ff6ec0aaa",
+  "scope": "Separate fresh agents inspected actual local frozen files. Methods reviewer checked all bindings, primary boundaries, appraisals and sampled raw metadata. Statistics reviewer reexecuted the independent primary checker, reproduced all7comparison records and90seed-pair ARIs, incidence rows and numeric claims. Neither reviewer established semantic truth, complete bibliographies, optimizer global optimality or human expert approval. Broad/sensitivity graph construction was not all independently reconstructed.",
+  "reviews": [
+    {
+      "role": "methods",
+      "path": "reviews/methods.json",
+      "sha256": "9a84edc5b1816533678b3c909c84d8565569ded9d9897ace4e07765e8949de0c"
+    },
+    {
+      "role": "statistics_reproducibility",
+      "path": "reviews/statistics.json",
+      "sha256": "53cd443479c2a5363ad8c30bea8c35cdca9e9d4201b58e34d723b872e05bfe2d"
+    }
+  ],
+  "major_objections_unresolved": 0,
+  "minor_dispositions": {
+    "M01": "Added provenance-paths.json clarifying network-specific protocol basenames refer to child-study protocols; all hashes match existing files.",
+    "M02": "Available abstract field counts are not counts of reliable substantive abstracts. Report names QC exclusions and the linked co-citation work without acquired metadata.",
+    "S01": "Added comparison-membership.json with exact matched/unmatched node and linked-identity lists; additive traceability artifact."
+  },
+  "process": "Fresh isolated agent contexts, actual file/tool access; imported saved reports are not controlled-researcher runtime-attested reviews. Model diversity and human expert review not_assessed."
+}

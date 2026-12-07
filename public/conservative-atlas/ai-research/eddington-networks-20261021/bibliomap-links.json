@@ -1,0 +1,38 @@
+{
+  "projectId": "fdbb54d1-c389-4feb-8154-875bbb3c3e53",
+  "maps": [
+    {
+      "id": "6d55dc99-80df-4306-a17b-3aba1ca68f28",
+      "name": "Co-citation · predecessors’ shared foundations",
+      "key": "co_primary",
+      "corpusId": "7c4b9489-b267-4f10-9d2c-01ed3a816287",
+      "sourceCount": 44,
+      "node_count": 109,
+      "edge_count": 334,
+      "scope": "44 first-generation citing sources, focal article excluded.109eligible cited IDs;334full-counted pairs with at least2supporting sources;20isolates. Unscaled association strength; Leiden modularity, seed11. Four cited IDs lack acquired metadata. Canonical first seed, not best-quality or consensus.",
+      "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/6d55dc99-80df-4306-a17b-3aba1ca68f28"
+    },
+    {
+      "id": "5cf6955b-9d05-4b19-a899-eb19f18a0e12",
+      "name": "Bibliographic coupling · focal article and predecessors",
+      "key": "coupling_primary",
+      "corpusId": "f98503e4-fca8-4e7c-9bdb-19edf0933eba",
+      "sourceCount": 45,
+      "node_count": 45,
+      "edge_count": 89,
+      "scope": "45 source works, all observed reference IDs in cosine denominators;89edges with at least1shared reference;10isolates. Leiden modularity seed11; five tested seeds agree. Similarity within selected ancestry, not a field-wide peer search.",
+      "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/5cf6955b-9d05-4b19-a899-eb19f18a0e12"
+    },
+    {
+      "id": "79d0c216-f6a2-458b-8630-0a04fd0736c1",
+      "name": "Bibliographic coupling · 200-work ancestry overview",
+      "key": "coupling_broad",
+      "corpusId": "2eaa6f79-287b-4d75-96e0-59e413894497",
+      "sourceCount": 1562,
+      "node_count": 200,
+      "edge_count": 10287,
+      "scope": "Display subset of1562-source/42863-edge full ancestry coupling graph: focal+44resolved references, then highest full-graph weighted strength until200. Display links induced from full graph; full-data memberships inherited.584full-graph isolates; empty references unknown coverage. This is not a representative research front.",
+      "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/79d0c216-f6a2-458b-8630-0a04fd0736c1"
+    }
+  ]
+}

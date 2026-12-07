@@ -1,0 +1,17 @@
+{
+  "purpose": "Explicit typed graph projection; all exact work IDs and complete observed reference lists retained. No text/authorship computations use this derivative. Full raw source records retained separately.",
+  "full_raw_sha256": "eafaf28052a6480d690b64366baa6690c7416af471085278e8639e35d7f5c106",
+  "reviewed_full_sha256": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+  "rows": 1562,
+  "fields": [
+    "id",
+    "doi",
+    "title",
+    "display_name",
+    "publication_year",
+    "type",
+    "referenced_works",
+    "language",
+    "is_retracted"
+  ]
+}

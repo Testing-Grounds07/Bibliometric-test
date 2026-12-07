@@ -1,0 +1,13 @@
+{
+  "source_sha256": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+  "raw_source_records": 1562,
+  "excluded_self_reference_ids": [
+    "W2046844899",
+    "W2004779596",
+    "W2136219431"
+  ],
+  "empty_reference_lists": 554,
+  "self_reference_rule": "Work ID equals its own reference ID; author self-citation is not excluded",
+  "source_only_metadata": "Projection contains id,title,year,references; complete original metadata remains frozen in prior record file",
+  "co_citation_node_missing_metadata": "Eligible IDs absent from acquired records are retained with unknown metadata; no live lookup substitutes snapshot evidence"
+}

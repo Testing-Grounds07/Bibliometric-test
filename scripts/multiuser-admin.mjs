@@ -15,7 +15,7 @@ try{
  if(command==='migrate')result=await migrate(store,files,owner,{execute});
  else{
   const admin=await store.user(identity(owner.issuer||'',owner.subject||''));if(!admin?.admin)throw Error('Configure the migrated administrator identity before running maintenance.');
-  if(command==='cleanup')result=await cleanup(store,files,{execute});
+  if(command==='cleanup')result=await cleanup(store,files,{execute,recoverStaging:process.argv.includes('--recover-staging'),writersStopped:process.argv.includes('--writers-stopped')});
   else result=await store.tx(false,async transaction=>{const reuse=(await transaction.run('MATCH (item:BMCalculation) RETURN item.stage AS stage,sum(coalesce(item.cacheHits,0)) AS cacheHits,sum(coalesce(item.joinedRequests,0)) AS joinedRequests,count(item) AS configurations')).records.map(record=>record.toObject()),jobs=(await transaction.run('MATCH (item:BMJob) RETURN item.stage AS stage,item.state AS state,count(item) AS runs')).records.map(record=>record.toObject());return {reuse,jobs};});
  }
  console.log(JSON.stringify(result,null,2));

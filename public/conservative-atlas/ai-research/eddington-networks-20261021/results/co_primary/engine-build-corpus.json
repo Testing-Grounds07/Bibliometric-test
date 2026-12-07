@@ -1,0 +1,41 @@
+{
+  "id": "20261021T200256037717-994998f1",
+  "stage": "build_corpus",
+  "state": "completed",
+  "elapsed_seconds": 0.078,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\co_primary\\study\\eddington-networks-20261021-v2-co_primary\\jobs\\20261021T200256037717-994998f1",
+  "artifacts": [
+    "jobs/20261021T200256037717-994998f1/corpus-manifest.json",
+    "jobs/20261021T200256037717-994998f1/corpus.json",
+    "jobs/20261021T200256037717-994998f1/identity-decisions.json",
+    "jobs/20261021T200256037717-994998f1/progress.json",
+    "jobs/20261021T200256037717-994998f1/raw-records.json"
+  ],
+  "result": {
+    "schema_version": "bnr.corpus.v1",
+    "acquisition": {
+      "files": [
+        {
+          "path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\co_primary\\input.parquet",
+          "sha256": "c014bcc7ece21807ff8b0521096b91fb04bab8704acc8f9d29caccdacd78ee3f",
+          "bytes": 14444
+        }
+      ],
+      "query": {},
+      "limit": 5000,
+      "capped": false,
+      "selected_files_exhausted": true,
+      "snapshot_completeness": "not_assessed",
+      "search_semantics": "Local literal title substring and structured filters; not OpenAlex API search",
+      "scan_bound": "All rows of the explicitly selected byte-bounded files may be scanned"
+    },
+    "raw_rows": 44,
+    "exact_ids": 44,
+    "reviewed_canonical_count": 44,
+    "eligible_sources": 44,
+    "eligibility": {},
+    "completeness": "selected_files_only",
+    "scientific_assurance": "executed_on_this_study",
+    "identity_policy": "Exact normalized OpenAlex IDs only; DOI/title similarity candidates are not merged"
+  }
+}

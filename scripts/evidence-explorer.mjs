@@ -122,7 +122,7 @@ function runWorker(request, onResult) {
   stopWorker(); const ticket = generation, progress = dialog.querySelector('.evidence-progress');
   const stage = request.action === 'compare-coupling' ? 'coupling-scan' : 'reliability';
   communityJob = window.BIBLIOMAP.stage(window.atlasSharedCanvas.graph(), stage, {samples:request.samples || 10}, message => { if(progress) progress.textContent=message; });
-  communityJob.promise.then(value => { if(ticket===generation) onResult(request.action==='compare-coupling'?{audit:value}:{stability:value}); }).catch(problem => { if(progress) progress.textContent=analysisErrorMessage(problem); }); return;
+  communityJob.promise.then(value => { if(ticket!==generation)return;if(value?._studyContinuation){if(progress)progress.textContent='Completed and saved: '+value._studyContinuation.title+'. See the retained output for its scope.';return;}onResult(request.action==='compare-coupling'?{audit:value}:{stability:value}); }).catch(problem => { if(progress) progress.textContent=analysisErrorMessage(problem); }); return;
  }
  worker?.terminate(); communityJob?.cancel(); communityJob = null; const ticket = ++generation;
  const progress = dialog.querySelector('.evidence-progress');

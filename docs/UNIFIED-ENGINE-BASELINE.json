@@ -1,0 +1,3949 @@
+{
+  "schema_version": "bibliomap.unified-engine-planning-baseline.v1",
+  "recorded_date": "2026-10-23",
+  "status": "planning_snapshot_not_an_execution_or_parity_certificate",
+  "inventory_version": "1.1",
+  "engine_version": "0.4.0",
+  "source_sha256": {
+    "C:\\Users\\Austin\\Documents\\Codex\\Bibliometric-test\\docs\\OFFICIAL-CAPABILITY-INVENTORY.md": "d32d2f47d3d15889f8ac5d2598070aa45310100ef20957d45a95ae5b5b116f1d",
+    "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\src\\bnr\\registry.py": "f2add850febea37bb5b63f0330d7170e708fc4a8b888712032d69e093c719615",
+    "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\src\\bnr\\operation_contracts.py": "a4841b291cdb3aea68e1f99f5e8355c1673775e6135e78df7a03d016bf36bcd3",
+    "C:\\Users\\Austin\\Documents\\Codex\\Bibliometric-test\\scripts\\multiuser\\research-runner.mjs": "50cda2d01640e05a6ddcf9d2fa376b0ec02b0a57a9463bcb89ad1336741dcda7",
+    "C:\\Users\\Austin\\Documents\\Codex\\Bibliometric-test\\scripts\\multiuser\\artifacts.mjs": "80832221f8c956920df4922a788a1a02a5cd0a20b5eb7d66987241a4f0cedb52",
+    "C:\\Users\\Austin\\Documents\\Codex\\Bibliometric-test\\scripts\\multiuser\\computations.mjs": "e071763f6ab90552942cca5a81082f62a6bcb9f7670d2abdf58479b72169a5a8"
+  },
+  "registered_methods": [
+    {
+      "method_id": "retrieval_identity",
+      "implementation_status": "implemented",
+      "entrypoint": "build-corpus",
+      "source": {
+        "module": "corpus.py",
+        "sha256": "4cf8a1e15ab5c3dc17e9a92b3824eae290c9c1b5a6fc3c1f5fa64c9978370df9"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        },
+        {
+          "path": "research/R9-identity-and-crosswalk.md",
+          "sha256": "1cbc07a7ade6bfbdc47ad67500485981642c9b62d9046393a77ae7fee6cdab03"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Select and audit a reproducible corpus while preserving reversible raw identities",
+        "valid_questions": [
+          "Select and audit a reproducible corpus while preserving reversible raw identities"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Normalize exact OpenAlex W-ID; evaluate eligibility on every alias before first-eligible representative; conflicting lists are not unioned",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_identity_crosswalk.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "67463664b89b2c2b559448281268b85d59128cda63eab79e98cfdf700e8d7fd0"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Bounded DOI/title-author candidates plus explicit reviewed identity maps; no automatic merge"
+    },
+    {
+      "method_id": "co_citation_pairwise",
+      "implementation_status": "implemented",
+      "entrypoint": "construct-network:co_citation",
+      "source": {
+        "module": "networks.py",
+        "sha256": "51619a0b22bd87497bf5bbeaa4dd01947594d7234bc0b2457151d21013c45ac4"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Describe shared cited intellectual foundations within an observed source corpus",
+        "valid_questions": [
+          "Describe shared cited intellectual foundations within an observed source corpus"
+        ],
+        "node_universe": "cited_work_IDs",
+        "edge_universe": "shared citing sources, with exact supporting source IDs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "C=transpose(B) B off diagonal; raw C_ij, cosine C_ij/sqrt(f_i f_j), or unscaled association strength C_ij/(f_i f_j)",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_core.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d986f8d83ee322e13f1405bcb1ae20fb17f6b919f2534152ea172eeb768f7e33"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "bibliographic_coupling_pairwise",
+      "implementation_status": "implemented",
+      "entrypoint": "construct-network:bibliographic_coupling",
+      "source": {
+        "module": "networks.py",
+        "sha256": "51619a0b22bd87497bf5bbeaa4dd01947594d7234bc0b2457151d21013c45ac4"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare contemporary source works by their observed shared references",
+        "valid_questions": [
+          "Compare contemporary source works by their observed shared references"
+        ],
+        "node_universe": "eligible source work IDs",
+        "edge_universe": "direct citing→cited links, shared references, or separately declared text similarity",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "C=B transpose(B) off diagonal; cosine C_st/sqrt(|R_s||R_t|) using all observed distinct references",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_core.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d986f8d83ee322e13f1405bcb1ae20fb17f6b919f2534152ea172eeb768f7e33"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "direct_citation_history",
+      "implementation_status": "partial_historical_parity",
+      "entrypoint": "construct-network:direct_citation",
+      "source": {
+        "module": "networks.py",
+        "sha256": "51619a0b22bd87497bf5bbeaa4dd01947594d7234bc0b2457151d21013c45ac4"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Trace observed directed within-corpus citation relationships and timing anomalies",
+        "valid_questions": [
+          "Trace observed directed within-corpus citation relationships and timing anomalies"
+        ],
+        "node_universe": "eligible source work IDs",
+        "edge_universe": "direct citing→cited links, shared references, or separately declared text similarity",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "A_st=1 if eligible work s references eligible t, with explicit self-work-loop exclusion",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_core.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d986f8d83ee322e13f1405bcb1ae20fb17f6b919f2534152ea172eeb768f7e33"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Chronological display/transitive reduction are separate from scientific directed graph; no layout parity claim"
+    },
+    {
+      "method_id": "higher_order_projection",
+      "implementation_status": "experimental",
+      "entrypoint": "construct-network:higher_order_pair_projection",
+      "source": {
+        "module": "hypergraph.py",
+        "sha256": "30d68f06f900c14e3cd00b02494759c35b5bf3ed9fb12047468a1685d3b882b0"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare pair evidence conditioned on retained higher-order combinations",
+        "valid_questions": [
+          "Compare pair evidence conditioned on retained higher-order combinations"
+        ],
+        "node_universe": "cited_work_IDs",
+        "edge_universe": "shared citing sources, with exact supporting source IDs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Per supporting source pair weight1 or1+log2(max eligible combination order−1), optionally divided by original occurrence products",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "da9c47ba524f114759685cb73553e8dae46cf841ad8dbfaf55f7c3e5e2b3ad4b"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "leiden_pairwise",
+      "implementation_status": "implemented",
+      "entrypoint": "run-analysis:leiden",
+      "source": {
+        "module": "analysis.py",
+        "sha256": "55cad7dec9f732583e5f142fa0ea62cad0f804c6e2736de04c66ae725402fceb"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Find dense groups under a declared pairwise CPM or modularity construct",
+        "valid_questions": [
+          "Find dense groups under a declared pairwise CPM or modularity construct"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "CPM unordered Q=sum internal unordered weights−gamma*sum_c choose(n_c,2); modularity is a separate objective",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "CPM (or separately pairwise modularity)",
+        "optimizer_or_search": "actual Leiden",
+        "input_requirements": "Pinned compatible graph plus complete effective objective/search/direction/weight/seed settings",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "seeds": "explicit integer starts",
+          "iterations": "explicit bounded backend iterations/trials",
+          "resolution": "finite gamma>=0 for CPM or markov_time>0 for Infomap"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Raw objective scores are comparable only for identical evidence, scale, representation and objective.",
+        "runtime_dependencies": [
+          "igraph",
+          "leidenalg",
+          "networkx",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_core.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d986f8d83ee322e13f1405bcb1ae20fb17f6b919f2534152ea172eeb768f7e33"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "infomap_pairwise",
+      "implementation_status": "implemented",
+      "entrypoint": "run-analysis:infomap",
+      "source": {
+        "module": "analysis.py",
+        "sha256": "55cad7dec9f732583e5f142fa0ea62cad0f804c6e2736de04c66ae725402fceb"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Find groups compressing a declared pairwise flow process",
+        "valid_questions": [
+          "Find groups compressing a declared pairwise flow process"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Map-equation two-level flow compression, code length in bits; actual pinned Infomap optimizer",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "two-level map equation, bits",
+        "optimizer_or_search": "actual Infomap",
+        "input_requirements": "Pinned compatible graph plus complete effective objective/search/direction/weight/seed settings",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "seeds": "explicit integer starts",
+          "iterations": "explicit bounded backend iterations/trials",
+          "resolution": "finite gamma>=0 for CPM or markov_time>0 for Infomap"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Raw objective scores are comparable only for identical evidence, scale, representation and objective.",
+        "runtime_dependencies": [
+          "infomap",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "da9c47ba524f114759685cb73553e8dae46cf841ad8dbfaf55f7c3e5e2b3ad4b"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "hypergraph_incidence_leiden",
+      "implementation_status": "implemented",
+      "entrypoint": "run-analysis:incidence_bipartite/leiden",
+      "source": {
+        "module": "analysis.py",
+        "sha256": "55cad7dec9f732583e5f142fa0ea62cad0f804c6e2736de04c66ae725402fceb"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Group original items and joint-event helpers under an explicit bipartite density model",
+        "valid_questions": [
+          "Group original items and joint-event helpers under an explicit bipartite density model"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Mean1 tagged membership links; bipartite_CPM cross-class-only penalties, zero within-class penalties",
+        "representation": "incidence_bipartite",
+        "objective_or_score": "bipartite_CPM cross-class penalties only",
+        "optimizer_or_search": "actual Leiden",
+        "input_requirements": "Pinned compatible graph plus complete effective objective/search/direction/weight/seed settings",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "seeds": "explicit integer starts",
+          "iterations": "explicit bounded backend iterations/trials",
+          "resolution": "finite gamma>=0 for CPM or markov_time>0 for Infomap"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Raw objective scores are comparable only for identical evidence, scale, representation and objective.",
+        "runtime_dependencies": [
+          "igraph",
+          "leidenalg",
+          "networkx",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "da9c47ba524f114759685cb73553e8dae46cf841ad8dbfaf55f7c3e5e2b3ad4b"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "hypergraph_incidence_infomap",
+      "implementation_status": "implemented",
+      "entrypoint": "run-analysis:incidence_bipartite/infomap",
+      "source": {
+        "module": "analysis.py",
+        "sha256": "55cad7dec9f732583e5f142fa0ea62cad0f804c6e2736de04c66ae725402fceb"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Group original items and helpers under their encoded joint flow process",
+        "valid_questions": [
+          "Group original items and helpers under their encoded joint flow process"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Two-level undirected map equation encodes original and helper visits, including self-return paths",
+        "representation": "incidence_bipartite",
+        "objective_or_score": "two-level map equation, bits",
+        "optimizer_or_search": "actual Infomap",
+        "input_requirements": "Pinned compatible graph plus complete effective objective/search/direction/weight/seed settings",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "seeds": "explicit integer starts",
+          "iterations": "explicit bounded backend iterations/trials",
+          "resolution": "finite gamma>=0 for CPM or markov_time>0 for Infomap"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Raw objective scores are comparable only for identical evidence, scale, representation and objective.",
+        "runtime_dependencies": [
+          "infomap",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "da9c47ba524f114759685cb73553e8dae46cf841ad8dbfaf55f7c3e5e2b3ad4b"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "hypergraph_evidence",
+      "implementation_status": "implemented",
+      "entrypoint": "construct-network:co_citation_hypergraph/coupling_hypergraph",
+      "source": {
+        "module": "hypergraph.py",
+        "sha256": "30d68f06f900c14e3cd00b02494759c35b5bf3ed9fb12047468a1685d3b882b0"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Preserve exact jointly observed groups rather than only pairs",
+        "valid_questions": [
+          "Preserve exact jointly observed groups rather than only pairs"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Exact k-combination support; co-citation source mass1 distributed over its retained groups; coupling group unit per shared reference",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "Exact k-combination support; co-citation source mass1 distributed over its retained groups; coupling group unit per shared reference",
+        "optimizer_or_search": "deterministic exact group mining",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "da9c47ba524f114759685cb73553e8dae46cf841ad8dbfaf55f7c3e5e2b3ad4b"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "direct_hypergraph_modularity",
+      "implementation_status": "experimental",
+      "entrypoint": "run-analysis:direct_hypergraph_Q",
+      "source": {
+        "module": "hypergraph.py",
+        "sha256": "30d68f06f900c14e3cd00b02494759c35b5bf3ed9fb12047468a1685d3b882b0"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Explore whole-incidence majority structure under an explicit experimental null reward",
+        "valid_questions": [
+          "Explore whole-incidence majority structure under an explicit experimental null reward"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Q=(observed majority-reward weight−gamma*sum_c,d W_d E[f(Binomial(d,a_c),d)])/W",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "Q=(observed majority-reward weight−gamma*sum_c,d W_d E[f(Binomial(d,a_c),d)])/W",
+        "optimizer_or_search": "named bounded project optimizer; no published-algorithm identity claim",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "da9c47ba524f114759685cb73553e8dae46cf841ad8dbfaf55f7c3e5e2b3ad4b"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Bounded project greedy search is not published h-Louvain"
+    },
+    {
+      "method_id": "nested_sbm",
+      "implementation_status": "implemented_optional_container",
+      "entrypoint": "run-analysis:nested_sbm",
+      "source": {
+        "module": "nested_sbm.py",
+        "sha256": "b225305a1ac70ede32e88818813324640a2af220c260891324c7bd9285d3d877"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Describe hierarchical block structure with a declared generative topology model",
+        "valid_questions": [
+          "Describe hierarchical block structure with a declared generative topology model"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Degree-corrected nested stochastic block model MDL using actual graph-tool; binary topology; description length in nats",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "nested degree-corrected SBM MDL, nats",
+        "optimizer_or_search": "actual graph-tool via isolated pinned Docker image",
+        "input_requirements": "Pinned compatible graph plus complete effective objective/search/direction/weight/seed settings",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "seeds": "explicit integer starts",
+          "iterations": "explicit bounded backend iterations/trials",
+          "resolution": "finite gamma>=0 for CPM or markov_time>0 for Infomap"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Raw objective scores are comparable only for identical evidence, scale, representation and objective.",
+        "runtime_dependencies": [
+          "graph_tool_container",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "reviews/probe_backend_controls.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "3dd43621155dce790a9ceb2e4fbce82094e1436bd6d6cdacc1d77b91e6b53815"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Pinned independent Docker image required; binary topology only"
+    },
+    {
+      "method_id": "trial_spectral",
+      "implementation_status": "experimental",
+      "entrypoint": "run-analysis:experimental_trial/spectral",
+      "source": {
+        "module": "hypergraph_trials.py",
+        "sha256": "325edba17d7a69092013d00366b0d19eebe70df8710222d857fd4ec02c43ef12"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Explore normalized hypergraph cut structure through an experimental spectral embedding",
+        "valid_questions": [
+          "Explore normalized hypergraph cut structure through an experimental spectral embedding"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "S=Dv^−1/2 H W De^−1 transpose(H) Dv^−1/2; top eigenvectors, row normalization, seeded k-means",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "S=Dv^−1/2 H W De^−1 transpose(H) Dv^−1/2; top eigenvectors, row normalization, seeded k-means",
+        "optimizer_or_search": "named bounded project optimizer; no published-algorithm identity claim",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [
+          "numpy"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph_trials.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "1b3f123831b6b893e20d221a287e6af63ae5d0d8444e968079770db7b407dcd5"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Connected linked-node policy only; isolated nodes retained"
+    },
+    {
+      "method_id": "trial_aon",
+      "implementation_status": "experimental",
+      "entrypoint": "run-analysis:experimental_trial/aon_profile_surrogate",
+      "source": {
+        "module": "hypergraph_trials.py",
+        "sha256": "325edba17d7a69092013d00366b0d19eebe70df8710222d857fd4ec02c43ef12"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Explore assortative whole-group alignment under a custom profile surrogate",
+        "valid_questions": [
+          "Explore assortative whole-group alignment under a custom profile surrogate"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Sum_d A_d log(A_d/(W_d q_d))+(W_d−A_d)log((W_d−A_d)/(W_d(1−q_d))); q_d=sum_c a_c^d; optional assortative constraint",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "Sum_d A_d log(A_d/(W_d q_d))+(W_d−A_d)log((W_d−A_d)/(W_d(1−q_d))); q_d=sum_c a_c^d; optional assortative constraint",
+        "optimizer_or_search": "named bounded project optimizer; no published-algorithm identity claim",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph_trials.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "1b3f123831b6b893e20d221a287e6af63ae5d0d8444e968079770db7b407dcd5"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Custom fractional profile surrogate, not full DCHSBM"
+    },
+    {
+      "method_id": "trial_balanced_cut",
+      "implementation_status": "experimental",
+      "entrypoint": "run-analysis:experimental_trial/balanced_cut",
+      "source": {
+        "module": "hypergraph_trials.py",
+        "sha256": "325edba17d7a69092013d00366b0d19eebe70df8710222d857fd4ec02c43ef12"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Explore incidence partitions subject to explicit size balance requirements",
+        "valid_questions": [
+          "Explore incidence partitions subject to explicit size balance requirements"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Minimize sum_h w_h I(h crosses blocks), subject to explicit nonempty block-size bounds",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "Minimize sum_h w_h I(h crosses blocks), subject to explicit nonempty block-size bounds",
+        "optimizer_or_search": "named bounded project optimizer; no published-algorithm identity claim",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph_trials.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "1b3f123831b6b893e20d221a287e6af63ae5d0d8444e968079770db7b407dcd5"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Local moves/swaps, not KaHyPar"
+    },
+    {
+      "method_id": "trial_local",
+      "implementation_status": "experimental",
+      "entrypoint": "run-analysis:experimental_trial/local_diffusion",
+      "source": {
+        "module": "hypergraph_trials.py",
+        "sha256": "325edba17d7a69092013d00366b0d19eebe70df8710222d857fd4ec02c43ef12"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Find a seed-centered incidence neighborhood under a declared diffusion process",
+        "valid_questions": [
+          "Find a seed-centered incidence neighborhood under a declared diffusion process"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "p=alpha*seed+(1−alpha)*transpose(P)p; P_vu=sum incident w_h/(d_v |h|), including self; seed-preserving volume-limited sweep",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "p=alpha*seed+(1−alpha)*transpose(P)p; P_vu=sum incident w_h/(d_v |h|), including self; seed-preserving volume-limited sweep",
+        "optimizer_or_search": "named bounded project optimizer; no published-algorithm identity claim",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [
+          "numpy"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph_trials.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "1b3f123831b6b893e20d221a287e6af63ae5d0d8444e968079770db7b407dcd5"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "One local set and unassigned context, not complete partition"
+    },
+    {
+      "method_id": "trial_categorical",
+      "implementation_status": "experimental",
+      "entrypoint": "run-analysis:experimental_trial/categorical_alignment",
+      "source": {
+        "module": "hypergraph_trials.py",
+        "sha256": "325edba17d7a69092013d00366b0d19eebe70df8710222d857fd4ec02c43ef12"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Measure agreement with fixed observed edge categories, rather than infer free themes",
+        "valid_questions": [
+          "Measure agreement with fixed observed edge categories, rather than infer free themes"
+        ],
+        "node_universe": "explicit original work/reference IDs plus preserved hyperedge identities",
+        "edge_universe": "whole member sets with source/reference provenance",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Maximize sum_h w_h I(all member labels equal the fixed observed edge category)",
+        "representation": "hypergraph_incidence",
+        "objective_or_score": "Maximize sum_h w_h I(all member labels equal the fixed observed edge category)",
+        "optimizer_or_search": "named bounded project optimizer; no published-algorithm identity claim",
+        "input_requirements": "Frozen genuine multiway incidence; nonnegative finite weights; explicit linked-node/isolate handling",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_size": "2..12 for exact mining",
+          "max_size": "min_size..12",
+          "hyperedge_caps": "explicit unique and membership caps",
+          "solver": "at most200 original nodes for experimental full-score trials"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Pair projections cannot answer every whole-incidence question; custom solvers are experimental.",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_hypergraph_trials.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "1b3f123831b6b893e20d221a287e6af63ae5d0d8444e968079770db7b407dcd5"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Supplied fixed categories; semantic interpretation unassessed"
+    },
+    {
+      "method_id": "auto_cpm",
+      "implementation_status": "experimental",
+      "entrypoint": "diagnostics:historical_settings/historical_auto_cpm_v3",
+      "source": {
+        "module": "historical_settings.py",
+        "sha256": "faa8a881f349c4a8e861cb7a0444b4a72fd0b92a537e99bbdcb724b454334021"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        },
+        {
+          "path": "research/R8-historical-settings-and-roles.md",
+          "sha256": "fbed1304e19d3aee0d4deb8a9922fb1cd043a287990fb96b3cf80925da371e85"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Screen exploratory CPM resolution scales using a named historical recovery heuristic",
+        "valid_questions": [
+          "Screen exploratory CPM resolution scales using a named historical recovery heuristic"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Named historical fixed-density grid;50LCG source resamples; score=max(0,meanARI)*coverage−.20tinyNodes−.10tinyGroups; safeguards/ranges are project heuristics",
+        "representation": "Explicit pairwise citation, retained higher-order bundle or whole-incidence profile; unsupported contexts reject",
+        "objective_or_score": "same fixed CPM/map-equation score across a declared parameter grid",
+        "optimizer_or_search": "actual native solver repeated under recorded seeds",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "historical_profiles": "R8 fixed grids;10full starts; Auto50draws; settings10screen/50fresh; never silently reduce counts"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Historical recommendation guards are project heuristics without expert-calibrated scientific optimality.",
+        "runtime_dependencies": [
+          "igraph",
+          "leidenalg",
+          "networkx"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_historical_settings.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "2d461071c818782ae8aded3e037fca48decb354d6ef2f9c7691e746be0d94ba0"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Pairwise co-citation and fixed higher-order bundles; whole-incidence AutoCPM is not a historical profile"
+    },
+    {
+      "method_id": "method_settings_search",
+      "implementation_status": "experimental",
+      "entrypoint": "diagnostics:historical_settings/historical_method_settings_v3",
+      "source": {
+        "module": "historical_settings.py",
+        "sha256": "faa8a881f349c4a8e861cb7a0444b4a72fd0b92a537e99bbdcb724b454334021"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R4-higher-order-and-community.md",
+          "sha256": "d36f3c2cbf89c7322dd019d80cac6d758e10a026bf3197a6f98cd84717850c07"
+        },
+        {
+          "path": "research/R8-historical-settings-and-roles.md",
+          "sha256": "fbed1304e19d3aee0d4deb8a9922fb1cd043a287990fb96b3cf80925da371e85"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare declared parameter scales with separate optimization and conditional recovery evidence",
+        "valid_questions": [
+          "Compare declared parameter scales with separate optimization and conditional recovery evidence"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Explicit-grid descriptive scan or named historical10screen/50fresh profile; fixed representation/objective and no cross-objective winner",
+        "representation": "Explicit pairwise citation, retained higher-order bundle or whole-incidence profile; unsupported contexts reject",
+        "objective_or_score": "same fixed CPM/map-equation score across a declared parameter grid",
+        "optimizer_or_search": "actual native solver repeated under recorded seeds",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "historical_profiles": "R8 fixed grids;10full starts; Auto50draws; settings10screen/50fresh; never silently reduce counts"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Historical recommendation guards are project heuristics without expert-calibrated scientific optimality.",
+        "runtime_dependencies": [
+          "igraph",
+          "leidenalg",
+          "networkx"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_historical_settings.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "2d461071c818782ae8aded3e037fca48decb354d6ef2f9c7691e746be0d94ba0"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Pairwise/whole-incidence Leiden and Infomap plus fixed direct-Q reward/search; no cross-objective winner"
+    },
+    {
+      "method_id": "evidence_resampling",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:incidence_resampling",
+      "source": {
+        "module": "resampling.py",
+        "sha256": "912afebbccfe9f6e604638c64ba46a9d275231346491c4106899c220e8ab0d7c"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Diagnose conditional sensitivity to the chosen observed incidence-event sampling unit",
+        "valid_questions": [
+          "Diagnose conditional sensitivity to the chosen observed incidence-event sampling unit"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Sample source events for co-citation or reference events for coupling with replacement; multiplicities affect support and marginals once",
+        "representation": "frozen binary source-reference incidence",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "multiplicities applied once where resampling; binary margins for switching",
+        "normalization": "declared original/reference-length margins; conditional null assumptions",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_reliability.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "62eb7ac7b4ea1893061a070f8ddcee5f1309b7c52e05a13e67ed32d16337f439"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Conditional event diagnostics, not automatic corpus confidence intervals"
+    },
+    {
+      "method_id": "optimization_variability",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:settings_scan",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Diagnose variability of stochastic optimization at fixed inputs and parameters",
+        "valid_questions": [
+          "Diagnose variability of stochastic optimization at fixed inputs and parameters"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Aligned same-kind ARI across repeated optimizer starts on identical frozen graph/settings",
+        "representation": "Explicit pairwise citation, retained higher-order bundle or whole-incidence profile; unsupported contexts reject",
+        "objective_or_score": "same fixed CPM/map-equation score across a declared parameter grid",
+        "optimizer_or_search": "actual native solver repeated under recorded seeds",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "historical_profiles": "R8 fixed grids;10full starts; Auto50draws; settings10screen/50fresh; never silently reduce counts"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality Historical recommendation guards are project heuristics without expert-calibrated scientific optimality.",
+        "runtime_dependencies": [
+          "igraph",
+          "leidenalg",
+          "networkx"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_reliability.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "62eb7ac7b4ea1893061a070f8ddcee5f1309b7c52e05a13e67ed32d16337f439"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Separate from corpus/threshold robustness"
+    },
+    {
+      "method_id": "construction_sensitivity",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:construction_sensitivity",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Diagnose whether plausible counting, normalization or threshold choices change the graph",
+        "valid_questions": [
+          "Diagnose whether plausible counting, normalization or threshold choices change the graph"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Rebuild predeclared graph variants; edge Jaccard and node coverage; optional same-kind partition comparison",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_core.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d986f8d83ee322e13f1405bcb1ae20fb17f6b919f2534152ea172eeb768f7e33"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "margin_preserving_null",
+      "implementation_status": "experimental",
+      "entrypoint": "diagnostics:switch_null",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare a statistic under an explicitly constrained exploratory incidence randomization",
+        "valid_questions": [
+          "Compare a statistic under an explicitly constrained exploratory incidence randomization"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Binary2x2 incidence switches preserve every row/column margin; exploratory Monte Carlo p=(b+1)/(B+1), mixing not_assessed",
+        "representation": "frozen binary source-reference incidence",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "multiplicities applied once where resampling; binary margins for switching",
+        "normalization": "declared original/reference-length margins; conditional null assumptions",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_reliability.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "62eb7ac7b4ea1893061a070f8ddcee5f1309b7c52e05a13e67ed32d16337f439"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Uniformity/mixing not_assessed; finite draws not exact independent permutations"
+    },
+    {
+      "method_id": "stratified_overlap_validation",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:overlap_test",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Assess overlap under a declared degree-stratified conditional null and full test family",
+        "valid_questions": [
+          "Assess overlap under a declared degree-stratified conditional null and full test family"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Degree-stratum hypergeometric upper tails; Bonferroni over K strata then Holm over full choose(n,2) pair family",
+        "representation": "frozen binary source-reference incidence",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "multiplicities applied once where resampling; binary margins for switching",
+        "normalization": "declared original/reference-length margins; conditional null assumptions",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_reliability.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "62eb7ac7b4ea1893061a070f8ddcee5f1309b7c52e05a13e67ed32d16337f439"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Conditional null assumptions; full pair family Holm, not thematic validity"
+    },
+    {
+      "method_id": "disparity_backbone",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:disparity_mask",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Display locally exceptional weighted ties under an explicit endpoint filter",
+        "valid_questions": [
+          "Display locally exceptional weighted ties under an explicit endpoint filter"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Endpoint tail (1−w_ij/s_i)^(k_i−1), explicit OR/AND and isolated-pair rule; display mask only",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_reliability.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "62eb7ac7b4ea1893061a070f8ddcee5f1309b7c52e05a13e67ed32d16337f439"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Display mask; no global FDR or changed science"
+    },
+    {
+      "method_id": "roles_and_centrality",
+      "implementation_status": "implemented",
+      "entrypoint": "run-analysis:leiden + diagnostics:structural_metrics",
+      "source": {
+        "module": "analysis.py",
+        "sha256": "55cad7dec9f732583e5f142fa0ea62cad0f804c6e2736de04c66ae725402fceb"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        },
+        {
+          "path": "research/R5-network-extensions.md",
+          "sha256": "86d18f6dff3739b98d9c6de26b4e7b12a8bfede9837d2f0481f644a20e6628dc"
+        },
+        {
+          "path": "research/R8-historical-settings-and-roles.md",
+          "sha256": "fbed1304e19d3aee0d4deb8a9922fb1cd043a287990fb96b3cf80925da371e85"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Describe graph-relative degree, prominence, distance and partition-relative connection patterns",
+        "valid_questions": [
+          "Describe graph-relative degree, prominence, distance and partition-relative connection patterns"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Degree/strength, paths with explicit distance, PageRank, k-core, participation1−sum_g(s_ig/s_i)^2, module z using population SD",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "networkx"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_network_extensions.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "be71c740bcc571d0673b0bc8d257430afbc768c177f7c01ce3285fda12937105"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Population-ddof0 module z/shares implemented; no scientific qualitative hub/connector labels"
+    },
+    {
+      "method_id": "role_rank_sensitivity",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:rank_sensitivity",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R2-reliability.md",
+          "sha256": "94d200e4c5a404ea2dcbc078b7bd0bf4d76e71b69c02950c5a7f6b2ec191c218"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Diagnose the stability of a declared metric ranking across comparable constructions",
+        "valid_questions": [
+          "Diagnose the stability of a declared metric ranking across comparable constructions"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Average tie ranks, descriptive Spearman, top-k overlap and rank changes over the exact same identities",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_reliability.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "62eb7ac7b4ea1893061a070f8ddcee5f1309b7c52e05a13e67ed32d16337f439"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "formula_contract_implemented_not_full_deployment_equivalence",
+      "limits_or_gap": "Study-specific coverage, sensitivity, interpretation and review gates still apply"
+    },
+    {
+      "method_id": "literal_term_network",
+      "implementation_status": "implemented",
+      "entrypoint": "construct-network:literal_terms",
+      "source": {
+        "module": "metadata_networks.py",
+        "sha256": "40dc95a4dc8b6ee9c0b9cabe2d9c789a006f002cf73a76eec4226569e09896a0"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Describe observed lexical co-occurrence with auditable source text",
+        "valid_questions": [
+          "Describe observed lexical co-occurrence with auditable source text"
+        ],
+        "node_universe": "literal phrase IDs",
+        "edge_universe": "shared source works with exact phrase excerpts",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Distinct work support of Unicode normalized1–3word literal phrases; fields/punctuation separate; explicit support-ranked vocabulary",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional",
+          "ngrams": "explicit subset1..3",
+          "vocabulary": "min_support>=1, max_vocabulary1..10000",
+          "stopwords": "explicit list; no assumed universal language normalization"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_metadata.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "855c49c6483e621a7ef633acce2e982587205facdea173c2903ed7ffd755f5be"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Unicode whitespace-bounded phrases; gapped abstracts excluded; no multilingual semantic equivalence"
+    },
+    {
+      "method_id": "classifier_topic_network",
+      "implementation_status": "implemented",
+      "entrypoint": "construct-network:classifier_topics",
+      "source": {
+        "module": "metadata_networks.py",
+        "sha256": "40dc95a4dc8b6ee9c0b9cabe2d9c789a006f002cf73a76eec4226569e09896a0"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Describe recorded provider topic assignments under pinned classifier observations",
+        "valid_questions": [
+          "Describe recorded provider topic assignments under pinned classifier observations"
+        ],
+        "node_universe": "observed provider topic IDs",
+        "edge_universe": "work-linked topic score products and raw distinct-work support",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Distinct work raw support plus observed topic score_a*score_b weighting; maximum-score duplicate policy",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional",
+          "min_topic_score": "explicit finite0..1",
+          "duplicate_policy": "maximum_score"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_metadata.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "855c49c6483e621a7ef633acce2e982587205facdea173c2903ed7ffd755f5be"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Score products are weighting heuristic, not joint probabilities"
+    },
+    {
+      "method_id": "minilm_source_similarity",
+      "implementation_status": "implemented_optional_model",
+      "entrypoint": "text-model:encode + construct-network:semantic_similarity",
+      "source": {
+        "module": "text_models.py",
+        "sha256": "4b05930844b298bb1e3e2bea7c7000e288938b47b9b98335918ca1341e1e7655"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        },
+        {
+          "path": "research/R6-grounded-text.md",
+          "sha256": "183681f765e1491206e9e208d9cad371a17c34a4447aa35d1543f9bfdfa7eb26"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare frozen source text under an actual pinned sentence model or matched supplied vectors",
+        "valid_questions": [
+          "Compare frozen source text under an actual pinned sentence model or matched supplied vectors"
+        ],
+        "node_universe": "eligible source work IDs",
+        "edge_universe": "direct citing→cited links, shared references, or separately declared text similarity",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Actual pinned local MiniLM or supplied matched vectors; cosine=dot(u,v)/(norm(u)norm(v)); exact bounded pairs",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "embedding_runtime",
+          "local_minilm",
+          "psutil",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_metadata.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "855c49c6483e621a7ef633acce2e982587205facdea173c2903ed7ffd755f5be"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Actual local model assets and optional third-party runtime required; no downloads in studies"
+    },
+    {
+      "method_id": "semantic_comparison_and_sensitivity",
+      "implementation_status": "implemented",
+      "entrypoint": "diagnostics:partition_compare/construction_sensitivity",
+      "source": {
+        "module": "reliability.py",
+        "sha256": "d5859d5679319bd5a71ec5329b6cf207b3666d0cf9c024776643570aea325d32"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        },
+        {
+          "path": "research/R9-identity-and-crosswalk.md",
+          "sha256": "1cbc07a7ade6bfbdc47ad67500485981642c9b62d9046393a77ae7fee6cdab03"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare source partitions and text constructions without confusing entity types",
+        "valid_questions": [
+          "Compare source partitions and text constructions without confusing entity types"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Declared same-entity partition intersections with unmatched coverage and fixed-model/text construction variants",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_identity_crosswalk.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "67463664b89b2c2b559448281268b85d59128cda63eab79e98cfdf700e8d7fd0"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Same-kind ARI and evidence-bound source-reference crosswalk; cross-universe ARI unsupported"
+    },
+    {
+      "method_id": "collaboration_and_ego",
+      "implementation_status": "implemented",
+      "entrypoint": "construct-network:collaboration + diagnostics:ego",
+      "source": {
+        "module": "metadata_networks.py",
+        "sha256": "40dc95a4dc8b6ee9c0b9cabe2d9c789a006f002cf73a76eec4226569e09896a0"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Describe work-linked collaboration teams and explicitly scoped local neighborhoods",
+        "valid_questions": [
+          "Describe work-linked collaboration teams and explicitly scoped local neighborhoods"
+        ],
+        "node_universe": "stable author IDs, institution IDs or institution-derived country codes, separately",
+        "edge_universe": "work-specific team co-membership",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Distinct work teams: full pair1 or event fractional1/choose(team_size,2) before actor cutoff; induced undirected ego scope",
+        "representation": "weighted_pairwise",
+        "objective_or_score": "not_applicable_network_construction",
+        "optimizer_or_search": "explicit incidence projection or exact pair similarity",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "min_support": "integer>=1 where applicable",
+          "min_weight": "explicit finite threshold",
+          "counting": "full; collaboration additionally event_fractional"
+        },
+        "computational_cost": "Incidence size plus sum_event choose(degree,2); exact semantic pairs choose(n,2); no silent sampling",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "networkx",
+          "pyarrow"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_metadata.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "855c49c6483e621a7ef633acce2e982587205facdea173c2903ed7ffd755f5be"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "No institution ancestry rollup or inferred entity corrections"
+    },
+    {
+      "method_id": "publication_windows",
+      "implementation_status": "implemented",
+      "entrypoint": "temporal:publication_windows",
+      "source": {
+        "module": "temporal.py",
+        "sha256": "b6771b377aad870a6170b58576d0f1e0f13ecadccd7c33566e1a57148037535e"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Compare source-publication cohorts and their observed reference evidence",
+        "valid_questions": [
+          "Compare source-publication cohorts and their observed reference evidence"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Rebuild source incidence inside each declared publication-year window; retain coverage and original source IDs",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_temporal.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "f62ec751dd2e5c290162335cbf9c592f3e2d9548b660df5f43b83fedc645cadb"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Publication cohorts, not historical citation snapshots"
+    },
+    {
+      "method_id": "publication_activity_bursts",
+      "implementation_status": "implemented",
+      "entrypoint": "temporal:bursts",
+      "source": {
+        "module": "temporal.py",
+        "sha256": "b6771b377aad870a6170b58576d0f1e0f13ecadccd7c33566e1a57148037535e"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R3-actors-text-time.md",
+          "sha256": "4c2ab6e5cab492819a04ef7e48bf3228b2bb90ba6334465c630cc37045b6a1b8"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Diagnose changes in feature share relative to observed per-period exposure",
+        "valid_questions": [
+          "Diagnose changes in feature share relative to observed per-period exposure"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Finite binomial-rate states p_i=p0*s^i<=1, upward penalty max(0,new−old)*gamma*log(T), explicit exposed-period gaps/reset policy",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb",
+          "s": "finite>1",
+          "gamma": "finite>0",
+          "max_states": "1..100",
+          "observations": "integer0<=count<=exposure, or explicit gaps"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_temporal.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "f62ec751dd2e5c290162335cbf9c592f3e2d9548b660df5f43b83fedc645cadb"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Observed exposure diagnostic; no significance/attention inference"
+    },
+    {
+      "method_id": "keyword_headings",
+      "implementation_status": "experimental_optional_model",
+      "entrypoint": "text-model:headings",
+      "source": {
+        "module": "headings.py",
+        "sha256": "1a3ce5feeecfe0f860bb30069e114ac1bbaf2e39bb93bdf8e26714e25a977a52"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R6-grounded-text.md",
+          "sha256": "183681f765e1491206e9e208d9cad371a17c34a4447aa35d1543f9bfdfa7eb26"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Suggest provisional cluster headings grounded in distinct member phrases",
+        "valid_questions": [
+          "Suggest provisional cluster headings grounded in distinct member phrases"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Distinct member support/cluster size * log(1+mean capped count/frequency) *(.35+.65mean semantic)/sqrt(cluster occurrence), after per-document MMR",
+        "representation": "source-work cluster phrase/document embeddings",
+        "objective_or_score": "historical custom provisional heading score",
+        "optimizer_or_search": "MMR candidate selection and deterministic aggregation",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "embedding_runtime",
+          "local_minilm",
+          "psutil"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_headings.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d2bff56aca172a849774b2f5a5f9c86d49091af70c8dbfd6661d540bbd918fc0"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Historical custom ranking; source integrity distinct from semantic review"
+    },
+    {
+      "method_id": "qwen_description",
+      "implementation_status": "experimental_optional_model",
+      "entrypoint": "text-model:describe",
+      "source": {
+        "module": "text_models.py",
+        "sha256": "4b05930844b298bb1e3e2bea7c7000e288938b47b9b98335918ca1341e1e7655"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R6-grounded-text.md",
+          "sha256": "183681f765e1491206e9e208d9cad371a17c34a4447aa35d1543f9bfdfa7eb26"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Suggest a provisional evidence-linked summary with boundary material and explicit abstention",
+        "valid_questions": [
+          "Suggest a provisional evidence-linked summary with boundary material and explicit abstention"
+        ],
+        "node_universe": "member IDs and separately tagged neighbor IDs",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Actual pinned local model output; exact schema/member-ID/field/quote integrity, at most one same-input repair; no semantic entailment certificate",
+        "representation": "frozen source-work cluster text sample",
+        "objective_or_score": "provisional evidence-bound JSON generation",
+        "optimizer_or_search": "local pinned Qwen deterministic sampling settings",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [
+          "local_qwen",
+          "psutil"
+        ],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_headings.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "d2bff56aca172a849774b2f5a5f9c86d49091af70c8dbfd6661d540bbd918fc0"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Named clean prompt version; historical prompt parity false; semantic review not_assessed"
+    },
+    {
+      "method_id": "provenance_and_validation_dimensions",
+      "implementation_status": "implemented",
+      "entrypoint": "validate/review/report/export",
+      "source": {
+        "module": "store.py",
+        "sha256": "4d5c83cf5ab0608393b1efe5c63c06a594422c6303e1eba9676cf92cc3042752"
+      },
+      "scientific_packets": [
+        {
+          "path": "research/R1-core-methods.md",
+          "sha256": "6621da27f6321d7640e4738bc2e2b6b4f887d0b38993d30390fe6193b9f88102"
+        },
+        {
+          "path": "research/R7-research-reasoning-and-governance.md",
+          "sha256": "b098c02c7b08579ec68963996c662288f32a9db873cd482615cf2ded9be161c9"
+        }
+      ],
+      "scientific_contract": {
+        "purpose": "Preserve a reproducible research record and separate unperformed assurance gates",
+        "valid_questions": [
+          "Preserve a reproducible research record and separate unperformed assurance gates"
+        ],
+        "node_universe": "Declared same-entity analytical universe; unmatched/isolate counts preserved",
+        "edge_universe": "Observed incidence or immutable graph edges; display masks never change inputs",
+        "direction": "directed citing→cited for direct citation; otherwise explicitly declared supported scope",
+        "mathematical_definition": "Versioned protocol, source/runtime/artifact SHA256, distinct executed/failed/not_assessed evidence and bound external review records",
+        "representation": "operation_specific_declared_input",
+        "objective_or_score": "descriptive_diagnostic; no optimization objective substitution",
+        "optimizer_or_search": "deterministic calculation or explicitly seeded diagnostic",
+        "input_requirements": "Pinned eligible source records, explicit identity/coverage policy and finite resource budget",
+        "counting": "Explicit full/fractional/event policy in effective settings",
+        "normalization": "Explicit per-method policy; never inferred from a default",
+        "parameters_and_ranges": {
+          "resources": "Protocol max_files/max_rows/max_pairs/memory_mb/threads; optional max_seconds/max_disk_mb"
+        },
+        "computational_cost": "Bounded by explicit event/pair/statistic workload before scientific execution; see exact computational specification",
+        "validation_required": [
+          "numerical invariants and independent reference where available",
+          "data coverage and appropriate construction/seed/null sensitivity",
+          "source-level interpretation and required independent review"
+        ],
+        "when_not_to_use": "Incomplete observed metadata does not identify complete scholarly populations, causality, thematic truth or scientific quality",
+        "runtime_dependencies": [],
+        "runtime_available": true,
+        "runtime_probe_scope": "Module/local-asset/pinned-image discovery only; hash/compatibility checks occur at execution, not scientific verification"
+      },
+      "computational_test_source": {
+        "path": "tests/test_foundation.py",
+        "exists_in_checkout": true,
+        "bundled_source_present": true,
+        "sha256": "97547e660482e32cdefe513b8515fbcf129c8150fae2ea96f6dcc261de01891f"
+      },
+      "scientific_assurance": "not_assessed",
+      "expert_approval": "not_assessed",
+      "historical_fixture_results": "not_inherited",
+      "historical_exact_parity": "not_assessed",
+      "limits_or_gap": "Expert/reviewer independence cannot be fabricated by runtime"
+    }
+  ],
+  "registered_extensions": [
+    {
+      "method_id": "motif_null_evaluation",
+      "entrypoint": "diagnostics:motif_evaluation",
+      "purpose": "Compare complete induced-triad family with an explicitly justified degree-preserving binary null",
+      "source": {
+        "module": "network_evaluation.py",
+        "sha256": "bd6c9fbaa3b0e06527cdf7dfac8d0637a302eb845ba3f9788a5842503d26783d"
+      },
+      "test_source": {
+        "path": "tests/test_network_evaluation.py",
+        "sha256": "b2588355e328988a89d85a14262229d37f1eb430731bf768f4841639db4d91b2"
+      },
+      "research": [
+        {
+          "path": "research/R12-motif-and-forecast-evaluation.md",
+          "sha256": "89c9086210cd06b8338b256d38eaaee0189324a483f5a30057cd1aeacf87e9e9"
+        }
+      ],
+      "limits": "Exact enumeration is limited to tiny graphs; edge swaps have unassessed mixing and are not functional inference",
+      "runtime_availability": true,
+      "scientific_assurance": "not_assessed"
+    },
+    {
+      "method_id": "temporal_link_evaluation",
+      "entrypoint": "diagnostics:temporal_link_evaluation",
+      "purpose": "Evaluate training-only link ranks against a later fixed-universe observation",
+      "source": {
+        "module": "network_evaluation.py",
+        "sha256": "bd6c9fbaa3b0e06527cdf7dfac8d0637a302eb845ba3f9788a5842503d26783d"
+      },
+      "test_source": {
+        "path": "tests/test_network_evaluation.py",
+        "sha256": "b2588355e328988a89d85a14262229d37f1eb430731bf768f4841639db4d91b2"
+      },
+      "research": [
+        {
+          "path": "research/R12-motif-and-forecast-evaluation.md",
+          "sha256": "89c9086210cd06b8338b256d38eaaee0189324a483f5a30057cd1aeacf87e9e9"
+        }
+      ],
+      "limits": "Requires identical construction specifications and independently reviewed availability evidence; simulated/retrospective data do not establish forecasts",
+      "runtime_availability": true,
+      "scientific_assurance": "not_assessed"
+    }
+  ],
+  "additional_operation_families": [
+    "raw rich club",
+    "custom ideal-pattern core-periphery",
+    "directed triad census",
+    "nonprobabilistic link scores",
+    "real shared-node multiplex",
+    "real node-slice temporal Leiden",
+    "explicit-null motif enrichment",
+    "conditional time-respecting link evaluation"
+  ],
+  "operation_contracts": {
+    "schema_version": "bnr.operation-contracts.v1",
+    "stages": {
+      "build_corpus": {
+        "type": "object",
+        "properties": {
+          "reviewed_identity_map": {
+            "type": "array"
+          },
+          "selection_id": {
+            "type": "string"
+          },
+          "eligibility": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "audit_corpus": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "construct_network": {
+        "direct_citation": {
+          "type": "object",
+          "properties": {
+            "counting": {
+              "type": "string",
+              "enum": [
+                "full",
+                "event_fractional",
+                "score_product"
+              ]
+            },
+            "normalization": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "cosine",
+                "association_strength_unscaled"
+              ]
+            },
+            "min_support": {
+              "type": "integer"
+            },
+            "min_occurrence": {
+              "type": "integer"
+            },
+            "min_weight": {
+              "type": "number"
+            },
+            "method": {
+              "const": "direct_citation"
+            }
+          },
+          "required": [
+            "counting",
+            "normalization",
+            "min_support",
+            "min_occurrence",
+            "min_weight",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "bibliographic_coupling": {
+          "type": "object",
+          "properties": {
+            "counting": {
+              "type": "string",
+              "enum": [
+                "full",
+                "event_fractional",
+                "score_product"
+              ]
+            },
+            "normalization": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "cosine",
+                "association_strength_unscaled"
+              ]
+            },
+            "min_support": {
+              "type": "integer"
+            },
+            "min_occurrence": {
+              "type": "integer"
+            },
+            "min_weight": {
+              "type": "number"
+            },
+            "method": {
+              "const": "bibliographic_coupling"
+            }
+          },
+          "required": [
+            "counting",
+            "normalization",
+            "min_support",
+            "min_occurrence",
+            "min_weight",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "co_citation": {
+          "type": "object",
+          "properties": {
+            "counting": {
+              "type": "string",
+              "enum": [
+                "full",
+                "event_fractional",
+                "score_product"
+              ]
+            },
+            "normalization": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "cosine",
+                "association_strength_unscaled"
+              ]
+            },
+            "min_support": {
+              "type": "integer"
+            },
+            "min_occurrence": {
+              "type": "integer"
+            },
+            "min_weight": {
+              "type": "number"
+            },
+            "method": {
+              "const": "co_citation"
+            }
+          },
+          "required": [
+            "counting",
+            "normalization",
+            "min_support",
+            "min_occurrence",
+            "min_weight",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "collaboration": {
+          "type": "object",
+          "properties": {
+            "actor_kind": {
+              "type": "string",
+              "enum": [
+                "author",
+                "institution",
+                "country"
+              ]
+            },
+            "counting": {
+              "type": "string",
+              "enum": [
+                "full",
+                "event_fractional",
+                "score_product"
+              ]
+            },
+            "min_publications": {
+              "type": "integer"
+            },
+            "method": {
+              "const": "collaboration"
+            }
+          },
+          "required": [
+            "actor_kind",
+            "counting",
+            "min_publications",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "literal_terms": {
+          "type": "object",
+          "properties": {
+            "counting": {
+              "type": "string",
+              "enum": [
+                "full",
+                "event_fractional",
+                "score_product"
+              ]
+            },
+            "normalization": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "cosine",
+                "association_strength_unscaled"
+              ]
+            },
+            "ngrams": {
+              "type": "array"
+            },
+            "stopwords": {
+              "type": "array"
+            },
+            "max_text_chars": {
+              "type": "integer"
+            },
+            "min_support": {
+              "type": "integer"
+            },
+            "max_vocabulary": {
+              "type": "integer"
+            },
+            "method": {
+              "const": "literal_terms"
+            }
+          },
+          "required": [
+            "counting",
+            "normalization",
+            "ngrams",
+            "stopwords",
+            "max_text_chars",
+            "min_support",
+            "max_vocabulary",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "classifier_topics": {
+          "type": "object",
+          "properties": {
+            "counting": {
+              "type": "string",
+              "enum": [
+                "full",
+                "event_fractional",
+                "score_product"
+              ]
+            },
+            "duplicate_policy": {
+              "type": "string",
+              "enum": [
+                "maximum_score"
+              ]
+            },
+            "min_topic_score": {
+              "type": "number"
+            },
+            "method": {
+              "const": "classifier_topics"
+            }
+          },
+          "required": [
+            "counting",
+            "duplicate_policy",
+            "min_topic_score",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "semantic_similarity": {
+          "type": "object",
+          "properties": {
+            "vectors_ref": {
+              "type": "object"
+            },
+            "min_similarity": {
+              "type": "number"
+            },
+            "method": {
+              "const": "semantic_similarity"
+            }
+          },
+          "required": [
+            "vectors_ref",
+            "min_similarity",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "co_citation_hypergraph": {
+          "type": "object",
+          "properties": {
+            "min_size": {
+              "type": "integer"
+            },
+            "max_size": {
+              "type": "integer"
+            },
+            "min_support": {
+              "type": "integer"
+            },
+            "max_hyperedges": {
+              "type": "integer"
+            },
+            "max_memberships": {
+              "type": "integer"
+            },
+            "method": {
+              "const": "co_citation_hypergraph"
+            }
+          },
+          "required": [
+            "min_size",
+            "max_size",
+            "min_support",
+            "max_hyperedges",
+            "max_memberships",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "coupling_hypergraph": {
+          "type": "object",
+          "properties": {
+            "min_size": {
+              "type": "integer"
+            },
+            "max_size": {
+              "type": "integer"
+            },
+            "min_support": {
+              "type": "integer"
+            },
+            "max_hyperedges": {
+              "type": "integer"
+            },
+            "max_memberships": {
+              "type": "integer"
+            },
+            "method": {
+              "const": "coupling_hypergraph"
+            }
+          },
+          "required": [
+            "min_size",
+            "max_size",
+            "min_support",
+            "max_hyperedges",
+            "max_memberships",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "higher_order_pair_projection": {
+          "type": "object",
+          "properties": {
+            "hypergraph_spec": {
+              "type": "object"
+            },
+            "weighting": {
+              "type": "string",
+              "enum": [
+                "source_max_order_log2_experimental",
+                "distinct_source_binary"
+              ]
+            },
+            "normalization": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "cosine",
+                "association_strength_unscaled"
+              ]
+            },
+            "method": {
+              "const": "higher_order_pair_projection"
+            }
+          },
+          "required": [
+            "hypergraph_spec",
+            "weighting",
+            "normalization",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "run_analysis": {
+        "oneOf": [
+          {
+            "title": "leiden_cpm",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "iterations": {
+                "type": "integer"
+              },
+              "resolution": {
+                "type": "number"
+              },
+              "path_distance": {
+                "type": "string",
+                "enum": [
+                  "unweighted",
+                  "inverse_similarity"
+                ]
+              },
+              "max_exact_path_nodes": {
+                "type": "integer"
+              },
+              "compute_metrics": {
+                "type": "boolean"
+              },
+              "optimizer": {
+                "const": "leiden"
+              },
+              "objective": {
+                "const": "cpm"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "iterations",
+              "resolution",
+              "optimizer",
+              "objective"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "compute_metrics": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "compute_metrics"
+                  ]
+                },
+                "then": {},
+                "else": {
+                  "required": [
+                    "path_distance"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "title": "leiden_modularity",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "iterations": {
+                "type": "integer"
+              },
+              "path_distance": {
+                "type": "string",
+                "enum": [
+                  "unweighted",
+                  "inverse_similarity"
+                ]
+              },
+              "max_exact_path_nodes": {
+                "type": "integer"
+              },
+              "compute_metrics": {
+                "type": "boolean"
+              },
+              "optimizer": {
+                "const": "leiden"
+              },
+              "objective": {
+                "const": "modularity"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "iterations",
+              "optimizer",
+              "objective"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "compute_metrics": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "compute_metrics"
+                  ]
+                },
+                "then": {},
+                "else": {
+                  "required": [
+                    "path_distance"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "title": "leiden_bipartite_cpm",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "iterations": {
+                "type": "integer"
+              },
+              "resolution": {
+                "type": "number"
+              },
+              "optimizer": {
+                "const": "leiden"
+              },
+              "objective": {
+                "const": "bipartite_CPM"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "iterations",
+              "resolution",
+              "optimizer",
+              "objective"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "infomap",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "flow_model": {
+                "type": "string",
+                "enum": [
+                  "undirected",
+                  "directed"
+                ]
+              },
+              "two_level": {
+                "type": "boolean"
+              },
+              "markov_time": {
+                "type": "number"
+              },
+              "trials": {
+                "type": "integer"
+              },
+              "optimizer": {
+                "const": "infomap"
+              },
+              "objective": {
+                "const": "map_equation"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "flow_model",
+              "two_level",
+              "markov_time",
+              "trials",
+              "optimizer",
+              "objective"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "nested_sbm",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "weight_policy": {
+                "type": "string"
+              },
+              "mcmc_iterations": {
+                "type": "integer"
+              },
+              "timeout_seconds": {
+                "type": "integer"
+              },
+              "optimizer": {
+                "const": "nested_sbm"
+              },
+              "objective": {
+                "const": "nested_sbm_mdl"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "weight_policy",
+              "mcmc_iterations",
+              "timeout_seconds",
+              "optimizer",
+              "objective"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "direct_hypergraph",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "max_passes": {
+                "type": "integer"
+              },
+              "gamma": {
+                "type": "number"
+              },
+              "reward": {
+                "type": "string",
+                "enum": [
+                  "strict",
+                  "majority",
+                  "linear",
+                  "quadratic"
+                ]
+              },
+              "optimizer": {
+                "const": "bounded_single_vertex_greedy"
+              },
+              "objective": {
+                "const": "direct_hypergraph_Q"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "max_passes",
+              "gamma",
+              "reward",
+              "optimizer",
+              "objective"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "spectral",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "kmeans_iterations": {
+                "type": "integer"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "component_policy": {
+                "type": "string",
+                "enum": [
+                  "require_connected"
+                ]
+              },
+              "optimizer": {
+                "const": "experimental_trial"
+              },
+              "trial": {
+                "const": "spectral"
+              }
+            },
+            "required": [
+              "representation",
+              "k",
+              "kmeans_iterations",
+              "seed",
+              "component_policy",
+              "optimizer",
+              "trial"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "local_diffusion",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seed_node": {
+                "type": "string"
+              },
+              "reset_probability": {
+                "type": "number"
+              },
+              "tolerance": {
+                "type": "number"
+              },
+              "max_iterations": {
+                "type": "integer"
+              },
+              "optimizer": {
+                "const": "experimental_trial"
+              },
+              "trial": {
+                "const": "local_diffusion"
+              }
+            },
+            "required": [
+              "representation",
+              "seed_node",
+              "reset_probability",
+              "tolerance",
+              "max_iterations",
+              "optimizer",
+              "trial"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "aon_profile_surrogate",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "max_passes": {
+                "type": "integer"
+              },
+              "assortative_only": {
+                "type": "boolean"
+              },
+              "optimizer": {
+                "const": "experimental_trial"
+              },
+              "trial": {
+                "const": "aon_profile_surrogate"
+              }
+            },
+            "required": [
+              "representation",
+              "k",
+              "seeds",
+              "max_passes",
+              "assortative_only",
+              "optimizer",
+              "trial"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "balanced_cut",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "k": {
+                "type": "integer"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "max_passes": {
+                "type": "integer"
+              },
+              "min_block_size": {
+                "type": "integer"
+              },
+              "max_block_size": {
+                "type": "integer"
+              },
+              "optimizer": {
+                "const": "experimental_trial"
+              },
+              "trial": {
+                "const": "balanced_cut"
+              }
+            },
+            "required": [
+              "representation",
+              "k",
+              "seeds",
+              "max_passes",
+              "min_block_size",
+              "max_block_size",
+              "optimizer",
+              "trial"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "categorical_alignment",
+            "type": "object",
+            "properties": {
+              "representation": {
+                "type": "string"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "max_passes": {
+                "type": "integer"
+              },
+              "edge_categories": {
+                "type": "object"
+              },
+              "category_evidence": {
+                "type": "object"
+              },
+              "optimizer": {
+                "const": "experimental_trial"
+              },
+              "trial": {
+                "const": "categorical_alignment"
+              }
+            },
+            "required": [
+              "representation",
+              "seeds",
+              "max_passes",
+              "edge_categories",
+              "category_evidence",
+              "optimizer",
+              "trial"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "shared_node_multiplex",
+            "type": "object",
+            "properties": {
+              "layer_job_ids": {
+                "type": "array"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "iterations": {
+                "type": "integer"
+              },
+              "resolutions": {
+                "type": "array"
+              },
+              "layer_weights": {
+                "type": "array"
+              },
+              "optimizer": {
+                "const": "leiden_joint_layers"
+              },
+              "mode": {
+                "const": "shared_node_multiplex"
+              }
+            },
+            "required": [
+              "layer_job_ids",
+              "seeds",
+              "iterations",
+              "resolutions",
+              "layer_weights",
+              "optimizer",
+              "mode"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "title": "temporal_slices",
+            "type": "object",
+            "properties": {
+              "layer_job_ids": {
+                "type": "array"
+              },
+              "seeds": {
+                "type": "array"
+              },
+              "iterations": {
+                "type": "integer"
+              },
+              "resolutions": {
+                "type": "array"
+              },
+              "omega": {
+                "type": "number"
+              },
+              "optimizer": {
+                "const": "leiden_joint_layers"
+              },
+              "mode": {
+                "const": "temporal_slices"
+              }
+            },
+            "required": [
+              "layer_job_ids",
+              "seeds",
+              "iterations",
+              "resolutions",
+              "omega",
+              "optimizer",
+              "mode"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "constraints": "Representation, objective and optimizer remain separate. Metrics require declared path distance when computed. Parameter and graph compatibility are checked by the selected engine."
+      },
+      "validate": {
+        "type": "object",
+        "properties": {
+          "max_verifier_nodes": {
+            "type": "string"
+          },
+          "verifier": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "report": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "export": {
+        "type": "object",
+        "properties": {
+          "max_export_bytes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "identity": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "diagnostics": {
+        "partition_compare": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "object"
+            },
+            "b": {
+              "type": "object"
+            },
+            "kind_a": {
+              "type": "string"
+            },
+            "kind_b": {
+              "type": "string"
+            },
+            "intersection": {
+              "type": "boolean"
+            },
+            "operation": {
+              "const": "partition_compare"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "kind_a",
+            "kind_b",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "rank_sensitivity": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "object"
+            },
+            "b": {
+              "type": "object"
+            },
+            "top_k": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "rank_sensitivity"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "top_k",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "overlap_test": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "overlap_test"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "switch_null": {
+          "type": "object",
+          "properties": {
+            "seed": {
+              "type": "integer"
+            },
+            "draws": {
+              "type": "integer"
+            },
+            "burnin_attempts": {
+              "type": "integer"
+            },
+            "thinning_attempts": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "switch_null"
+            }
+          },
+          "required": [
+            "seed",
+            "draws",
+            "burnin_attempts",
+            "thinning_attempts",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "disparity_mask": {
+          "type": "object",
+          "properties": {
+            "alpha": {
+              "type": "number"
+            },
+            "endpoint_rule": {
+              "type": "string",
+              "enum": [
+                "or",
+                "and"
+              ]
+            },
+            "operation": {
+              "const": "disparity_mask"
+            }
+          },
+          "required": [
+            "alpha",
+            "endpoint_rule",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "construction_sensitivity": {
+          "type": "object",
+          "properties": {
+            "variants": {
+              "type": "array"
+            },
+            "operation": {
+              "const": "construction_sensitivity"
+            }
+          },
+          "required": [
+            "variants",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "incidence_resampling": {
+          "type": "object",
+          "properties": {
+            "seed": {
+              "type": "integer"
+            },
+            "draws": {
+              "type": "integer"
+            },
+            "universe_policy": {
+              "type": "string",
+              "enum": [
+                "fixed_original_nodes"
+              ]
+            },
+            "operation": {
+              "const": "incidence_resampling"
+            }
+          },
+          "required": [
+            "seed",
+            "draws",
+            "universe_policy",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "settings_scan": {
+          "type": "object",
+          "properties": {
+            "settings": {
+              "type": "array"
+            },
+            "operation": {
+              "const": "settings_scan"
+            }
+          },
+          "required": [
+            "settings",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "historical_settings": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "enum": [
+                "historical_auto_cpm_v3",
+                "historical_method_settings_v3"
+              ]
+            },
+            "optimizer": {
+              "type": "string"
+            },
+            "representation": {
+              "type": "string"
+            },
+            "iterations": {
+              "type": "integer"
+            },
+            "current_resolution": {
+              "type": "number"
+            },
+            "direct_optimizer": {
+              "type": "string"
+            },
+            "reward": {
+              "type": "string",
+              "enum": [
+                "strict",
+                "majority",
+                "linear",
+                "quadratic"
+              ]
+            },
+            "operation": {
+              "const": "historical_settings"
+            }
+          },
+          "required": [
+            "profile",
+            "optimizer",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "structural_metrics": {
+          "type": "object",
+          "properties": {
+            "metrics": {
+              "type": "array"
+            },
+            "path_distance": {
+              "type": "string",
+              "enum": [
+                "unweighted",
+                "inverse_similarity"
+              ]
+            },
+            "eigenvector": {
+              "type": "object"
+            },
+            "pagerank": {
+              "type": "object"
+            },
+            "operation": {
+              "const": "structural_metrics"
+            }
+          },
+          "required": [
+            "metrics",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "triad_census": {
+          "type": "object",
+          "properties": {
+            "weight_policy": {
+              "type": "string"
+            },
+            "operation": {
+              "const": "triad_census"
+            }
+          },
+          "required": [
+            "weight_policy",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "link_scores": {
+          "type": "object",
+          "properties": {
+            "algorithm": {
+              "type": "string",
+              "enum": [
+                "common_neighbors",
+                "jaccard",
+                "adamic_adar"
+              ]
+            },
+            "candidates": {
+              "type": "array"
+            },
+            "operation": {
+              "const": "link_scores"
+            }
+          },
+          "required": [
+            "algorithm",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "core_periphery": {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string"
+            },
+            "seeds": {
+              "type": "array"
+            },
+            "max_passes": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "core_periphery"
+            }
+          },
+          "required": [
+            "search",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "ego": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string"
+            },
+            "hops": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "ego"
+            }
+          },
+          "required": [
+            "root",
+            "hops",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "source_reference_crosswalk": {
+          "type": "object",
+          "properties": {
+            "source_network_job": {
+              "type": "string"
+            },
+            "source_analysis_job": {
+              "type": "string"
+            },
+            "reference_network_job": {
+              "type": "string"
+            },
+            "reference_analysis_job": {
+              "type": "string"
+            },
+            "source_cluster": {},
+            "reference_aliases": {
+              "type": "string"
+            },
+            "operation": {
+              "const": "source_reference_crosswalk"
+            }
+          },
+          "required": [
+            "source_network_job",
+            "source_analysis_job",
+            "reference_network_job",
+            "reference_analysis_job",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "motif_evaluation": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string"
+            },
+            "weight_policy": {
+              "type": "string"
+            },
+            "null_model": {
+              "type": "string"
+            },
+            "null_justification": {
+              "type": "string"
+            },
+            "replicates": {
+              "type": "integer"
+            },
+            "swaps_per_replicate": {
+              "type": "integer"
+            },
+            "max_tries": {
+              "type": "integer"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "motif_evaluation"
+            }
+          },
+          "required": [
+            "mode",
+            "weight_policy",
+            "null_model",
+            "null_justification",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "temporal_link_evaluation": {
+          "type": "object",
+          "properties": {
+            "training_network_job": {
+              "type": "string"
+            },
+            "observation_network_job": {
+              "type": "string"
+            },
+            "training_as_of": {
+              "type": "string"
+            },
+            "observation_as_of": {
+              "type": "string"
+            },
+            "availability_policy": {
+              "type": "string"
+            },
+            "evidence_mode": {
+              "type": "string",
+              "enum": [
+                "archived_snapshots",
+                "simulated_chronology",
+                "retrospective_reconstruction"
+              ]
+            },
+            "weight_policy": {
+              "type": "string"
+            },
+            "algorithms": {
+              "type": "array"
+            },
+            "k": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "temporal_link_evaluation"
+            }
+          },
+          "required": [
+            "training_network_job",
+            "observation_network_job",
+            "training_as_of",
+            "observation_as_of",
+            "availability_policy",
+            "evidence_mode",
+            "weight_policy",
+            "algorithms",
+            "k",
+            "operation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "temporal": {
+        "bursts": {
+          "type": "object",
+          "properties": {
+            "periods": {
+              "type": "array"
+            },
+            "s": {
+              "type": "number"
+            },
+            "gamma": {
+              "type": "number"
+            },
+            "max_states": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "bursts"
+            }
+          },
+          "required": [
+            "periods",
+            "s",
+            "gamma",
+            "max_states",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "publication_windows": {
+          "type": "object",
+          "properties": {
+            "windows": {
+              "type": "array"
+            },
+            "missing_date_policy": {
+              "type": "string",
+              "enum": [
+                "exclude_and_report"
+              ]
+            },
+            "reference_universe_policy": {
+              "type": "string",
+              "enum": [
+                "rebuild_per_period"
+              ]
+            },
+            "network_spec": {
+              "type": "object"
+            },
+            "operation": {
+              "const": "publication_windows"
+            }
+          },
+          "required": [
+            "windows",
+            "missing_date_policy",
+            "reference_universe_policy",
+            "network_spec",
+            "operation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "text_model": {
+        "encode": {
+          "type": "object",
+          "properties": {
+            "preset_id": {
+              "type": "string"
+            },
+            "text_mode": {
+              "type": "string",
+              "enum": [
+                "short256",
+                "chunks240"
+              ]
+            },
+            "max_total_characters": {
+              "type": "integer"
+            },
+            "timeout_seconds": {
+              "type": "integer"
+            },
+            "max_candidates_per_document": {
+              "type": "integer"
+            },
+            "stopwords": {
+              "type": "array"
+            },
+            "operation": {
+              "const": "encode"
+            }
+          },
+          "required": [
+            "preset_id",
+            "text_mode",
+            "max_total_characters",
+            "timeout_seconds",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "headings": {
+          "type": "object",
+          "properties": {
+            "preset_id": {
+              "type": "string"
+            },
+            "text_mode": {
+              "type": "string",
+              "enum": [
+                "short256",
+                "chunks240"
+              ]
+            },
+            "max_total_characters": {
+              "type": "integer"
+            },
+            "timeout_seconds": {
+              "type": "integer"
+            },
+            "max_candidates_per_document": {
+              "type": "integer"
+            },
+            "stopwords": {
+              "type": "array"
+            },
+            "operation": {
+              "const": "headings"
+            }
+          },
+          "required": [
+            "preset_id",
+            "text_mode",
+            "max_total_characters",
+            "timeout_seconds",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        "describe": {
+          "type": "object",
+          "properties": {
+            "preset_id": {
+              "type": "string"
+            },
+            "cluster": {},
+            "selection_rule": {
+              "type": "string",
+              "enum": [
+                "sorted_id_capped_interpretive_sample"
+              ]
+            },
+            "max_output_tokens": {
+              "type": "integer"
+            },
+            "context_tokens": {
+              "type": "integer"
+            },
+            "timeout_seconds": {
+              "type": "integer"
+            },
+            "neighbor_ids": {
+              "type": "array"
+            },
+            "repair_attempts": {
+              "type": "integer"
+            },
+            "operation": {
+              "const": "describe"
+            }
+          },
+          "required": [
+            "preset_id",
+            "cluster",
+            "selection_rule",
+            "max_output_tokens",
+            "context_tokens",
+            "timeout_seconds",
+            "operation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "interpretation": {
+        "type": "object",
+        "properties": {
+          "memo": {
+            "type": "string"
+          },
+          "counterexample_ids": {
+            "type": "array"
+          },
+          "source_ids": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      },
+      "review": {
+        "type": "object",
+        "properties": {
+          "review_report": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "constraints": "Stage-specific formulas, prerequisites and parameter bounds in method_get/knowledge; engine validates before computation"
+      }
+    },
+    "opaque_artifact_ref": {
+      "required": [
+        "job_id",
+        "artifact_name",
+        "sha256"
+      ],
+      "scope": "Completed current-study declared artifact only; source bytes verified before translation"
+    },
+    "scientific_assurance": "not_assessed"
+  },
+  "limits": "Discovery and schemas do not establish execution. Native app-only variants, UI options and newly cataloged methods require the separate coverage ledger. Runtime availability reflects bounded module/asset discovery, not a new method run."
+}

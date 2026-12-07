@@ -1,0 +1,17 @@
+{
+  "representation": "weighted_pairwise",
+  "optimizer": "leiden",
+  "objective": "modularity",
+  "resolution": null,
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ],
+  "iterations": 10,
+  "compute_metrics": false,
+  "path_distance": "unweighted",
+  "max_exact_path_nodes": 2000
+}

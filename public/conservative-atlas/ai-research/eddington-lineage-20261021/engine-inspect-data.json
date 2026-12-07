@@ -1,0 +1,77 @@
+{
+  "id": "20261021T184647120644-c837103d",
+  "stage": "inspect_data",
+  "state": "completed",
+  "elapsed_seconds": 0.079,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\study\\eddington-lineage-20261021-v3\\jobs\\20261021T184647120644-c837103d",
+  "artifacts": [
+    "jobs/20261021T184647120644-c837103d/progress.json",
+    "jobs/20261021T184647120644-c837103d/source-inspection.json"
+  ],
+  "result": {
+    "schema_version": "bnr.source-inspection.v1",
+    "inspected_at": "2026-10-21T18:46:47.336864+00:00",
+    "files": [
+      {
+        "path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\graph-input.parquet",
+        "bytes": 489871,
+        "sha256": "b28c0d30ef720f72c1187d7c240a697920c215237f9556d3715562967e103cad",
+        "rows": 1562,
+        "schema": [
+          {
+            "name": "id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "doi",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "display_name",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "publication_year",
+            "type": "BIGINT"
+          },
+          {
+            "name": "type",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "referenced_works",
+            "type": "VARCHAR[]"
+          },
+          {
+            "name": "language",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "is_retracted",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "retained_full_record_sha256",
+            "type": "VARCHAR"
+          }
+        ]
+      }
+    ],
+    "selected_file_count": 1,
+    "snapshot_completeness": "not_assessed",
+    "scope": "Explicit selected local files only; not a snapshot-wide inventory",
+    "source_request": {
+      "root": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot",
+      "files": [
+        "graph-input.parquet"
+      ],
+      "max_input_bytes": 20000000,
+      "query": {},
+      "eligibility": {}
+    }
+  }
+}

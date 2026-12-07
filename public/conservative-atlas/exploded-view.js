@@ -179,7 +179,7 @@
           return;
         }
         status.hidden = false;
-        const coupling = graph.canvasKind === "coupling";
+        const coupling = graph.canvasKind === "coupling" || graph.studyDisplay?.hypergraphKind === "coupling";
         if (cachedGraph !== graph) {
           cachedGraph = graph;
           cachedError = null;
@@ -299,7 +299,7 @@
   if (typeof window !== "undefined") {
     window.coCitationCombinations = combinationsForEdge;
     window.openClusterCombinationLayers = (options) => window.openCoCitationLayers({ ...options, bundles: [], order: "all", providedGroups: options.groups });
-    window.openCoCitationLayers = ({ edge, bundles = [], nodes, order, maximumOrder, minimumSupport = 5, nodeColor, sourceArticles, providedGroups, total, clusterLabel, clusterId, coupling = false, initialSize, initialCombination }) => {
+    window.openCoCitationLayers = ({ edge, bundles = [], nodes, order, maximumOrder, minimumSupport = 5, nodeColor, sourceArticles, providedGroups, total, clusterLabel, clusterId, coupling = false, initialSize, initialCombination, graph = window.atlasSharedCanvas?.graph() }) => {
       const previousFocus = document.activeElement, index = new Map(nodes.map((node) => [node.id, node]));
       const make = (tag, content = "", className = "") => {
         const element = document.createElement(tag);
@@ -315,8 +315,9 @@
       };
       const dialog = make("dialog", "", "exploded-dialog exploded-continuous");
       dialog.setAttribute("aria-label", "Exploded co-citation combinations");
-      const header = make("header"), heading = make("div");
-      heading.append(make("h2", providedGroups ? "Inside " + clusterLabel : "Inside this connection"), make("p", "Scroll to focus a layer and update its articles. Each layer is one exact " + (coupling ? "shared-reference group" : "combination") + "; dotted guides show article identity, not citation relationships."));
+      const header = make("header"), heading = make("div"), clusterHighlight = make("div", "", "exploded-cluster-important");
+      heading.append(make("h2", providedGroups ? "Inside " + clusterLabel : "Inside this connection"), make("p", "Scroll to focus a layer and update its articles. Each layer is one exact " + (coupling ? "shared-reference group" : "combination") + "; dotted guides show article identity, not citation relationships."), clusterHighlight);
+      if (clusterId) window.ATLAS_HIGHLIGHTS?.mountCluster(clusterHighlight, graph, clusterId);
       const close = make("button", "Return to network", "exploded-return");
       close.type = "button";
       header.append(heading, close);
@@ -453,8 +454,35 @@
         svgElement("circle", { cx: point.x, cy: point.y, r: included ? 7 : 4, fill: included && nodeColor ? nodeColor(node) : "var(--surface)", stroke: included ? "var(--ink)" : "var(--muted)", "stroke-width": 1.2, opacity: included ? 1 : 0.25 }, marker);
         svgElement("title", {}, marker).textContent = (included ? "Member: " : "Context only: ") + (node?.label || id);
         if (included) svgElement("text", { x: point.x + 9, y: point.y + 3, fill: "var(--ink)", "font-size": 9 }, marker).textContent = memberLabel(id);
+        decorateLayerHighlight(marker, id, included ? 7 : 4);
         updateGuide(id, position);
         return marker;
+      }
+      function decorateLayerHighlight(marker, id, radius) {
+        const point = points.get(id);
+        marker.querySelector(".exploded-importance")?.remove();
+        if (!point) return;
+        const wrapper = svgElement("g", { class: "exploded-importance", transform: `translate(${point.x} ${point.y})`, "pointer-events": "none" }, marker);
+        window.ATLAS_HIGHLIGHTS?.decorateNode(wrapper, graph, index.get(id), radius);
+      }
+      function refreshHighlights() {
+        if (closing || window.atlasSharedCanvas?.graph() !== graph) return;
+        const focused = document.activeElement, article = details.contains(focused) ? focused.closest("[data-highlight-article]")?.dataset.highlightArticle : null, clusterFocus = clusterHighlight.contains(focused);
+        for (const marker of stage.querySelectorAll("[data-layer-member]")) {
+          const included = marker.dataset.included === "true", tracked = marker.dataset.layerMember === trackedArticle;
+          decorateLayerHighlight(marker, marker.dataset.layerMember, tracked ? included ? 9 : 6 : included ? 7 : 4);
+        }
+        for (const control of details.querySelectorAll("[data-highlight-article]")) {
+          const id = control.dataset.highlightArticle;
+          control.replaceChildren();
+          window.ATLAS_HIGHLIGHTS?.mountArticle(control, graph, id, { label: index.get(id)?.label || id });
+          window.ATLAS_HIGHLIGHTS?.decorateRow?.(control.closest("li"), graph, index.get(id) || id);
+        }
+        clusterHighlight.replaceChildren();
+        if (clusterId) window.ATLAS_HIGHLIGHTS?.mountCluster(clusterHighlight, graph, clusterId);
+        if (article) details.querySelector(`[data-highlight-article="${CSS.escape(article)}"] button`)?.focus({ preventScroll: true });
+        else if (clusterFocus) clusterHighlight.querySelector("button")?.focus({ preventScroll: true });
+        scheduleConnectors();
       }
       function syncTrackedArticle(previousId) {
         dialog.classList.toggle("has-tracked-article", !!trackedArticle);
@@ -481,6 +509,7 @@
           const tracked = marker.dataset.layerMember === trackedArticle, included = marker.dataset.included === "true", circle = marker.querySelector("circle");
           marker.classList.toggle("is-tracked-article", tracked);
           circle.setAttribute("r", tracked ? included ? 9 : 6 : included ? 7 : 4);
+          decorateLayerHighlight(marker, marker.dataset.layerMember, tracked ? included ? 9 : 6 : included ? 7 : 4);
           let label = marker.querySelector("text");
           if (tracked && !label) {
             const point = points.get(trackedArticle);
@@ -492,34 +521,39 @@
         focusArticle(null);
       }
       function articleRow(id) {
-        const item = make("li");
+        const item = make("li"), button = make("button", "", "exploded-article-row");
         item.dataset.articleRow = id;
-        item.tabIndex = 0;
-        item.setAttribute("role", "button");
-        item.setAttribute("aria-label", "Locate " + (index.get(id)?.label || id) + " on the layer");
-        item.append(make("strong", memberLabel(id) + (!providedGroups && [edge.source, edge.target].includes(id) ? " \xB7 anchor" : "") + " \u2014 "), document.createTextNode(index.get(id)?.label || id));
-        if (id === trackedArticle) item.append(make("span", "Tracked", "tracked-article-badge"));
+        button.type = "button";
+        button.setAttribute("aria-label", "Locate " + (index.get(id)?.label || id) + " on the layer");
+        button.append(make("strong", memberLabel(id) + (!providedGroups && [edge.source, edge.target].includes(id) ? " \xB7 anchor" : "") + " \u2014 "), document.createTextNode(index.get(id)?.label || id));
+        if (id === trackedArticle) button.append(make("span", "Tracked", "tracked-article-badge"));
         const node = index.get(id);
         if (node?.deduplicationNote) {
           const note = make("small", "Combined records \xB7 " + node.yearLabel, "deduplication-note");
           note.title = node.deduplicationNote;
-          item.append(note);
+          button.append(note);
         }
         item.onpointerenter = () => focusArticle(id);
         item.onpointerleave = () => focusArticle(null);
-        item.onfocus = () => focusArticle(id);
-        item.onblur = () => focusArticle(null);
+        button.onfocus = () => focusArticle(id);
+        button.onblur = () => focusArticle(null);
         const locate = () => {
           centerLayer(selected);
           focusArticle(id);
         };
-        item.onclick = locate;
-        item.onkeydown = (event) => {
+        button.onclick = locate;
+        button.onkeydown = (event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             locate();
           }
         };
+        item.append(button);
+        const highlight = make("span", "", "exploded-article-important");
+        highlight.dataset.highlightArticle = id;
+        window.ATLAS_HIGHLIGHTS?.mountArticle(highlight, graph, id, { label: node?.label || id });
+        item.append(highlight);
+        window.ATLAS_HIGHLIGHTS?.decorateRow?.(item, graph, node || id);
         return item;
       }
       function inspect(position) {
@@ -717,7 +751,7 @@
       document.body.append(dialog);
       document.body.classList.add("exploded-open");
       dialog.showModal();
-      window.ATLAS_EXPLODED = { descriptor, dialog, close: () => new Promise((resolve) => {
+      window.ATLAS_EXPLODED = { descriptor, dialog, refreshHighlights, close: () => new Promise((resolve) => {
         if (!dialog.open) {
           resolve();
           return;
@@ -735,3 +769,4 @@
     };
   }
 })();
+//# sourceMappingURL=exploded-view.js.map

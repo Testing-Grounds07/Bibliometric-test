@@ -1,0 +1,822 @@
+[
+  {
+    "id": "https://openalex.org/W3046787538",
+    "doi": "https://doi.org/10.1111/ncmr.12191",
+    "title": "Addressing Organizational Cultural Conflicts in Engineering with Design Thinking",
+    "display_name": "Addressing Organizational Cultural Conflicts in Engineering with Design Thinking",
+    "ids": [
+      [
+        "openalex",
+        "https://openalex.org/W3046787538"
+      ],
+      [
+        "doi",
+        "https://doi.org/10.1111/ncmr.12191"
+      ],
+      [
+        "mag",
+        "3046787538"
+      ]
+    ],
+    "indexed_in": [
+      "crossref"
+    ],
+    "publication_date": "2020-07-30",
+    "publication_year": 2020,
+    "language": "en",
+    "type": "article",
+    "authorships": [
+      {
+        "author": {
+          "display_name": "Sean M. Eddington",
+          "id": "https://openalex.org/A5041805488",
+          "orcid": "https://orcid.org/0000-0001-6005-5255",
+          "observed_orcids": [
+            "https://orcid.org/0000-0001-6005-5255"
+          ]
+        },
+        "author_position": "first",
+        "affiliations": [
+          {
+            "institution_ids": [
+              "https://openalex.org/I189590672"
+            ],
+            "raw_affiliation_string": "Department of Communication Studies Kansas State University Manhattan KS U.S.A"
+          },
+          {
+            "institution_ids": [
+              "https://openalex.org/I189590672"
+            ],
+            "raw_affiliation_string": "Department of Communication Studies, Kansas State University, Manhattan, KS, U.S.A"
+          }
+        ],
+        "countries": [
+          "US"
+        ],
+        "raw_author_name": "Sean M. Eddington",
+        "raw_orcid": "https://orcid.org/0000-0001-6005-5255",
+        "is_corresponding": true,
+        "raw_affiliation_strings": [
+          "Department of Communication Studies Kansas State University Manhattan KS U.S.A",
+          "Department of Communication Studies, Kansas State University, Manhattan, KS, U.S.A"
+        ],
+        "institutions": [
+          {
+            "country_code": "US",
+            "display_name": "Kansas State University",
+            "id": "https://openalex.org/I189590672",
+            "lineage": [
+              "https://openalex.org/I189590672"
+            ],
+            "ror": "https://ror.org/05p1j8758",
+            "type": "education"
+          }
+        ]
+      },
+      {
+        "author": {
+          "display_name": "Danielle J. Corple",
+          "id": "https://openalex.org/A5052023785",
+          "orcid": "https://orcid.org/0000-0002-1757-5615",
+          "observed_orcids": [
+            "https://orcid.org/0000-0002-1757-5615"
+          ]
+        },
+        "author_position": "middle",
+        "affiliations": [
+          {
+            "institution_ids": [
+              "https://openalex.org/I73236664"
+            ],
+            "raw_affiliation_string": "Department of Communication Wheaton College Wheaton IL U.S.A"
+          },
+          {
+            "institution_ids": [
+              "https://openalex.org/I73236664"
+            ],
+            "raw_affiliation_string": "Department of Communication, Wheaton College, Wheaton, IL, U.S.A"
+          }
+        ],
+        "countries": [
+          "US"
+        ],
+        "raw_author_name": "Danielle Corple",
+        "raw_orcid": null,
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Department of Communication Wheaton College Wheaton IL U.S.A",
+          "Department of Communication, Wheaton College, Wheaton, IL, U.S.A"
+        ],
+        "institutions": [
+          {
+            "country_code": "US",
+            "display_name": "Wheaton College - Illinois",
+            "id": "https://openalex.org/I73236664",
+            "lineage": [
+              "https://openalex.org/I73236664"
+            ],
+            "ror": "https://ror.org/0581k0452",
+            "type": "education"
+          }
+        ]
+      },
+      {
+        "author": {
+          "display_name": "Patrice Marie Buzzanell",
+          "id": "https://openalex.org/A5052376000",
+          "orcid": "https://orcid.org/0000-0003-0058-7676",
+          "observed_orcids": [
+            "https://orcid.org/0000-0003-0058-7676"
+          ]
+        },
+        "author_position": "middle",
+        "affiliations": [
+          {
+            "institution_ids": [
+              "https://openalex.org/I2613432"
+            ],
+            "raw_affiliation_string": "Department of Communication University of South Florida Tampa FL U.S.A"
+          },
+          {
+            "institution_ids": [
+              "https://openalex.org/I2613432"
+            ],
+            "raw_affiliation_string": "Department of Communication, University of South Florida, Tampa, FL, U.S.A"
+          }
+        ],
+        "countries": [
+          "US"
+        ],
+        "raw_author_name": "Patrice M. Buzzanell",
+        "raw_orcid": null,
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Department of Communication University of South Florida Tampa FL U.S.A",
+          "Department of Communication, University of South Florida, Tampa, FL, U.S.A"
+        ],
+        "institutions": [
+          {
+            "country_code": "US",
+            "display_name": "University of South Florida",
+            "id": "https://openalex.org/I2613432",
+            "lineage": [
+              "https://openalex.org/I2613432"
+            ],
+            "ror": "https://ror.org/032db5x82",
+            "type": "education"
+          }
+        ]
+      },
+      {
+        "author": {
+          "display_name": "Carla Zoltowski",
+          "id": "https://openalex.org/A5046339843",
+          "orcid": "https://orcid.org/0009-0003-1391-6800",
+          "observed_orcids": [
+            "https://orcid.org/0009-0003-1391-6800"
+          ]
+        },
+        "author_position": "middle",
+        "affiliations": [
+          {
+            "institution_ids": [
+              "https://openalex.org/I219193219"
+            ],
+            "raw_affiliation_string": "Department of Practice of Electrical and Computer Engineering Purdue University West Lafayette IN U.S.A"
+          },
+          {
+            "institution_ids": [
+              "https://openalex.org/I219193219"
+            ],
+            "raw_affiliation_string": "Department of Practice of Electrical and Computer Engineering, Purdue University, West Lafayette, IN, U.S.A"
+          }
+        ],
+        "countries": [
+          "US"
+        ],
+        "raw_author_name": "Carla Zoltowski",
+        "raw_orcid": null,
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Department of Practice of Electrical and Computer Engineering Purdue University West Lafayette IN U.S.A",
+          "Department of Practice of Electrical and Computer Engineering, Purdue University, West Lafayette, IN, U.S.A"
+        ],
+        "institutions": [
+          {
+            "country_code": "US",
+            "display_name": "Purdue University West Lafayette",
+            "id": "https://openalex.org/I219193219",
+            "lineage": [
+              "https://openalex.org/I219193219"
+            ],
+            "ror": "https://ror.org/02dqehb95",
+            "type": "education"
+          }
+        ]
+      },
+      {
+        "author": {
+          "display_name": "Andrew O. Brightman",
+          "id": "https://openalex.org/A5111765160",
+          "orcid": "https://orcid.org/0000-0002-7805-3749",
+          "observed_orcids": [
+            "https://orcid.org/0000-0002-7805-3749"
+          ]
+        },
+        "author_position": "last",
+        "affiliations": [
+          {
+            "institution_ids": [
+              "https://openalex.org/I219193219"
+            ],
+            "raw_affiliation_string": "Department of Biomedical Engineering Purdue University West Lafayette IN U.S.A"
+          },
+          {
+            "institution_ids": [
+              "https://openalex.org/I219193219"
+            ],
+            "raw_affiliation_string": "Department of Biomedical Engineering, Purdue University, West Lafayette, IN, U.S.A"
+          }
+        ],
+        "countries": [
+          "US"
+        ],
+        "raw_author_name": "Andrew Brightman",
+        "raw_orcid": null,
+        "is_corresponding": false,
+        "raw_affiliation_strings": [
+          "Department of Biomedical Engineering Purdue University West Lafayette IN U.S.A",
+          "Department of Biomedical Engineering, Purdue University, West Lafayette, IN, U.S.A"
+        ],
+        "institutions": [
+          {
+            "country_code": "US",
+            "display_name": "Purdue University West Lafayette",
+            "id": "https://openalex.org/I219193219",
+            "lineage": [
+              "https://openalex.org/I219193219"
+            ],
+            "ror": "https://ror.org/02dqehb95",
+            "type": "education"
+          }
+        ]
+      }
+    ],
+    "authors_count": 5,
+    "corresponding_author_ids": [
+      "https://openalex.org/A5041805488"
+    ],
+    "corresponding_institution_ids": [
+      "https://openalex.org/I189590672"
+    ],
+    "primary_topic": {
+      "id": "https://openalex.org/T10672",
+      "display_name": "Design Education and Practice",
+      "score": 0.6083999872207642,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2210",
+        "display_name": "Mechanical Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    "topics": [
+      {
+        "id": "https://openalex.org/T10672",
+        "display_name": "Design Education and Practice",
+        "score": 0.6083999872207642,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2210",
+          "display_name": "Mechanical Engineering"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/22",
+          "display_name": "Engineering"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      {
+        "id": "https://openalex.org/T13149",
+        "display_name": "Organizational Change and Leadership",
+        "score": 0.05869999900460243,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1407",
+          "display_name": "Organizational Behavior and Human Resource Management"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/14",
+          "display_name": "Business, Management and Accounting"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/2",
+          "display_name": "Social Sciences"
+        }
+      },
+      {
+        "id": "https://openalex.org/T14207",
+        "display_name": "Higher Education Practises and Engagement",
+        "score": 0.05820000171661377,
+        "subfield": {
+          "id": "https://openalex.org/subfields/3304",
+          "display_name": "Education"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/33",
+          "display_name": "Social Sciences"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/2",
+          "display_name": "Social Sciences"
+        }
+      }
+    ],
+    "keywords": [
+      {
+        "id": "https://openalex.org/keywords/design-thinking",
+        "display_name": "design thinking",
+        "score": 0.984000027179718
+      },
+      {
+        "id": "https://openalex.org/keywords/organizational-culture",
+        "display_name": "organizational culture",
+        "score": 0.7620000243186951
+      },
+      {
+        "id": "https://openalex.org/keywords/difficult-conversations",
+        "display_name": "difficult conversations",
+        "score": 0.7049999833106995
+      },
+      {
+        "id": "https://openalex.org/keywords/organizational-change",
+        "display_name": "organizational change",
+        "score": 0.8859999775886536
+      },
+      {
+        "id": "https://openalex.org/keywords/diversity-and-inclusion",
+        "display_name": "diversity and inclusion",
+        "score": 0.9399999976158142
+      },
+      {
+        "id": "https://openalex.org/keywords/equity-in-engineering-education",
+        "display_name": "equity in engineering education",
+        "score": 0.8289999961853027
+      },
+      {
+        "id": "https://openalex.org/keywords/undergraduate-engineering-programs",
+        "display_name": "undergraduate engineering programs",
+        "score": 0.9269999861717224
+      },
+      {
+        "id": "https://openalex.org/keywords/stakeholder-perspectives",
+        "display_name": "stakeholder perspectives",
+        "score": 0.8309999704360962
+      },
+      {
+        "id": "https://openalex.org/keywords/cultural-change",
+        "display_name": "cultural change",
+        "score": 0.6100000143051147
+      }
+    ],
+    "concepts": [
+      {
+        "id": "https://openalex.org/C109359841",
+        "wikidata": "https://www.wikidata.org/wiki/Q728944",
+        "display_name": "Inclusion (mineral)",
+        "level": 2,
+        "score": 0.6375336050987244
+      },
+      {
+        "id": "https://openalex.org/C2781316041",
+        "wikidata": "https://www.wikidata.org/wiki/Q1230584",
+        "display_name": "Diversity (politics)",
+        "level": 2,
+        "score": 0.49309083819389343
+      },
+      {
+        "id": "https://openalex.org/C3017995491",
+        "wikidata": "https://www.wikidata.org/wiki/Q19483216",
+        "display_name": "Organizational change",
+        "level": 2,
+        "score": 0.4899088740348816
+      },
+      {
+        "id": "https://openalex.org/C125209646",
+        "wikidata": "https://www.wikidata.org/wiki/Q1338878",
+        "display_name": "Cultural diversity",
+        "level": 2,
+        "score": 0.48012280464172363
+      },
+      {
+        "id": "https://openalex.org/C199728807",
+        "wikidata": "https://www.wikidata.org/wiki/Q2578557",
+        "display_name": "Equity (law)",
+        "level": 2,
+        "score": 0.4688599705696106
+      },
+      {
+        "id": "https://openalex.org/C26760741",
+        "wikidata": "https://www.wikidata.org/wiki/Q160402",
+        "display_name": "Perception",
+        "level": 2,
+        "score": 0.4293564558029175
+      },
+      {
+        "id": "https://openalex.org/C67674302",
+        "wikidata": "https://www.wikidata.org/wiki/Q730573",
+        "display_name": "Organizational culture",
+        "level": 2,
+        "score": 0.41687315702438354
+      },
+      {
+        "id": "https://openalex.org/C15744967",
+        "wikidata": "https://www.wikidata.org/wiki/Q9418",
+        "display_name": "Psychology",
+        "level": 0,
+        "score": 0.3965831398963928
+      },
+      {
+        "id": "https://openalex.org/C56739046",
+        "wikidata": "https://www.wikidata.org/wiki/Q192060",
+        "display_name": "Knowledge management",
+        "level": 1,
+        "score": 0.3650394678115845
+      },
+      {
+        "id": "https://openalex.org/C39549134",
+        "wikidata": "https://www.wikidata.org/wiki/Q133080",
+        "display_name": "Public relations",
+        "level": 1,
+        "score": 0.3300718665122986
+      },
+      {
+        "id": "https://openalex.org/C144024400",
+        "wikidata": "https://www.wikidata.org/wiki/Q21201",
+        "display_name": "Sociology",
+        "level": 0,
+        "score": 0.292834609746933
+      },
+      {
+        "id": "https://openalex.org/C77805123",
+        "wikidata": "https://www.wikidata.org/wiki/Q161272",
+        "display_name": "Social psychology",
+        "level": 1,
+        "score": 0.2344048023223877
+      },
+      {
+        "id": "https://openalex.org/C17744445",
+        "wikidata": "https://www.wikidata.org/wiki/Q36442",
+        "display_name": "Political science",
+        "level": 0,
+        "score": 0.18302738666534424
+      },
+      {
+        "id": "https://openalex.org/C41008148",
+        "wikidata": "https://www.wikidata.org/wiki/Q21198",
+        "display_name": "Computer science",
+        "level": 0,
+        "score": 0.17376509308815002
+      },
+      {
+        "id": "https://openalex.org/C19165224",
+        "wikidata": "https://www.wikidata.org/wiki/Q23404",
+        "display_name": "Anthropology",
+        "level": 1,
+        "score": 0.0
+      },
+      {
+        "id": "https://openalex.org/C169760540",
+        "wikidata": "https://www.wikidata.org/wiki/Q207011",
+        "display_name": "Neuroscience",
+        "level": 1,
+        "score": 0.0
+      },
+      {
+        "id": "https://openalex.org/C199539241",
+        "wikidata": "https://www.wikidata.org/wiki/Q7748",
+        "display_name": "Law",
+        "level": 1,
+        "score": 0.0
+      }
+    ],
+    "locations": [
+      {
+        "id": "10.1111/ncmr.12191",
+        "doi": "https://doi.org/10.1111/ncmr.12191",
+        "source": {
+          "id": "https://openalex.org/S100149336",
+          "display_name": "Negotiation and Conflict Management Research",
+          "issn_l": "1750-4708",
+          "issn": [
+            "1750-4708",
+            "1750-4716"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "abdc-c",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-c",
+            "norway-1",
+            "poland-70",
+            "russia-white-list-2",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "is_oa": false,
+        "is_published": true,
+        "landing_page_url": "https://doi.org/10.1111/ncmr.12191",
+        "pdf_url": null,
+        "raw_source_name": "Negotiation and Conflict Management Research",
+        "raw_type": "journal-article",
+        "provenance": "crossref",
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true
+      },
+      {
+        "id": "oai:digitalcommons.usf.edu:spe_facpub-1981",
+        "doi": null,
+        "source": {
+          "id": "https://openalex.org/S4377196272",
+          "display_name": "Digital Commons - University of South Florida (University of South Florida)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I2613432",
+          "host_organization_name": "University of South Florida",
+          "host_organization_lineage": [
+            "https://openalex.org/I2613432"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "is_oa": false,
+        "is_published": false,
+        "landing_page_url": "https://digitalcommons.usf.edu/spe_facpub/1001",
+        "pdf_url": null,
+        "raw_source_name": "Communication Faculty Publications",
+        "raw_type": "article",
+        "provenance": "repo",
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false
+      }
+    ],
+    "locations_count": 2,
+    "primary_location": {
+      "id": "10.1111/ncmr.12191",
+      "doi": "https://doi.org/10.1111/ncmr.12191",
+      "source": {
+        "id": "https://openalex.org/S100149336",
+        "display_name": "Negotiation and Conflict Management Research",
+        "issn_l": "1750-4708",
+        "issn": [
+          "1750-4708",
+          "1750-4716"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "listed_in": [
+          "abdc-c",
+          "anvur-scientific",
+          "cwts-core",
+          "dongbi-c",
+          "norway-1",
+          "poland-70",
+          "russia-white-list-2",
+          "vabb-shw"
+        ],
+        "host_organization": "https://openalex.org/P4310320595",
+        "host_organization_name": "Wiley",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310320595"
+        ],
+        "host_organization_lineage_names": [
+          "Wiley"
+        ],
+        "type": "journal"
+      },
+      "is_oa": false,
+      "is_published": true,
+      "landing_page_url": "https://doi.org/10.1111/ncmr.12191",
+      "pdf_url": null,
+      "raw_source_name": "Negotiation and Conflict Management Research",
+      "raw_type": "journal-article",
+      "provenance": "crossref",
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true
+    },
+    "best_oa_location": {
+      "id": null,
+      "doi": null,
+      "source": null,
+      "is_oa": null,
+      "is_published": null,
+      "landing_page_url": null,
+      "pdf_url": null,
+      "raw_source_name": null,
+      "raw_type": null,
+      "provenance": null,
+      "license": null,
+      "license_id": null,
+      "version": null,
+      "is_accepted": null
+    },
+    "sustainable_development_goals": [
+      {
+        "id": "https://metadata.un.org/sdg/10",
+        "display_name": "Reduced inequalities",
+        "score": 0.7578999996185303
+      }
+    ],
+    "study_designs": [],
+    "awards": [
+      {
+        "id": "https://openalex.org/G6984338943",
+        "display_name": "Understanding the Professional Formation of Engineers through the Lens of Design Thinking: Unpacking the Problem of Diversity and Inclusion",
+        "funder_award_id": "1636446",
+        "funder_id": "https://openalex.org/F4320306076",
+        "funder_display_name": "National Science Foundation"
+      }
+    ],
+    "funders": [
+      {
+        "id": "https://openalex.org/F4320306076",
+        "display_name": "National Science Foundation",
+        "ror": "https://ror.org/021nxhr62"
+      },
+      {
+        "id": "https://openalex.org/F4320309667",
+        "display_name": "Purdue Research Foundation",
+        "ror": "https://ror.org/007n03h88"
+      }
+    ],
+    "institutions": [],
+    "countries_distinct_count": 1,
+    "institutions_distinct_count": 4,
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "any_repository_has_fulltext": false,
+      "oa_url": null
+    },
+    "is_paratext": false,
+    "is_retracted": false,
+    "is_xpac": false,
+    "biblio": {
+      "volume": "13",
+      "issue": "3",
+      "first_page": "263",
+      "last_page": "284"
+    },
+    "volume": null,
+    "referenced_works": [
+      "https://openalex.org/W50918791",
+      "https://openalex.org/W203088737",
+      "https://openalex.org/W1546088626",
+      "https://openalex.org/W1579325548",
+      "https://openalex.org/W1589454789",
+      "https://openalex.org/W1615506555",
+      "https://openalex.org/W1681018598",
+      "https://openalex.org/W1889218672",
+      "https://openalex.org/W1978641147",
+      "https://openalex.org/W2005206274",
+      "https://openalex.org/W2009611417",
+      "https://openalex.org/W2012934426",
+      "https://openalex.org/W2014806649",
+      "https://openalex.org/W2019006480",
+      "https://openalex.org/W2030874059",
+      "https://openalex.org/W2032826709",
+      "https://openalex.org/W2036050124",
+      "https://openalex.org/W2050562235",
+      "https://openalex.org/W2076272996",
+      "https://openalex.org/W2079501173",
+      "https://openalex.org/W2081001058",
+      "https://openalex.org/W2083310192",
+      "https://openalex.org/W2083566771",
+      "https://openalex.org/W2094550205",
+      "https://openalex.org/W2131764468",
+      "https://openalex.org/W2141682775",
+      "https://openalex.org/W2153660944",
+      "https://openalex.org/W2160660535",
+      "https://openalex.org/W2161411308",
+      "https://openalex.org/W2291288208",
+      "https://openalex.org/W2317359737",
+      "https://openalex.org/W2538824855",
+      "https://openalex.org/W2543519626",
+      "https://openalex.org/W2593002250",
+      "https://openalex.org/W2611317624",
+      "https://openalex.org/W2647500623",
+      "https://openalex.org/W2729497829",
+      "https://openalex.org/W2744735080",
+      "https://openalex.org/W2763761408",
+      "https://openalex.org/W2783048652",
+      "https://openalex.org/W2800597722",
+      "https://openalex.org/W2806770854",
+      "https://openalex.org/W2913935104",
+      "https://openalex.org/W2914066619",
+      "https://openalex.org/W2917390862",
+      "https://openalex.org/W2951320737",
+      "https://openalex.org/W2980277331",
+      "https://openalex.org/W3018979688",
+      "https://openalex.org/W3039787196",
+      "https://openalex.org/W3086323954",
+      "https://openalex.org/W4247039117",
+      "https://openalex.org/W6608229266",
+      "https://openalex.org/W6831071378"
+    ],
+    "referenced_works_count": 53,
+    "related_works": [
+      "https://openalex.org/W3185553570",
+      "https://openalex.org/W2155401483",
+      "https://openalex.org/W3045247719",
+      "https://openalex.org/W2102102835",
+      "https://openalex.org/W2801429282",
+      "https://openalex.org/W1532858645",
+      "https://openalex.org/W2766638828",
+      "https://openalex.org/W25597674",
+      "https://openalex.org/W2757130632",
+      "https://openalex.org/W3185163327"
+    ],
+    "abstract_inverted_index": "{\"Abstract\": [0], \"The\": [1], \"present\": [2], \"study\": [3, 111], \"examined\": [4], \"how\": [5], \"design\": [6, 58, 98, 133], \"thinking\": [7], \"processes\": [8, 137], \"help\": [9], \"to\": [10, 78, 92, 138], \"facilitate\": [11], \"difficult\": [12, 41, 103], \"conversations\": [13, 42, 104, 146], \"for\": [14, 131, 144], \"fostering\": [15], \"organizational\": [16, 114, 149], \"change\": [17, 120], \"toward\": [18, 147], \"greater\": [19], \"inclusion\": [20, 38, 81], \"and\": [21, 37, 49, 80, 105, 122, 135, 141], \"equity\": [22], \"in\": [23, 100, 106, 125], \"undergraduate\": [24, 64], \"engineering\": [25, 65], \"programs.\": [26], \"Regardless\": [27], \"of\": [28, 31, 57, 96, 119], \"the\": [29, 84, 97], \"type\": [30], \"organization\": [32], \"or\": [33], \"institution,\": [34], \"sustainable\": [35], \"diversity\": [36, 79], \"integration\": [39], \"requires\": [40], \"that\": [43, 113], \"can\": [44], \"correspond\": [45], \"with\": [46, 60, 89, 129], \"locale‐specific\": [47], \"interventions\": [48], \"deep\": [50], \"cultural\": [51], \"transformation.\": [52], \"We\": [53, 127], \"led\": [54], \"a\": [55, 68], \"series\": [56], \"sessions\": [59], \"stakeholders\": [61, 91], \"from\": [62], \"two\": [63], \"programs\": [66], \"at\": [67, 74], \"large,\": [69], \"Midwestern,\": [70], \"research\": [71], \"university\": [72], \"aimed\": [73], \"creating\": [75], \"prototype\": [76], \"solutions\": [77], \"problems.\": [82], \"Following\": [83], \"sessions,\": [85], \"we\": [86], \"conducted\": [87], \"interviews\": [88], \"19\": [90], \"understand\": [93], \"their\": [94, 123], \"perceptions\": [95, 118], \"process\": [99], \"facilitating\": [101, 145], \"both\": [102], \"enacting\": [107], \"meaningful\": [108], \"change.\": [109, 126, 150], \"Our\": [110], \"uncovered\": [112], \"cultures\": [115], \"impacted\": [116], \"participants’\": [117], \"possibilities\": [121], \"role\": [124], \"conclude\": [128], \"recommendations\": [130], \"adopting\": [132], \"practices\": [134], \"communication‐as‐design\": [136], \"create\": [139], \"structures\": [140], \"interactive\": [142], \"approaches\": [143], \"inclusionary\": [148]}",
+    "cited_by_count": 17,
+    "counts_by_year": [
+      {
+        "year": 2026,
+        "cited_by_count": 2
+      },
+      {
+        "year": 2025,
+        "cited_by_count": 2
+      },
+      {
+        "year": 2024,
+        "cited_by_count": 3
+      },
+      {
+        "year": 2023,
+        "cited_by_count": 5
+      },
+      {
+        "year": 2022,
+        "cited_by_count": 3
+      },
+      {
+        "year": 2021,
+        "cited_by_count": 2
+      }
+    ],
+    "apc_list": {
+      "value": 2500,
+      "currency": "USD",
+      "value_usd": 2500
+    },
+    "apc_paid": null,
+    "fwci": 1.2243,
+    "citation_normalized_percentile": {
+      "value": 0.76039869,
+      "is_in_top_1_percent": false,
+      "is_in_top_10_percent": false
+    },
+    "cited_by_percentile_year": {
+      "min": 93,
+      "max": 98
+    },
+    "mesh": [],
+    "has_content": {
+      "pdf": false,
+      "grobid_xml": false
+    },
+    "has_fulltext": false,
+    "created_date": "2025-10-10T00:00:00+00:00",
+    "updated_date": "2026-10-14T16:39:01.820549+00:00"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "root": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\coupling_primary",
+  "files": [
+    "input.parquet"
+  ],
+  "max_input_bytes": 20000000,
+  "query": {},
+  "eligibility": {}
+}

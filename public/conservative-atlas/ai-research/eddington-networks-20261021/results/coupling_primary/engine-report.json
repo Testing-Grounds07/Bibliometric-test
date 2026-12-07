@@ -1,0 +1,41 @@
+{
+  "id": "20261021T200301810866-82acb7b3",
+  "stage": "report",
+  "state": "completed",
+  "elapsed_seconds": 0.468,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\coupling_primary\\study\\eddington-networks-20261021-v2-coupling_primary\\jobs\\20261021T200301810866-82acb7b3",
+  "artifacts": [
+    "jobs/20261021T200301810866-82acb7b3/final-report.md",
+    "jobs/20261021T200301810866-82acb7b3/findings.json",
+    "jobs/20261021T200301810866-82acb7b3/methods-report.md",
+    "jobs/20261021T200301810866-82acb7b3/progress.json",
+    "jobs/20261021T200301810866-82acb7b3/report-manifest.json"
+  ],
+  "result": {
+    "status": "exploratory_computational_report",
+    "counts": {
+      "raw_retrieved": 45,
+      "exact_ids": 45,
+      "eligible_sources": 45,
+      "reference_bearing_sources": 40,
+      "analyzed_nodes": 45,
+      "displayed_nodes": null
+    },
+    "review_status": "not_assessed",
+    "scientific_validation": "not_assessed",
+    "required_gates": [
+      "Formal scientific validation and human expert review are not_assessed",
+      "No article-level thematic appraisal has been imported",
+      "Snapshot completeness and true reference-list completeness are not established"
+    ],
+    "linked_jobs": {
+      "protocol": "study-spec.json",
+      "corpus": "jobs/20261021T200259481614-ab219c6f/corpus-manifest.json",
+      "quality": "jobs/20261021T200259808785-d9029277/data-quality.json",
+      "network": "jobs/20261021T200300249172-43706ed6/graph.json",
+      "analysis": "jobs/20261021T200300746832-ac1701d9/analysis-results.json",
+      "validation": "jobs/20261021T200301308292-5b9aeb7d/validation-report.json"
+    },
+    "acquisition_coverage": null
+  }
+}

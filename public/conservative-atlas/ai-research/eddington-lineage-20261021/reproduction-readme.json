@@ -1,0 +1,22 @@
+{
+  "order": [
+    "Read protocol-v3.json, candidate.json, review-provenance.json and execution-summary.json first.",
+    "Use works-raw.json and works-reviewed.json as frozen inputs. They retain full snapshot record metadata; only focal outgoing bibliography links were reviewed.",
+    "Run mainpaths.py in an isolated COPY of this directory with Python and networkx installed. The original script also hashes ../raw/eddington-2020.pdf; obtain that focal PDF from the registered NSF URL and verify its hash, or use mainpaths-portable.py which reads the registered hash without the PDF.",
+    "Run independent_lineage_checker.py --help for the separate checker input arguments. Preserve original outputs and compare computed semantic data; JSON whitespace can alter file hashes.",
+    "Acquisition replay requires the pinned local snapshot/catalog and their locators. snapshot-acquire.py is preserved as executed, with host-specific paths; it is not a generic live API client."
+  ],
+  "limits": [
+    "Full shard-file cryptographic hashes not assessed.",
+    "Seven source rereads are parent-executed samples.",
+    "Primary checker is separately authored but parent-executed.",
+    "Sensitivity variants are parent-computed and not all independently recomputed.",
+    "Original predecessor PDF file bytes are not archived.",
+    "Full focal PDF is excluded from this bundle."
+  ],
+  "software": {
+    "Python": "3.x, tested in the project virtual environment",
+    "networkx": "Version recorded in original project dependency environment; deterministic selected paths use declared ID tie policy."
+  },
+  "private_retained_attempts": "Superseded live inventory, original reader representations, failed projection/generic-report attempts and earlier protocol study folders remain in the local study root, clearly separated from primary snapshot results."
+}

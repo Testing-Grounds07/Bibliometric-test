@@ -1,0 +1,21 @@
+{
+  "role": "statistics_reproducibility",
+  "candidate_sha256": "76804a559f8ab5cead51931c2635a7ee274a4329310ce0f59f1854662e6096a9",
+  "decision": "accept_with_limits",
+  "major_objections": [],
+  "minor_objections": [
+    "Seven deterministic source reread samples support those sampled records; they do not establish snapshot-wide integrity or independently validate every scan and extraction operation.",
+    "Sensitivity results were parent-computed and not all independently recomputed. Work-set Jaccard agreement alone does not establish identical path order, component structure, weights, or tie sets.",
+    "Independent checker authorship strengthens implementation assurance, but parent execution remains distinct from an independently reproduced execution."
+  ],
+  "scope": "Frozen-packet assessment only; no files, source records, code, or original texts inspected. The reported independent reconstruction, exact-integer calculations, explicit diamond enumeration, tie checks, and final-input hashes provide substantial conditional assurance for the declared graph and path computations. No numerical inconsistency requiring repair is apparent in the packet. No inferential statistical assessment is warranted because no hypothesis tests or population estimates are claimed.",
+  "required_limits": [
+    "Describe results as conditional on the declared available snapshot, acquired identities, reviewed root bibliography, reference coverage, and graph construction.",
+    "Do not equate record hashes and sampled rereads with full-file integrity verification, complete bibliography recovery, or independently reproduced extraction.",
+    "Preserve SCC component blocks, unresolved internal ordering, observed-boundary source terminology, and both tied global optima.",
+    "Identify the constrained-route procedure as the specified variant, including cutoff ties, seed selection, deduplication, and cap.",
+    "Label sensitivity results by verification status and retain their strong evidence of construction-dependent path instability.",
+    "Keep substantive interpretation within inspected passages; do not infer definitive intellectual influence, historical origins, causal importance, or identity resolution from graph position.",
+    "Make the frozen inputs, checker, production procedure, parameters, and reported hashes available together for reproduction; retain superseded attempts and comparisons with clear status."
+  ]
+}

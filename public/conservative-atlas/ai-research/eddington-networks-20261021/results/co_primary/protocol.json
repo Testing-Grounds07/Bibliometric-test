@@ -1,0 +1,132 @@
+{
+  "schema_version": "bnr.study.v1",
+  "id": "eddington-networks-20261021-v2-co_primary",
+  "question": "Which shared cited foundations and shared-reference groupings characterize the bounded Eddington ancestry inventory, and which are supported beyond the focal citing event?",
+  "population": "Frozen OpenAlex2026-10-14 ancestry inventory; primary44reviewed first-generation citing works, and45focal+first-generation coupling works",
+  "scope": "Follow-up of saved BiblioMap project fdbb54d1-c389-4feb-8154-875bbb3c3e53; no new records acquired; no claim of representative field/research-front coverage",
+  "construct": "Shared observed citation use and shared observed reference lists",
+  "observable_proxy": "Full-counted co-citation and bibliographic coupling incidence projections; declared exact support/normalization",
+  "time_range": "All indexed years in frozen inventory; current snapshot, not historical time-pinned observations",
+  "intended_claims": "Descriptive projected edges, graph communities, provisional member-grounded interpretations, boundary and normalization sensitivity",
+  "unsupported_claims": "No causal influence, actual author intention, comprehensive field mapping, definitive themes, population estimates or significance claims",
+  "alternatives": "Co-citation on the focal alone is a mechanically complete clique. Exclude focal in primary, retain inclusion sensitivity. Do not compare source and cited-work partitions with ARI. Semantic/coauthorship/hypergraph models are different constructs and outside this follow-up.",
+  "stopping_rule": "Stop integrity disagreements or resource cap; unresolved major reviews block qualified completion. Preserve all variants and unknown coverage.",
+  "design": "exploratory",
+  "backend": "standalone",
+  "inclusion_rules": "Exact prior frozen work identities; primary sources explicitly named in source-inputs; all observed valid reference IDs remain in coupling denominators and co-citation candidate pool",
+  "exclusion_rules": "Remove work self-reference in derivative incidence only, ledger retained. Do not merge editions, impute unresolved printed references, or drop metadata-unavailable eligible cited nodes.",
+  "review_level": "exploratory",
+  "planned_validation": [
+    "coverage",
+    "construction_invariants",
+    "independent_reproduction"
+  ],
+  "budget": {
+    "max_files": 2,
+    "max_rows": 5000,
+    "max_pairs": 20000000,
+    "memory_mb": 4096,
+    "threads": 2,
+    "max_seconds": 900,
+    "max_disk_mb": 512
+  },
+  "source_sha256": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+  "prior_candidate_sha256": "76804a559f8ab5cead51931c2635a7ee274a4329310ce0f59f1854662e6096a9",
+  "network_specs": {
+    "co_primary": {
+      "method": "co_citation",
+      "counting": "full",
+      "normalization": "association_strength_unscaled",
+      "min_support": 2,
+      "min_occurrence": 2,
+      "min_weight": 0
+    },
+    "coupling_primary": {
+      "method": "bibliographic_coupling",
+      "counting": "full",
+      "normalization": "cosine",
+      "min_support": 1,
+      "min_occurrence": 1,
+      "min_weight": 0
+    },
+    "co_focal_included": {
+      "method": "co_citation",
+      "counting": "full",
+      "normalization": "association_strength_unscaled",
+      "min_support": 2,
+      "min_occurrence": 2,
+      "min_weight": 0
+    },
+    "co_support1": {
+      "method": "co_citation",
+      "counting": "full",
+      "normalization": "association_strength_unscaled",
+      "min_support": 1,
+      "min_occurrence": 2,
+      "min_weight": 0
+    },
+    "co_cosine": {
+      "method": "co_citation",
+      "counting": "full",
+      "normalization": "cosine",
+      "min_support": 2,
+      "min_occurrence": 2,
+      "min_weight": 0
+    },
+    "coupling_support2": {
+      "method": "bibliographic_coupling",
+      "counting": "full",
+      "normalization": "cosine",
+      "min_support": 2,
+      "min_occurrence": 1,
+      "min_weight": 0
+    },
+    "coupling_raw": {
+      "method": "bibliographic_coupling",
+      "counting": "full",
+      "normalization": "raw",
+      "min_support": 1,
+      "min_occurrence": 1,
+      "min_weight": 0
+    },
+    "co_broad": {
+      "method": "co_citation",
+      "counting": "full",
+      "normalization": "association_strength_unscaled",
+      "min_support": 2,
+      "min_occurrence": 2,
+      "min_weight": 0
+    },
+    "coupling_broad": {
+      "method": "bibliographic_coupling",
+      "counting": "full",
+      "normalization": "cosine",
+      "min_support": 1,
+      "min_occurrence": 1,
+      "min_weight": 0
+    }
+  },
+  "analysis_settings": {
+    "representation": "weighted_pairwise",
+    "optimizer": "leiden",
+    "objective": "modularity",
+    "resolution": null,
+    "seeds": [
+      11,
+      23,
+      37,
+      51,
+      79
+    ],
+    "iterations": 10,
+    "compute_metrics": false,
+    "path_distance": "unweighted",
+    "max_exact_path_nodes": 2000
+  },
+  "partition_rule": "Registered BNR fixed-gamma1 ModularityVertexPartition. First requested seed11 is canonical; all5seeds saved, qualityrange and ARI reported. Convergence not assessed beyond fixed10iterations. Resolution scan not run; no unsupported gamma parameter silently passed.",
+  "validation_scope": "Exact pairwise independent checker for both primary graphs and independent modularity quality calculation; broad/other variants parent-computed, not all independently reconstructed. No null-model/inferential significance requested; not assessed.",
+  "output_plan": "Two primary maps and broader coupling display view; all full graphs and sensitivity outputs retained. Display selections explicitly separated from analysis.",
+  "parent_protocol_sha256": "ce32dd6956f3c4229e4cf6864d785cf07a4b36a6a2a865ecb3e789615c13825c",
+  "amendment_reason": "Normalize all derived source/reference work identities to exact compact OpenAlex W IDs, matching registered BNR corpus output. Earlier mixed full-URL/compact joins produced missing metadata and invalid cross-variant alignment; those outputs are retained as superseded attempt-1. No record merge, source substitution or reference union.",
+  "identity_policy": "Full URL to exact compact W ID is a reversible syntax mapping; original full records remain unchanged. All computation, comparison, metadata joins and appraisal use compact IDs consistently."
+}

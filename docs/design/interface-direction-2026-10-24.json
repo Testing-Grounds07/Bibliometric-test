@@ -1,0 +1,23 @@
+{
+  "schema_version": "bibliomap.interface-direction.v1",
+  "decision_date": "2026-10-24",
+  "selected_style": "02-crisp-blue",
+  "label": "Crisp blue",
+  "approved_by": "User selection: Let’s use 2",
+  "reference_image": "interface-style-studies-2026-10-24-v1/02-crisp-blue.png",
+  "visual_direction": {
+    "surfaces": "Cool whites and pale blue-gray",
+    "text": "Deep navy",
+    "accents": "Restrained blue",
+    "typography": "Readable modern sans-serif",
+    "layout": "Retain the agreed layout and existing compatible canvas capabilities"
+  },
+  "requirements": [
+    "Plain-language, organized workflows with progressive disclosure of technical settings",
+    "Preserve existing canvas navigation, 3D and exploded views, filters, layouts, labels and exports where supported",
+    "Adjust completed analyses in place while retaining inputs and saving a new result version",
+    "Support appropriate charts, tables and other non-network result views in the same shell",
+    "Maintain existing saved-project results, history, links and recorded view state; verify compatibility on representative copies before rollout"
+  ],
+  "status": "Visual direction selected; no interface implementation or live deployment performed by this decision"
+}

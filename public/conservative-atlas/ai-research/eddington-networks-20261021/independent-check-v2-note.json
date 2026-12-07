@@ -1,0 +1,34 @@
+{
+  "status": "current_v2_checks_passed_and_bindings_confirmed",
+  "protocol_id": "eddington-networks-20261021-v2",
+  "current_manifest_sha256": "5159620c33eb75230de2a547c1bbf727db519688f116da8b346a16a2ed037aff",
+  "current_protocol_sha256": "048d97689bedaef457c3506c93ccbbe746ad3a78349a44dbc583e690d97a68ba",
+  "current_result_sha256": "f49a71318e09c4a8a8c53a61ceb32ca05b05f40fa6db1c9fde746c5131101ad4",
+  "earlier_result_retained": "independent-check-result-v1.json",
+  "earlier_manifest_retained": "check-manifest-v1.json",
+  "earlier_manifest_provenance": "Byte-identical reconstruction from retained protocol-v1 hash; SHA256 matches original executed receipt.",
+  "earlier_production_jobs_retained": "attempt-1-results (retained by study lead; not rerun by checker)",
+  "replacement_policy": "Current alias replaced only after fresh v2 execution passed and graph/analysis/protocol hash bindings were confirmed.",
+  "normalization_policy": "Prior frozen corpus full https://openalex.org/Wdigits identities; graph/evidence/partition short Wdigits expanded reversibly for comparison. No record identity merge or new acquisition.",
+  "current_primary_graphs": [
+    {
+      "name": "co_primary",
+      "graph_sha256": "039327f75d02cd191b9fb013b4140d6eb85ce8d2428ffee612802bd5a99927a3",
+      "nodes": 109,
+      "edges": 334,
+      "isolates": 20,
+      "all_potential_pairs_tested": 5886,
+      "analysis_sha256": "f2f19ed6358e1101b29977310deee26e97702d84cc62ba91fc39cab87bc74baf"
+    },
+    {
+      "name": "coupling_primary",
+      "graph_sha256": "70f6568d69de29aa8218ad16922cd104d3f4e7ec9e1025e7d520e02a456507f6",
+      "nodes": 45,
+      "edges": 89,
+      "isolates": 10,
+      "all_potential_pairs_tested": 990,
+      "analysis_sha256": "51d2f242ad0cd7f1ad3f6d7a488e775263342bac11adbcc8bdb428187b4853a2"
+    }
+  ],
+  "scope": "Both primary full pair universes and all five partition scores each; other variants not independently reconstructed."
+}

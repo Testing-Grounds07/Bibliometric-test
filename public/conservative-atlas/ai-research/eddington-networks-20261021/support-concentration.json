@@ -1,0 +1,79 @@
+{
+  "support_histogram": {
+    "2": 328,
+    "3": 6
+  },
+  "most_common_exact_supporting_source_sets": [
+    {
+      "source_ids": [
+        "W1978641147",
+        "W3018979688"
+      ],
+      "edges": 88
+    },
+    {
+      "source_ids": [
+        "W2019006480",
+        "W2083310192"
+      ],
+      "edges": 77
+    },
+    {
+      "source_ids": [
+        "W1978641147",
+        "W2729497829"
+      ],
+      "edges": 63
+    },
+    {
+      "source_ids": [
+        "W2141682775",
+        "W2783048652"
+      ],
+      "edges": 15
+    },
+    {
+      "source_ids": [
+        "W2050562235",
+        "W2153660944"
+      ],
+      "edges": 15
+    },
+    {
+      "source_ids": [
+        "W2729497829",
+        "W3018979688"
+      ],
+      "edges": 12
+    },
+    {
+      "source_ids": [
+        "W2083566771",
+        "W2744735080"
+      ],
+      "edges": 10
+    },
+    {
+      "source_ids": [
+        "W2800597722",
+        "W2806770854"
+      ],
+      "edges": 10
+    },
+    {
+      "source_ids": [
+        "W2019006480",
+        "W2030874059"
+      ],
+      "edges": 9
+    },
+    {
+      "source_ids": [
+        "W2131764468",
+        "W2800597722"
+      ],
+      "edges": 5
+    }
+  ],
+  "interpretation": "Repeated pair evidence is concentrated in small sets of related citing works; edge count is not number of independent scholarly judgments. No inferential or source-independence test performed."
+}

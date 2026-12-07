@@ -1,0 +1,14 @@
+{
+  "schema_version": "eddington.roles.v1",
+  "roles": [
+    {"role":"lead, evidence acquisition and computation","actor":"/root","scope":"Protocol, snapshot passes, bibliography audit, focal-source reading, two predecessor original-passage inspections, graph/path execution and reporting","limit":"Parent-generated scholarly interpretation remains provisional; source readback is parent-executed"},
+    {"role":"methods design specialist","actor":"/root/methods_specialist","scope":"Proposed bounded ancestry design, focal-conditioned SPC recurrence, cycle and boundary policies, sensitivity and primary methodological leads","limit":"This actor reported no tool access; no independent source or implementation inspection was claimed"},
+    {"role":"literature/domain specialist","actor":"/root/literature_specialist","scope":"Appraised exact focal excerpts supplied by parent and an additional source-passage packet; distinguished borrowing, extension, qualification, background and mediated attribution","limit":"Did not independently retrieve the PDF or cited originals; not an independent frozen-candidate reviewer"},
+    {"role":"independent numerical checker author","actor":"/root/statistics_reviewer","scope":"Authored a separate standard-library SCC/SPC/global/constrained-route checker, including an enumerated diamond fixture; parent executes it on hash-bound scientific inputs","limit":"Checker authorship is independent from production computation; execution is parent-run and source/identity truth is outside checker scope"},
+    {"role":"independent methods review","actor":"recorded in review-provenance.json","scope":"Fresh actor with no inherited history receives only the frozen candidate, source excerpts and selected receipts","limit":"Scoped packet appraisal; no unperformed file or source inspection implied"},
+    {"role":"independent statistics/reproducibility review","actor":"recorded in review-provenance.json","scope":"Fresh actor with no inherited history receives frozen numerical results, independently authored checker code/receipt and acquisition/correction receipt summaries","limit":"Separate review context; no claim of model diversity or human expertise"}
+  ],
+  "reviews": "Final review reports and objections are retained separately with exact frozen candidate identity. Manually imported reports are not controlled-researcher runtime-attested reviews.",
+  "human_expert_review": "not_assessed",
+  "co_citation_and_clustering": "deferred by user; not performed"
+}

@@ -1,0 +1,418 @@
+{
+  "id": "20261021T184648062671-91d4cfac",
+  "stage": "audit_corpus",
+  "state": "completed",
+  "elapsed_seconds": 0.265,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\study\\eddington-lineage-20261021-v3\\jobs\\20261021T184648062671-91d4cfac",
+  "artifacts": [
+    "jobs/20261021T184648062671-91d4cfac/data-quality.json",
+    "jobs/20261021T184648062671-91d4cfac/progress.json"
+  ],
+  "result": {
+    "schema_version": "bnr.data-quality.v1",
+    "corpus_job": "20261021T184647505313-d07272c7",
+    "raw_rows": 1562,
+    "exact_ids": 1562,
+    "eligible_sources": 1562,
+    "reviewed_canonical_count": 1562,
+    "reviewed_identity_groups": 0,
+    "reference_status": {
+      "observed_nonempty": 1008,
+      "observed_empty": 554
+    },
+    "reference_bearing_sources": 1008,
+    "cited_work_universe": 36348,
+    "external_cited_works": 34788,
+    "conflicting_identity_groups": 0,
+    "invalid_id_rows": 0,
+    "missingness_by_stratum": {
+      "year:2009": {
+        "observed_nonempty": 51,
+        "observed_empty": 12
+      },
+      "type:book-chapter": {
+        "observed_nonempty": 37,
+        "observed_empty": 35
+      },
+      "observed_provider_field:unknown": {
+        "observed_nonempty": 1008,
+        "observed_empty": 554
+      },
+      "year:2015": {
+        "observed_empty": 6,
+        "observed_nonempty": 35
+      },
+      "type:book": {
+        "observed_empty": 117,
+        "observed_nonempty": 16
+      },
+      "year:2016": {
+        "observed_nonempty": 21,
+        "observed_empty": 10
+      },
+      "type:article": {
+        "observed_nonempty": 883,
+        "observed_empty": 311
+      },
+      "year:2020": {
+        "observed_nonempty": 32,
+        "observed_empty": 3
+      },
+      "type:conference-paper": {
+        "observed_nonempty": 41,
+        "observed_empty": 4
+      },
+      "year:2012": {
+        "observed_empty": 11,
+        "observed_nonempty": 31
+      },
+      "year:2005": {
+        "observed_empty": 10,
+        "observed_nonempty": 37
+      },
+      "year:1994": {
+        "observed_empty": 15,
+        "observed_nonempty": 18
+      },
+      "type:book-review": {
+        "observed_empty": 55,
+        "observed_nonempty": 5
+      },
+      "year:2002": {
+        "observed_empty": 17,
+        "observed_nonempty": 40
+      },
+      "year:2003": {
+        "observed_empty": 10,
+        "observed_nonempty": 41
+      },
+      "year:2013": {
+        "observed_nonempty": 41,
+        "observed_empty": 9
+      },
+      "year:1966": {
+        "observed_empty": 4
+      },
+      "year:2007": {
+        "observed_nonempty": 49,
+        "observed_empty": 18
+      },
+      "year:2004": {
+        "observed_nonempty": 48,
+        "observed_empty": 12
+      },
+      "year:2008": {
+        "observed_empty": 13,
+        "observed_nonempty": 58
+      },
+      "year:2010": {
+        "observed_nonempty": 49,
+        "observed_empty": 16
+      },
+      "year:1998": {
+        "observed_nonempty": 22,
+        "observed_empty": 17
+      },
+      "year:2000": {
+        "observed_empty": 18,
+        "observed_nonempty": 26
+      },
+      "type:paratext": {
+        "observed_empty": 5
+      },
+      "year:1991": {
+        "observed_nonempty": 11,
+        "observed_empty": 13
+      },
+      "year:2018": {
+        "observed_nonempty": 13,
+        "observed_empty": 2
+      },
+      "year:1969": {
+        "observed_empty": 7,
+        "observed_nonempty": 1
+      },
+      "year:1986": {
+        "observed_empty": 9,
+        "observed_nonempty": 8
+      },
+      "year:2001": {
+        "observed_nonempty": 32,
+        "observed_empty": 9
+      },
+      "year:1995": {
+        "observed_empty": 19,
+        "observed_nonempty": 14
+      },
+      "year:1990": {
+        "observed_empty": 13,
+        "observed_nonempty": 12
+      },
+      "type:conference-abstract": {
+        "observed_nonempty": 2
+      },
+      "year:2011": {
+        "observed_empty": 16,
+        "observed_nonempty": 40
+      },
+      "year:1988": {
+        "observed_empty": 8,
+        "observed_nonempty": 10
+      },
+      "year:2006": {
+        "observed_empty": 9,
+        "observed_nonempty": 46
+      },
+      "year:1987": {
+        "observed_nonempty": 8,
+        "observed_empty": 12
+      },
+      "year:1993": {
+        "observed_empty": 16,
+        "observed_nonempty": 7
+      },
+      "year:1984": {
+        "observed_empty": 13,
+        "observed_nonempty": 6
+      },
+      "year:2014": {
+        "observed_nonempty": 35,
+        "observed_empty": 16
+      },
+      "year:1968": {
+        "observed_empty": 6,
+        "observed_nonempty": 6
+      },
+      "type:other": {
+        "observed_empty": 9,
+        "observed_nonempty": 4
+      },
+      "year:1973": {
+        "observed_nonempty": 4,
+        "observed_empty": 7
+      },
+      "year:1999": {
+        "observed_empty": 14,
+        "observed_nonempty": 21
+      },
+      "type:report": {
+        "observed_empty": 4
+      },
+      "year:1997": {
+        "observed_empty": 23,
+        "observed_nonempty": 13
+      },
+      "year:1985": {
+        "observed_empty": 8,
+        "observed_nonempty": 1
+      },
+      "type:preprint": {
+        "observed_nonempty": 4,
+        "observed_empty": 2
+      },
+      "year:1975": {
+        "observed_empty": 1,
+        "observed_nonempty": 3
+      },
+      "year:1980": {
+        "observed_empty": 5
+      },
+      "year:1959": {
+        "observed_empty": 3,
+        "observed_nonempty": 1
+      },
+      "year:1957": {
+        "observed_empty": 2
+      },
+      "year:1977": {
+        "observed_empty": 4,
+        "observed_nonempty": 6
+      },
+      "year:1953": {
+        "observed_empty": 1
+      },
+      "year:1996": {
+        "observed_empty": 19,
+        "observed_nonempty": 21
+      },
+      "year:2021": {
+        "observed_nonempty": 1
+      },
+      "year:1992": {
+        "observed_empty": 18,
+        "observed_nonempty": 7
+      },
+      "year:1955": {
+        "observed_nonempty": 2,
+        "observed_empty": 2
+      },
+      "year:1958": {
+        "observed_empty": 4
+      },
+      "year:1982": {
+        "observed_nonempty": 8,
+        "observed_empty": 6
+      },
+      "year:1972": {
+        "observed_nonempty": 3,
+        "observed_empty": 3
+      },
+      "type:editorial": {
+        "observed_nonempty": 2,
+        "observed_empty": 2
+      },
+      "year:1979": {
+        "observed_empty": 5,
+        "observed_nonempty": 1
+      },
+      "year:1978": {
+        "observed_nonempty": 4,
+        "observed_empty": 5
+      },
+      "year:1981": {
+        "observed_empty": 3,
+        "observed_nonempty": 4
+      },
+      "year:1927": {
+        "observed_empty": 1
+      },
+      "year:1965": {
+        "observed_nonempty": 1,
+        "observed_empty": 1
+      },
+      "year:1989": {
+        "observed_nonempty": 6,
+        "observed_empty": 6
+      },
+      "year:1976": {
+        "observed_empty": 2,
+        "observed_nonempty": 3
+      },
+      "year:1963": {
+        "observed_nonempty": 2,
+        "observed_empty": 1
+      },
+      "year:1983": {
+        "observed_nonempty": 4,
+        "observed_empty": 2
+      },
+      "year:2026": {
+        "observed_empty": 1
+      },
+      "year:1892": {
+        "observed_empty": 2
+      },
+      "year:1967": {
+        "observed_empty": 2,
+        "observed_nonempty": 1
+      },
+      "year:1961": {
+        "observed_empty": 1
+      },
+      "year:1956": {
+        "observed_empty": 3,
+        "observed_nonempty": 1
+      },
+      "year:1964": {
+        "observed_nonempty": 3,
+        "observed_empty": 1
+      },
+      "year:1970": {
+        "observed_empty": 2
+      },
+      "year:1954": {
+        "observed_empty": 1,
+        "observed_nonempty": 1
+      },
+      "year:1974": {
+        "observed_nonempty": 5,
+        "observed_empty": 3
+      },
+      "year:1951": {
+        "observed_empty": 1
+      },
+      "year:1960": {
+        "observed_empty": 3,
+        "observed_nonempty": 1
+      },
+      "year:1971": {
+        "observed_nonempty": 2
+      },
+      "year:1938": {
+        "observed_empty": 1
+      },
+      "year:1907": {
+        "observed_empty": 2
+      },
+      "type:review": {
+        "observed_nonempty": 10
+      },
+      "year:2023": {
+        "observed_nonempty": 1,
+        "observed_empty": 1
+      },
+      "type:dissertation": {
+        "observed_nonempty": 1,
+        "observed_empty": 2
+      },
+      "type:reference-entry": {
+        "observed_nonempty": 3,
+        "observed_empty": 4
+      },
+      "year:2017": {
+        "observed_empty": 6,
+        "observed_nonempty": 16
+      },
+      "year:1937": {
+        "observed_empty": 1
+      },
+      "year:1946": {
+        "observed_nonempty": 1
+      },
+      "year:1944": {
+        "observed_empty": 1
+      },
+      "year:2019": {
+        "observed_nonempty": 11,
+        "observed_empty": 1
+      },
+      "type:dataset": {
+        "observed_empty": 4
+      },
+      "year:1921": {
+        "observed_empty": 1
+      },
+      "year:1917": {
+        "observed_empty": 1
+      },
+      "year:1950": {
+        "observed_empty": 1
+      },
+      "year:2022": {
+        "observed_empty": 1,
+        "observed_nonempty": 1
+      },
+      "year:1918": {
+        "observed_empty": 1
+      },
+      "year:2024": {
+        "observed_empty": 1
+      }
+    },
+    "metadata_coverage": {
+      "abstract_missing": 1562,
+      "author_missing_or_malformed": 1562,
+      "institution_missing_or_malformed": 1562,
+      "country_missing_or_malformed": 1562
+    },
+    "field_strata_policy": "Observed primary_topic.field.id; unknown retained; pinned snapshot assignments, not inferred stable classifier truth",
+    "limitations": [
+      "Missing and empty reference lists do not establish a known zero bibliography",
+      "Exact-ID deduplication does not establish complete entity resolution",
+      "Substantive relevance and complete author/affiliation coverage remain not_assessed",
+      "Country graph uses work-specific institution country_code; authorship country lists are a separate metadata field"
+    ],
+    "snapshot_completeness": "not_assessed",
+    "completeness": "selected_files_only"
+  }
+}

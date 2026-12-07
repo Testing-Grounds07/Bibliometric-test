@@ -1,0 +1,1018 @@
+[
+  {
+    "cluster": 0,
+    "size": 33,
+    "linked": 33,
+    "members": [
+      {
+        "id": "W2025661830",
+        "title": "“I’m No Athlete [but] I Can Make This Thing Dance!”—Men’s Pleasures in Technology",
+        "year": 2003,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2038600245",
+        "title": "Gender Trouble: Feminism and the Subversion of Identity",
+        "year": 1991,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2082475064",
+        "title": "Changing Equality Cultures to Move Beyond ‘Women’s Problems’",
+        "year": 1997,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2092702058",
+        "title": "‘Nuts and Bolts and People’ Gender Troubled Engineering Identities",
+        "year": 2015,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2114887970",
+        "title": "Dualisms, Hierarchies and Gender in Engineering",
+        "year": 2000,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2154077593",
+        "title": "The Strength of Numbers",
+        "year": 2007,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2161778050",
+        "title": "The Power and the Pleasure? A Research Agenda for “Making Gender Stick” to Engineers",
+        "year": 2000,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W3093374121",
+        "title": "`Nuts and Bolts and People'",
+        "year": 2007,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W334706443",
+        "title": "Engineering lives : Technology, time and space in a male-centred world",
+        "year": 1995,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4246654457",
+        "title": "On the Outskirts of Engineering",
+        "year": 2007,
+        "strength": 6.875,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2005206274",
+        "title": "WORK HARD, PLAY HARD",
+        "year": 1999,
+        "strength": 6.208333333333334,
+        "degree": 28,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2056495085",
+        "title": "Student Learning and Gender",
+        "year": 1996,
+        "strength": 5.916666666666667,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2976134025",
+        "title": "On the Outskirts of Engineering: Learning Identity, Gender, and Power via Engineering Practice",
+        "year": 2007,
+        "strength": 5.694444444444445,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2034326212",
+        "title": "Women's Science: Learning and Succeeding from the Margins",
+        "year": 1998,
+        "strength": 5.458333333333333,
+        "degree": 22,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2074380036",
+        "title": "`In the Belly of the Beast'",
+        "year": 1999,
+        "strength": 5.458333333333333,
+        "degree": 22,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2037058640",
+        "title": "Pleasure, Power and Technology: Some Tales of Gender, Engineering, and the Cooperative Workplace.",
+        "year": 1990,
+        "strength": 5.166666666666666,
+        "degree": 22,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4241107592",
+        "title": "Women in engineering: gender, power, and workplace culture",
+        "year": 1992,
+        "strength": 4.958333333333333,
+        "degree": 25,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2061092664",
+        "title": "Women in Engineering: Gender, Power, and Work Place Culture.",
+        "year": 1993,
+        "strength": 4.770833333333333,
+        "degree": 24,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2139113466",
+        "title": "Educational Ethnography Past, Present, and Future: Ideas to Think With",
+        "year": 2001,
+        "strength": 4.5,
+        "degree": 20,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2086617994",
+        "title": "The Impact of Cultural Norms on Women*",
+        "year": 1996,
+        "strength": 4.479166666666668,
+        "degree": 32,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2148535699",
+        "title": "Shaping the Discipline of Engineering Education",
+        "year": 2006,
+        "strength": 4.041666666666667,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W3124872368",
+        "title": "Organizational culture and leadership",
+        "year": 1993,
+        "strength": 4.041666666666667,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W4229896038",
+        "title": "Engineering Identities",
+        "year": 2001,
+        "strength": 4.041666666666667,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2622591457",
+        "title": "Designing Engineers",
+        "year": 1994,
+        "strength": 3.916666666666665,
+        "degree": 23,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2013513928",
+        "title": "Engineering Design Thinking, Teaching, and Learning",
+        "year": 2005,
+        "strength": 3.6249999999999996,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2489106173",
+        "title": "Conceptions Of The Engineering Design Process: An Expert Study Of Advanced Practicing Professionals",
+        "year": 2020,
+        "strength": 3.6249999999999996,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2067386609",
+        "title": "Talking about Leaving: Why Undergraduates Leave the Sciences",
+        "year": 1997,
+        "strength": 3.3611111111111107,
+        "degree": 21,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2514214475",
+        "title": "A Theoretical Model Of The Engineering Education Culture: A Tool For Change",
+        "year": 2020,
+        "strength": 3.2916666666666665,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2647500623",
+        "title": "Cultures Within Cultures: Welcoming Or Unwelcoming For Women?",
+        "year": 2020,
+        "strength": 2.805555555555556,
+        "degree": 15,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W1992514238",
+        "title": "ENGINEERING GENDER-GENDERING ENGINEERING: A CULTURAL MODEL FOR BELONGING",
+        "year": 1999,
+        "strength": 2.8055555555555554,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2083566771",
+        "title": "Mapping the Cultural Landscape in Engineering Education",
+        "year": 2010,
+        "strength": 1.9166666666666667,
+        "degree": 9,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W117289285",
+        "title": "Women and science: the Snark Syndrome",
+        "year": 1994,
+        "strength": 0.9583333333333333,
+        "degree": 6,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2091579301",
+        "title": "Metadata unavailable",
+        "year": null,
+        "strength": 0.16666666666666666,
+        "degree": 1,
+        "focal_reference": false,
+        "abstract_available": false
+      }
+    ]
+  },
+  {
+    "cluster": 1,
+    "size": 27,
+    "linked": 27,
+    "members": [
+      {
+        "id": "W1976358832",
+        "title": "A Conceptualization and Measure of Argumentativeness",
+        "year": 1982,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1979868088",
+        "title": "Measurement of Ambiguity Tolerance",
+        "year": 1975,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2065643263",
+        "title": "Toward the development and validation of a measure of cognitive communication competence",
+        "year": 1995,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2066317965",
+        "title": "Verbal aggressiveness: An interpersonal model and measure",
+        "year": 1986,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2134049139",
+        "title": "Self-efficacy: Toward a unifying theory of behavioral change.",
+        "year": 1977,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2134130132",
+        "title": "A Lewinian perspective on taking conflict personally: Revision, refinement, and validation of the instrument",
+        "year": 1995,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2173850709",
+        "title": "The influence of culture on clinical nurses transitioning into the faculty role.",
+        "year": 2007,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2324789628",
+        "title": "Nursing and Conflict Communication",
+        "year": 2011,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2489393468",
+        "title": "Communicative Strategies in Organizational Conflicts: Reliability and Validity of a Measurement Scale",
+        "year": 1982,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2892343516",
+        "title": "Proficiency with Technology and the Expression of Caring: Can We Reconcile these Polarized Views?",
+        "year": 2004,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W366717096",
+        "title": "Communication and personality : trait perspectives",
+        "year": 1998,
+        "strength": 9.25,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1887003266",
+        "title": "Communication, action, and meaning: The creation of social realities",
+        "year": 1980,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2001863909",
+        "title": "Toward Healthier Hospitals",
+        "year": 1997,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2006155468",
+        "title": "Participatory Processes/Paradoxical Practices",
+        "year": 2001,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2006770647",
+        "title": "Tightening the Iron Cage: Concertive Control in Self-Managing Teams",
+        "year": 1993,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2038303793",
+        "title": "Uncertainty, Value, Communication, and Problematic Integration",
+        "year": 2001,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2122407370",
+        "title": "A Theory of Structure: Duality, Agency, and Transformation",
+        "year": 1992,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W3044291841",
+        "title": "Social Cognitive Theory: An Agentic Perspective",
+        "year": 2001,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W3214923421",
+        "title": "Metadata unavailable",
+        "year": null,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W4242641294",
+        "title": "Understanding Organization Through Culture and Structure",
+        "year": 2003,
+        "strength": 8.75,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1515810707",
+        "title": "The Constitution of Society. Outline of the Theory of Structuration",
+        "year": 1984,
+        "strength": 8.499999999999998,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2033119634",
+        "title": "Nurses at the Nexus: A Case Study in Structurational Divergence",
+        "year": 2010,
+        "strength": 8.499999999999998,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2312724354",
+        "title": "Conceptualization and Measurement of Structurational Divergence in the Healthcare Setting",
+        "year": 2010,
+        "strength": 8.499999999999998,
+        "degree": 26,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1974135600",
+        "title": "Structurational Divergence Theory as Explanation for Troublesome Outcomes in Nursing Communication",
+        "year": 2014,
+        "strength": 6.999999999999999,
+        "degree": 25,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1978641147",
+        "title": "Between Rocks and Hard Places",
+        "year": 2012,
+        "strength": 6.999999999999999,
+        "degree": 25,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W1985160856",
+        "title": "Communication That Builds Teams",
+        "year": 2014,
+        "strength": 6.999999999999999,
+        "degree": 25,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2094936449",
+        "title": "EMOTION IN CONFLICT FORMATION AND ITS TRANSFORMATION: APPLICATION TO ORGANIZATIONAL CONFLICT MANAGEMENT",
+        "year": 2001,
+        "strength": 6.5,
+        "degree": 27,
+        "focal_reference": false,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 2,
+    "size": 20,
+    "linked": 20,
+    "members": [
+      {
+        "id": "W2167965466",
+        "title": "Dialectic, contradiction, or double bind? Analyzing and theorizing employee reactions to organizational tension",
+        "year": 2004,
+        "strength": 4.875,
+        "degree": 17,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2341022915",
+        "title": "Contradictions, Dialectics, and Paradoxes in Organizations: A Constitutive Approach†",
+        "year": 2016,
+        "strength": 4.875,
+        "degree": 17,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4230341080",
+        "title": "Contradictions, Dialectics, and Paradoxes in Organizations: A Constitutive Approach",
+        "year": 2016,
+        "strength": 4.875,
+        "degree": 17,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4231826647",
+        "title": "Using Paradox to Build Management and Organization Theories",
+        "year": 1989,
+        "strength": 4.875,
+        "degree": 17,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W615256537",
+        "title": "The Power of Framing: Creating the Language of Leadership",
+        "year": 2010,
+        "strength": 4.875,
+        "degree": 17,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4253718661",
+        "title": "The Design Way",
+        "year": 2012,
+        "strength": 4.208333333333333,
+        "degree": 18,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2039914944",
+        "title": "Organizations as Discursive Constructions",
+        "year": 2004,
+        "strength": 3.875,
+        "degree": 17,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2797504378",
+        "title": "The Dialogic Imagination. Four Essays by M. M. Bakhtin",
+        "year": 1982,
+        "strength": 3.8749999999999996,
+        "degree": 18,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W991652364",
+        "title": "Routledge Handbook of Applied Communication Research",
+        "year": 2009,
+        "strength": 3.583333333333333,
+        "degree": 14,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2104427906",
+        "title": "Communication Theory as a Field",
+        "year": 1999,
+        "strength": 3.361111111111111,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W87429994",
+        "title": "The design way: intentional change in an unpredictable world",
+        "year": 2013,
+        "strength": 3.25,
+        "degree": 14,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1504564440",
+        "title": "Handbook of Language and Social Interaction",
+        "year": 2004,
+        "strength": 3.111111111111111,
+        "degree": 18,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2127211117",
+        "title": "Ironies in the Discursive Struggle of Pilots Defending the Profession",
+        "year": 2005,
+        "strength": 3.0,
+        "degree": 11,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2486368925",
+        "title": "Organizational Discourse Studies",
+        "year": 2011,
+        "strength": 3.0,
+        "degree": 11,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W1513237367",
+        "title": "Handbook of Interpersonal Communication",
+        "year": 2008,
+        "strength": 2.944444444444444,
+        "degree": 16,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2014806649",
+        "title": "Communication as Design",
+        "year": 2007,
+        "strength": 2.645833333333333,
+        "degree": 19,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2568476927",
+        "title": "The Reflective Practitioner: How Professionals Think in Action",
+        "year": 1985,
+        "strength": 2.166666666666667,
+        "degree": 10,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2024179187",
+        "title": "Grounded Practical Theory: The Case of Intellectual Discussion",
+        "year": 1995,
+        "strength": 2.041666666666667,
+        "degree": 10,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4252590271",
+        "title": "Handbook of language and social interaction",
+        "year": 2005,
+        "strength": 1.9166666666666665,
+        "degree": 8,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W1864274370",
+        "title": "Disputation by Design",
+        "year": 1998,
+        "strength": 0.9583333333333333,
+        "degree": 5,
+        "focal_reference": false,
+        "abstract_available": false
+      }
+    ]
+  },
+  {
+    "cluster": 3,
+    "size": 17,
+    "linked": 17,
+    "members": [
+      {
+        "id": "W2093215543",
+        "title": "Managing by Design",
+        "year": 2015,
+        "strength": 6.125000000000001,
+        "degree": 27,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2135369082",
+        "title": "Elasticity and the Dialectic Tensions of Organizational Identity: How Can We Hold Together While We Are Pulling Apart?",
+        "year": 2014,
+        "strength": 5.25,
+        "degree": 22,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2027320617",
+        "title": "Organizational Culture and Leadership",
+        "year": 1986,
+        "strength": 5.027777777777777,
+        "degree": 29,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1494785284",
+        "title": "How Designers Think: The Design Process Demystified",
+        "year": 1990,
+        "strength": 4.666666666666666,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W1969418791",
+        "title": "How integrating industrial design in the product development process impacts on company performance",
+        "year": 2001,
+        "strength": 4.666666666666666,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2170538679",
+        "title": "The Impact of Industrial Design Effectiveness on Corporate Financial Performance *",
+        "year": 2004,
+        "strength": 4.666666666666666,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2291288208",
+        "title": "Wicked Problems in Design Thinking",
+        "year": 1992,
+        "strength": 4.666666666666666,
+        "degree": 15,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2905316561",
+        "title": "Design Thinking",
+        "year": 1987,
+        "strength": 4.666666666666666,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W1963596419",
+        "title": "Designerly Ways of Knowing",
+        "year": 2006,
+        "strength": 4.583333333333333,
+        "degree": 19,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W4242982667",
+        "title": "The Semantic Turn",
+        "year": 2005,
+        "strength": 4.25,
+        "degree": 18,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4233303140",
+        "title": "Design Management Journal",
+        "year": 2010,
+        "strength": 4.083333333333334,
+        "degree": 18,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W1589454789",
+        "title": "Change by Design",
+        "year": 2011,
+        "strength": 3.9166666666666665,
+        "degree": 15,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2075587842",
+        "title": "Talking about team framing: using argumentation to analyse and support experiential learning in early design episodes",
+        "year": 2002,
+        "strength": 3.9166666666666665,
+        "degree": 15,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W1781458262",
+        "title": "The reflective practitioner: How professionals think in action",
+        "year": 1984,
+        "strength": 3.7777777777777777,
+        "degree": 22,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W612651853",
+        "title": "The Design of Business: Why Design Thinking is the Next Competitive Advantage",
+        "year": 2009,
+        "strength": 3.722222222222222,
+        "degree": 16,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W6831071378",
+        "title": "Metadata unavailable",
+        "year": null,
+        "strength": 2.4166666666666665,
+        "degree": 10,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2173094353",
+        "title": "Design Research and the New Learning",
+        "year": 2001,
+        "strength": 1.6666666666666667,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": true
+      }
+    ]
+  },
+  {
+    "cluster": 4,
+    "size": 12,
+    "linked": 12,
+    "members": [
+      {
+        "id": "W1564879206",
+        "title": "Moral conflict: when social worlds collide",
+        "year": 1997,
+        "strength": 2.875,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1577229075",
+        "title": "The Management of Protracted Social Conflict: Theory and Cases",
+        "year": 1990,
+        "strength": 2.875,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2017472428",
+        "title": "Enduring Rivalries: Theoretical Constructs and Empirical Patterns",
+        "year": 1993,
+        "strength": 2.875,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2051733957",
+        "title": "Why men rebel",
+        "year": 1970,
+        "strength": 2.875,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2145759567",
+        "title": "Characteristics of protracted, intractable conflict: Toward the development of a metaframework-I.",
+        "year": 2003,
+        "strength": 2.875,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W561920578",
+        "title": "Resolving deep-rooted conflict : a handbook",
+        "year": 1987,
+        "strength": 2.875,
+        "degree": 7,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2104768477",
+        "title": "Paradigmatic Framing of Protracted, Intractable Conflict: Toward the Development of a Meta-framework-II.",
+        "year": 2004,
+        "strength": 2.625,
+        "degree": 11,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W4285719527",
+        "title": "Metadata unavailable",
+        "year": null,
+        "strength": 1.6041666666666665,
+        "degree": 14,
+        "focal_reference": false,
+        "abstract_available": false
+      },
+      {
+        "id": "W2076272996",
+        "title": "Promoting Sustained Engagement with Diversity: The Reciprocal Relationships between Informal and Formal College Diversity Experiences",
+        "year": 2012,
+        "strength": 0.75,
+        "degree": 3,
+        "focal_reference": true,
+        "abstract_available": true
+      },
+      {
+        "id": "W2111647798",
+        "title": "Whose culture has capital? A critical race theory discussion of community cultural wealth",
+        "year": 2005,
+        "strength": 0.5,
+        "degree": 2,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W2528921060",
+        "title": "Measuring the Educational Benefits of Diversity in Engineering Education: A Multi-Institutional Survey Analysis of Women and Underrepresented Minorities",
+        "year": 2020,
+        "strength": 0.375,
+        "degree": 2,
+        "focal_reference": false,
+        "abstract_available": true
+      },
+      {
+        "id": "W1545278396",
+        "title": "Interracial Interactions: A Relational Approach",
+        "year": 2006,
+        "strength": 0.125,
+        "degree": 1,
+        "focal_reference": false,
+        "abstract_available": false
+      }
+    ]
+  }
+]

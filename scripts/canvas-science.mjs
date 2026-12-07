@@ -20,8 +20,9 @@ async function fullEvidence(record) {
 
 export async function prepareScientificExport(graph) {
  const record = recordsByGraph.get(graph), sources = record ? await fullEvidence(record) : Object.values(window.ATLAS_DATA?.articles || {});
- graph.scientificManifest = await createScientificManifest(graph, sources); return graph.scientificManifest;
+ graph.scientificManifest = await createScientificManifest(graph, sources); retainStudyIdentity(graph,graph.scientificManifest); return graph.scientificManifest;
 }
+function retainStudyIdentity(graph,manifest){if(graph._studyView)manifest.retainedEngine={...structuredClone(graph._studyView),projectId:graph._projectId,checks:structuredClone(graph._studyChecks||[]),scope:'Canvas display export. Download the retained engine artifacts from Files & report for original analytical bytes and checksums.'};}
 
 if (typeof window !== 'undefined') window.ATLAS_SCIENCE = {prepareExport: prepareScientificExport, cancel: cancelScience};
 
@@ -73,6 +74,7 @@ async function run(record, kind, options = {}) {
    }, message => { record.status.textContent = message; });
   } else result = await workerTask(record, kind, options);
   if (ticket !== record.ticket) return;
+  if(result?._studyContinuation){record.status.textContent='Completed and saved: '+result._studyContinuation.title+'. Open the saved result for its exact scope and output.';return;}
   if (kind === 'construction' && !window.BIBLIOMAP?.active) {
    await loadCommunities(); if (ticket !== record.ticket) return;
    const support = methodSupport(record.graph), original = Object.fromEntries(record.graph.nodes.map(node => [node.id, node.cluster])), comparisons = [];
@@ -93,6 +95,7 @@ async function run(record, kind, options = {}) {
   }
   if (ticket !== record.ticket) return;
   if (kind === 'manifest') {
+   retainStudyIdentity(record.graph,result);
    record.graph.scientificManifest = result;
    const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], {type: 'application/json'})), anchor = element('a'); anchor.href = url; anchor.download = 'bibliomap-analysis-manifest.json'; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   } else {

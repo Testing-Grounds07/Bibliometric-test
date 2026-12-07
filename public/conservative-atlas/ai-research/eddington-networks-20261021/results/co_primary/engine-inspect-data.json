@@ -1,0 +1,53 @@
+{
+  "id": "20261021T200255673160-8dfb30e1",
+  "stage": "inspect_data",
+  "state": "completed",
+  "elapsed_seconds": 0.078,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\co_primary\\study\\eddington-networks-20261021-v2-co_primary\\jobs\\20261021T200255673160-8dfb30e1",
+  "artifacts": [
+    "jobs/20261021T200255673160-8dfb30e1/progress.json",
+    "jobs/20261021T200255673160-8dfb30e1/source-inspection.json"
+  ],
+  "result": {
+    "schema_version": "bnr.source-inspection.v1",
+    "inspected_at": "2026-10-21T20:02:55.873258+00:00",
+    "files": [
+      {
+        "path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\co_primary\\input.parquet",
+        "bytes": 14444,
+        "sha256": "c014bcc7ece21807ff8b0521096b91fb04bab8704acc8f9d29caccdacd78ee3f",
+        "rows": 44,
+        "schema": [
+          {
+            "name": "id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "display_name",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "publication_year",
+            "type": "BIGINT"
+          },
+          {
+            "name": "referenced_works",
+            "type": "VARCHAR[]"
+          }
+        ]
+      }
+    ],
+    "selected_file_count": 1,
+    "snapshot_completeness": "not_assessed",
+    "scope": "Explicit selected local files only; not a snapshot-wide inventory",
+    "source_request": {
+      "root": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\co_primary",
+      "files": [
+        "input.parquet"
+      ],
+      "max_input_bytes": 20000000,
+      "query": {},
+      "eligibility": {}
+    }
+  }
+}

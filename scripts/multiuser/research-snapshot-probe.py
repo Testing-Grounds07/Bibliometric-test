@@ -20,4 +20,11 @@ with tempfile.TemporaryDirectory(prefix='bm-snap-')as tmp:
   if result['continuation']is None:break
   args={**args,'continuation':result['continuation']}
  frozen=call('freeze',{'search_id':result['id'],'include_previous':True});assert json.loads(frozen['records_json'])==rows
+ args={'catalog_id':catalog['id'],'seeds':['W9'],'direction':'forward','depth':1,'limits':{'max_scan_rows':4}}
+ for _ in range(20):
+  value=call('walk',args)
+  if value['continuation']is None:break
+  args={**args,'continuation':value['continuation']}
+ assert value['complete_available_scope']
+ assert [row['id']for row in json.loads(value['records_json'])]==['W1']
  print(json.dumps(cases,ensure_ascii=True))

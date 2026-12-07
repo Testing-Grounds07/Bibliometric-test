@@ -1,0 +1,51 @@
+{
+  "id": "20261021T200301308292-5b9aeb7d",
+  "stage": "validate",
+  "state": "completed",
+  "elapsed_seconds": 0.25,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\coupling_primary\\study\\eddington-networks-20261021-v2-coupling_primary\\jobs\\20261021T200301308292-5b9aeb7d",
+  "artifacts": [
+    "jobs/20261021T200301308292-5b9aeb7d/progress.json",
+    "jobs/20261021T200301308292-5b9aeb7d/validation-report.json",
+    "jobs/20261021T200301308292-5b9aeb7d/verifier-receipt.json"
+  ],
+  "result": {
+    "schema_version": "bnr.validation.v1",
+    "network_job": "20261021T200300249172-43706ed6",
+    "corpus_job": "20261021T200259481614-ab219c6f",
+    "checks": {
+      "coverage": {
+        "status": "executed",
+        "audit_job": "20261021T200259808785-d9029277",
+        "claim": "Observed metadata coverage only; complete real bibliographies not established"
+      },
+      "construction_invariants": {
+        "status": "passed",
+        "evidence": "Separate projection comparison"
+      },
+      "independent_reproduction": {
+        "status": "passed",
+        "errors": [],
+        "pairs_verified": 89,
+        "nodes_verified": 45,
+        "edges_verified": 89,
+        "isolates_verified": 10,
+        "expected_node_count": 45,
+        "expected_edge_count": 89,
+        "expected_isolate_count": 10,
+        "checks": [
+          "exact_node_universe",
+          "duplicate_nodes_edges",
+          "exact_edge_universe_weights_evidence",
+          "exact_isolate_set"
+        ],
+        "work_operations": 23223,
+        "implementation": "bnr.verifier all-pairs set intersections; separate from production postings loop"
+      }
+    },
+    "assurance": "independently_verified",
+    "assurance_scope": "Numerical node and edge universes, weights/evidence and isolate set only; not scientific study validation",
+    "scientific_validation": "not_assessed",
+    "expert_review": "not_assessed"
+  }
+}

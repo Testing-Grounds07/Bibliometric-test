@@ -1,0 +1,1478 @@
+[
+  {
+    "citing": "https://openalex.org/W2081001058",
+    "cited": "https://openalex.org/W1510231618",
+    "citing_year": 1999,
+    "cited_year": 2002
+  },
+  {
+    "citing": "https://openalex.org/W2153660944",
+    "cited": "https://openalex.org/W1529670513",
+    "citing_year": 2007,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2153660944",
+    "cited": "https://openalex.org/W2898003083",
+    "citing_year": 2007,
+    "cited_year": 2017
+  },
+  {
+    "citing": "https://openalex.org/W2005206274",
+    "cited": "https://openalex.org/W1551388484",
+    "citing_year": 1999,
+    "cited_year": 2011
+  },
+  {
+    "citing": "https://openalex.org/W2005206274",
+    "cited": "https://openalex.org/W2601774206",
+    "citing_year": 1999,
+    "cited_year": 2002
+  },
+  {
+    "citing": "https://openalex.org/W2005206274",
+    "cited": "https://openalex.org/W4240681106",
+    "citing_year": 1999,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2317359737",
+    "cited": "https://openalex.org/W2528921060",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2317359737",
+    "cited": "https://openalex.org/W998664720",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2317359737",
+    "cited": "https://openalex.org/W1031274164",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2317359737",
+    "cited": "https://openalex.org/W2396177101",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2593002250",
+    "cited": "https://openalex.org/W4285719253",
+    "citing_year": 2017,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2593002250",
+    "cited": "https://openalex.org/W2647500623",
+    "citing_year": 2017,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2914066619",
+    "cited": "https://openalex.org/W2181381269",
+    "citing_year": 2019,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2914066619",
+    "cited": "https://openalex.org/W2401781608",
+    "citing_year": 2019,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2030874059",
+    "cited": "https://openalex.org/W1856176603",
+    "citing_year": 2006,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2744735080",
+    "cited": "https://openalex.org/W2647500623",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2744735080",
+    "cited": "https://openalex.org/W2604559391",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2744735080",
+    "cited": "https://openalex.org/W2586277712",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2079501173",
+    "cited": "https://openalex.org/W4300093686",
+    "citing_year": 2014,
+    "cited_year": 2016
+  },
+  {
+    "citing": "https://openalex.org/W2083310192",
+    "cited": "https://openalex.org/W2092702058",
+    "citing_year": 2009,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W2083310192",
+    "cited": "https://openalex.org/W144604961",
+    "citing_year": 2009,
+    "cited_year": 2010
+  },
+  {
+    "citing": "https://openalex.org/W2014806649",
+    "cited": "https://openalex.org/W1513237367",
+    "citing_year": 2007,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2014806649",
+    "cited": "https://openalex.org/W2891937318",
+    "citing_year": 2007,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W1503801440",
+    "citing_year": 2004,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W2115968523",
+    "citing_year": 2004,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W3014128412",
+    "citing_year": 2004,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W2064323502",
+    "citing_year": 2004,
+    "cited_year": 2010
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W931487992",
+    "citing_year": 2004,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W3214762220",
+    "citing_year": 2004,
+    "cited_year": 2016
+  },
+  {
+    "citing": "https://openalex.org/W2032826709",
+    "cited": "https://openalex.org/W2008942963",
+    "citing_year": 2004,
+    "cited_year": 2026
+  },
+  {
+    "citing": "https://openalex.org/W2019006480",
+    "cited": "https://openalex.org/W1969672329",
+    "citing_year": 2009,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2019006480",
+    "cited": "https://openalex.org/W2092702058",
+    "citing_year": 2009,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W1546088626",
+    "cited": "https://openalex.org/W2489106173",
+    "citing_year": 2012,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1546088626",
+    "cited": "https://openalex.org/W2241121069",
+    "citing_year": 2012,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2076272996",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 2012,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2050562235",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2010,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2050562235",
+    "cited": "https://openalex.org/W1784665734",
+    "citing_year": 2010,
+    "cited_year": 2011
+  },
+  {
+    "citing": "https://openalex.org/W2161411308",
+    "cited": "https://openalex.org/W1821066201",
+    "citing_year": 2011,
+    "cited_year": 2021
+  },
+  {
+    "citing": "https://openalex.org/W2538824855",
+    "cited": "https://openalex.org/W4395660820",
+    "citing_year": 2016,
+    "cited_year": 2024
+  },
+  {
+    "citing": "https://openalex.org/W2538824855",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2016,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2160660535",
+    "cited": "https://openalex.org/W2082690869",
+    "citing_year": 2011,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W2160660535",
+    "cited": "https://openalex.org/W2134606327",
+    "citing_year": 2011,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2160660535",
+    "cited": "https://openalex.org/W2138024343",
+    "citing_year": 2011,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2160660535",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2011,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2160660535",
+    "cited": "https://openalex.org/W2169252926",
+    "citing_year": 2011,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2160660535",
+    "cited": "https://openalex.org/W595390544",
+    "citing_year": 2011,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2806770854",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2009611417",
+    "cited": "https://openalex.org/W2394852931",
+    "citing_year": 2014,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W2009611417",
+    "cited": "https://openalex.org/W2152633178",
+    "citing_year": 2014,
+    "cited_year": 2023
+  },
+  {
+    "citing": "https://openalex.org/W2917390862",
+    "cited": "https://openalex.org/W2556630679",
+    "citing_year": 2019,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2917390862",
+    "cited": "https://openalex.org/W2595301449",
+    "citing_year": 2019,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2602486727",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2647500623",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2489106173",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2162358789",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2615030264",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2589005818",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W1082466564",
+    "citing_year": 2010,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W4241936809",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2514214475",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2625544179",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2258256925",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2676929374",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2083566771",
+    "cited": "https://openalex.org/W2587313661",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2611317624",
+    "cited": "https://openalex.org/W4281740940",
+    "citing_year": 2017,
+    "cited_year": 2022
+  },
+  {
+    "citing": "https://openalex.org/W2141682775",
+    "cited": "https://openalex.org/W4285493101",
+    "citing_year": 2013,
+    "cited_year": 2022
+  },
+  {
+    "citing": "https://openalex.org/W2141682775",
+    "cited": "https://openalex.org/W2285786022",
+    "citing_year": 2013,
+    "cited_year": 2017
+  },
+  {
+    "citing": "https://openalex.org/W2141682775",
+    "cited": "https://openalex.org/W1752596808",
+    "citing_year": 2013,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W1978641147",
+    "cited": "https://openalex.org/W4234509554",
+    "citing_year": 2012,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2783048652",
+    "cited": "https://openalex.org/W2586797673",
+    "citing_year": 2018,
+    "cited_year": 2023
+  },
+  {
+    "citing": "https://openalex.org/W2186962225",
+    "cited": "https://openalex.org/W1980931614",
+    "citing_year": 1994,
+    "cited_year": 1995
+  },
+  {
+    "citing": "https://openalex.org/W1965091042",
+    "cited": "https://openalex.org/W2008942963",
+    "citing_year": 2003,
+    "cited_year": 2026
+  },
+  {
+    "citing": "https://openalex.org/W2046393346",
+    "cited": "https://openalex.org/W1579726138",
+    "citing_year": 1994,
+    "cited_year": 1995
+  },
+  {
+    "citing": "https://openalex.org/W144604961",
+    "cited": "https://openalex.org/W2092702058",
+    "citing_year": 2010,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W2136933978",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2006,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2106050678",
+    "cited": "https://openalex.org/W4300093686",
+    "citing_year": 2013,
+    "cited_year": 2016
+  },
+  {
+    "citing": "https://openalex.org/W2734709843",
+    "cited": "https://openalex.org/W2556630679",
+    "citing_year": 2017,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2734709843",
+    "cited": "https://openalex.org/W2595301449",
+    "citing_year": 2017,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2021123193",
+    "cited": "https://openalex.org/W2092702058",
+    "citing_year": 2010,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W2886696213",
+    "cited": "https://openalex.org/W2556630679",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2886696213",
+    "cited": "https://openalex.org/W2595301449",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2002505277",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 2012,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2033119634",
+    "cited": "https://openalex.org/W4234509554",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2012205226",
+    "cited": "https://openalex.org/W2085415544",
+    "citing_year": 1991,
+    "cited_year": 1996
+  },
+  {
+    "citing": "https://openalex.org/W2012205226",
+    "cited": "https://openalex.org/W2115968523",
+    "citing_year": 1991,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2012205226",
+    "cited": "https://openalex.org/W2008942963",
+    "citing_year": 1991,
+    "cited_year": 2026
+  },
+  {
+    "citing": "https://openalex.org/W1526251634",
+    "cited": "https://openalex.org/W2587313661",
+    "citing_year": 2009,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1526251634",
+    "cited": "https://openalex.org/W2615030264",
+    "citing_year": 2009,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2057017271",
+    "cited": "https://openalex.org/W2503301595",
+    "citing_year": 1999,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2110354371",
+    "cited": "https://openalex.org/W1556641933",
+    "citing_year": 2011,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2077848431",
+    "cited": "https://openalex.org/W2068375385",
+    "citing_year": 2007,
+    "cited_year": 2009
+  },
+  {
+    "citing": "https://openalex.org/W2091232798",
+    "cited": "https://openalex.org/W2908640504",
+    "citing_year": 1990,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W1974135600",
+    "cited": "https://openalex.org/W4234509554",
+    "citing_year": 2014,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2312724354",
+    "cited": "https://openalex.org/W4234509554",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2095681691",
+    "cited": "https://openalex.org/W4229911998",
+    "citing_year": 1999,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W2047438869",
+    "cited": "https://openalex.org/W1979704539",
+    "citing_year": 2002,
+    "cited_year": 2003
+  },
+  {
+    "citing": "https://openalex.org/W1986300162",
+    "cited": "https://openalex.org/W4281740940",
+    "citing_year": 2008,
+    "cited_year": 2022
+  },
+  {
+    "citing": "https://openalex.org/W1968181284",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 2002,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2100354065",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 1996,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1985093417",
+    "cited": "https://openalex.org/W4297081765",
+    "citing_year": 1984,
+    "cited_year": 1994
+  },
+  {
+    "citing": "https://openalex.org/W1986612380",
+    "cited": "https://openalex.org/W4214929020",
+    "citing_year": 1977,
+    "cited_year": 2006
+  },
+  {
+    "citing": "https://openalex.org/W2086960638",
+    "cited": "https://openalex.org/W2115968523",
+    "citing_year": 1997,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2086960638",
+    "cited": "https://openalex.org/W2064323502",
+    "citing_year": 1997,
+    "cited_year": 2010
+  },
+  {
+    "citing": "https://openalex.org/W1755849462",
+    "cited": "https://openalex.org/W93976279",
+    "citing_year": 2007,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W1658908529",
+    "cited": "https://openalex.org/W339701613",
+    "citing_year": 1998,
+    "cited_year": 1999
+  },
+  {
+    "citing": "https://openalex.org/W2167965466",
+    "cited": "https://openalex.org/W1513237367",
+    "citing_year": 2004,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2167965466",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2004,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2117913678",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2009,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W62568274",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2002,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1998443325",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2005,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1998443325",
+    "cited": "https://openalex.org/W2157506458",
+    "citing_year": 2005,
+    "cited_year": 2006
+  },
+  {
+    "citing": "https://openalex.org/W1998443325",
+    "cited": "https://openalex.org/W2150690631",
+    "citing_year": 2005,
+    "cited_year": 2006
+  },
+  {
+    "citing": "https://openalex.org/W2094942327",
+    "cited": "https://openalex.org/W2115370855",
+    "citing_year": 2010,
+    "cited_year": 2011
+  },
+  {
+    "citing": "https://openalex.org/W1826786022",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 1999,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1826786022",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 1999,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2002287352",
+    "cited": "https://openalex.org/W25661292",
+    "citing_year": 2007,
+    "cited_year": 2011
+  },
+  {
+    "citing": "https://openalex.org/W2002287352",
+    "cited": "https://openalex.org/W2127479260",
+    "citing_year": 2007,
+    "cited_year": 2009
+  },
+  {
+    "citing": "https://openalex.org/W1997808547",
+    "cited": "https://openalex.org/W3124872368",
+    "citing_year": 1988,
+    "cited_year": 1993
+  },
+  {
+    "citing": "https://openalex.org/W2139378260",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 1983,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2111783876",
+    "cited": "https://openalex.org/W4251564187",
+    "citing_year": 1995,
+    "cited_year": 2000
+  },
+  {
+    "citing": "https://openalex.org/W2111783876",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 1995,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2025661830",
+    "cited": "https://openalex.org/W1587873409",
+    "citing_year": 2003,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W2167190988",
+    "cited": "https://openalex.org/W4247039117",
+    "citing_year": 2007,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2603990219",
+    "cited": "https://openalex.org/W2595301449",
+    "citing_year": 2015,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2171775898",
+    "cited": "https://openalex.org/W1963596419",
+    "citing_year": 1990,
+    "cited_year": 2006
+  },
+  {
+    "citing": "https://openalex.org/W2024179187",
+    "cited": "https://openalex.org/W1513237367",
+    "citing_year": 1995,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2024179187",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 1995,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2147623033",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 1991,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1973553364",
+    "cited": "https://openalex.org/W1821066201",
+    "citing_year": 2003,
+    "cited_year": 2021
+  },
+  {
+    "citing": "https://openalex.org/W2031296644",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 1998,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2153350603",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2008,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1969588353",
+    "cited": "https://openalex.org/W1603542031",
+    "citing_year": 2001,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2032228855",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2001,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2743911333",
+    "cited": "https://openalex.org/W2162358789",
+    "citing_year": 2018,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1997381799",
+    "cited": "https://openalex.org/W4247039117",
+    "citing_year": 2003,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2133087357",
+    "cited": "https://openalex.org/W1821066201",
+    "citing_year": 2004,
+    "cited_year": 2021
+  },
+  {
+    "citing": "https://openalex.org/W1985601780",
+    "cited": "https://openalex.org/W2030461396",
+    "citing_year": 2005,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W2014863228",
+    "cited": "https://openalex.org/W1603542031",
+    "citing_year": 1997,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W983370272",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 1978,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2084842880",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2007,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2084842880",
+    "cited": "https://openalex.org/W1603542031",
+    "citing_year": 2007,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W4231826647",
+    "cited": "https://openalex.org/W2030461396",
+    "citing_year": 1989,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W4248443310",
+    "cited": "https://openalex.org/W4240681106",
+    "citing_year": 2002,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2138051924",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2005,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2259327114",
+    "cited": "https://openalex.org/W1963596419",
+    "citing_year": 2001,
+    "cited_year": 2006
+  },
+  {
+    "citing": "https://openalex.org/W2077841078",
+    "cited": "https://openalex.org/W2115370855",
+    "citing_year": 2010,
+    "cited_year": 2011
+  },
+  {
+    "citing": "https://openalex.org/W1971440513",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 1986,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2145665576",
+    "cited": "https://openalex.org/W1556641933",
+    "citing_year": 2005,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2482114325",
+    "cited": "https://openalex.org/W2162358789",
+    "citing_year": 2014,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2482114325",
+    "cited": "https://openalex.org/W2092702058",
+    "citing_year": 2014,
+    "cited_year": 2015
+  },
+  {
+    "citing": "https://openalex.org/W2124596021",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2010,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2565632199",
+    "cited": "https://openalex.org/W2913116816",
+    "citing_year": 1994,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2101970748",
+    "cited": "https://openalex.org/W1603542031",
+    "citing_year": 2006,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2101970748",
+    "cited": "https://openalex.org/W2084842880",
+    "citing_year": 2006,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W1545278396",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2006,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1601784968",
+    "cited": "https://openalex.org/W2401781608",
+    "citing_year": 2014,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2215978429",
+    "cited": "https://openalex.org/W2008942963",
+    "citing_year": 2015,
+    "cited_year": 2026
+  },
+  {
+    "citing": "https://openalex.org/W2109453861",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2002,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2109453861",
+    "cited": "https://openalex.org/W2895552032",
+    "citing_year": 2002,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W1970729227",
+    "cited": "https://openalex.org/W1513237367",
+    "citing_year": 1999,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2016395556",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2008,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2016395556",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2008,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2108724496",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 2007,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2137662236",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 1998,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1967483127",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2009,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2117919336",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2005,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2131142312",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2000,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2131142312",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2000,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2104768477",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2004,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2317049711",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2012,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2123195627",
+    "cited": "https://openalex.org/W2895552032",
+    "citing_year": 2002,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W2083229576",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2010,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2111647798",
+    "cited": "https://openalex.org/W1556641933",
+    "citing_year": 2005,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2060068866",
+    "cited": "https://openalex.org/W2117913678",
+    "citing_year": 2008,
+    "cited_year": 2009
+  },
+  {
+    "citing": "https://openalex.org/W2253660262",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2004,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W1963896607",
+    "cited": "https://openalex.org/W2489106173",
+    "citing_year": 2008,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2046226672",
+    "cited": "https://openalex.org/W409344806",
+    "citing_year": 2012,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2046226672",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 2012,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2138768874",
+    "cited": "https://openalex.org/W2111032994",
+    "citing_year": 2006,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W184283076",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 1998,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2161778050",
+    "cited": "https://openalex.org/W4229911998",
+    "citing_year": 2000,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W2507243165",
+    "cited": "https://openalex.org/W2528921060",
+    "citing_year": 2015,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2507243165",
+    "cited": "https://openalex.org/W998664720",
+    "citing_year": 2015,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2507243165",
+    "cited": "https://openalex.org/W2396177101",
+    "citing_year": 2015,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2022803989",
+    "cited": "https://openalex.org/W2647500623",
+    "citing_year": 2014,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2147520296",
+    "cited": "https://openalex.org/W2008942963",
+    "citing_year": 2014,
+    "cited_year": 2026
+  },
+  {
+    "citing": "https://openalex.org/W2108469387",
+    "cited": "https://openalex.org/W2030461396",
+    "citing_year": 2005,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W2162574719",
+    "cited": "https://openalex.org/W2030461396",
+    "citing_year": 1992,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W2143897586",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 1996,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2143897586",
+    "cited": "https://openalex.org/W1982821205",
+    "citing_year": 1996,
+    "cited_year": 1997
+  },
+  {
+    "citing": "https://openalex.org/W2170438104",
+    "cited": "https://openalex.org/W4300093686",
+    "citing_year": 2014,
+    "cited_year": 2016
+  },
+  {
+    "citing": "https://openalex.org/W4230341080",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1970551484",
+    "cited": "https://openalex.org/W4297081765",
+    "citing_year": 1991,
+    "cited_year": 1994
+  },
+  {
+    "citing": "https://openalex.org/W2099016137",
+    "cited": "https://openalex.org/W1821066201",
+    "citing_year": 1998,
+    "cited_year": 2021
+  },
+  {
+    "citing": "https://openalex.org/W1973485875",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2009,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2139095040",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2007,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W1974636954",
+    "cited": "https://openalex.org/W2076206630",
+    "citing_year": 2007,
+    "cited_year": 2010
+  },
+  {
+    "citing": "https://openalex.org/W2162153512",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 1987,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2091775201",
+    "cited": "https://openalex.org/W1606540910",
+    "citing_year": 1991,
+    "cited_year": 1997
+  },
+  {
+    "citing": "https://openalex.org/W2341022915",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2016,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2341022915",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2100848623",
+    "cited": "https://openalex.org/W1585967407",
+    "citing_year": 2004,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1709273176",
+    "cited": "https://openalex.org/W1821066201",
+    "citing_year": 2004,
+    "cited_year": 2021
+  },
+  {
+    "citing": "https://openalex.org/W2116506228",
+    "cited": "https://openalex.org/W1606540910",
+    "citing_year": 1996,
+    "cited_year": 1997
+  },
+  {
+    "citing": "https://openalex.org/W2145759567",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2003,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2048961138",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2009,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2004725137",
+    "cited": "https://openalex.org/W4233303140",
+    "citing_year": 2008,
+    "cited_year": 2010
+  },
+  {
+    "citing": "https://openalex.org/W2135175878",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2000,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2135175878",
+    "cited": "https://openalex.org/W2895552032",
+    "citing_year": 2000,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W2087537709",
+    "cited": "https://openalex.org/W2162358789",
+    "citing_year": 2008,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2134130132",
+    "cited": "https://openalex.org/W1513237367",
+    "citing_year": 1995,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2120491912",
+    "cited": "https://openalex.org/W2489106173",
+    "citing_year": 2010,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2127479260",
+    "cited": "https://openalex.org/W25661292",
+    "citing_year": 2009,
+    "cited_year": 2011
+  },
+  {
+    "citing": "https://openalex.org/W2095765947",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2007,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W2006091010",
+    "cited": "https://openalex.org/W2489106173",
+    "citing_year": 2007,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2006091010",
+    "cited": "https://openalex.org/W87429994",
+    "citing_year": 2007,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2139407440",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 2010,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2092672023",
+    "cited": "https://openalex.org/W1513237367",
+    "citing_year": 2003,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2494006278",
+    "cited": "https://openalex.org/W2556630679",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2494006278",
+    "cited": "https://openalex.org/W2595301449",
+    "citing_year": 2016,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W1950328658",
+    "cited": "https://openalex.org/W4249227328",
+    "citing_year": 2004,
+    "cited_year": 2019
+  },
+  {
+    "citing": "https://openalex.org/W1544543982",
+    "cited": "https://openalex.org/W1973485875",
+    "citing_year": 2008,
+    "cited_year": 2009
+  },
+  {
+    "citing": "https://openalex.org/W1544543982",
+    "cited": "https://openalex.org/W1963656393",
+    "citing_year": 2008,
+    "cited_year": 2009
+  },
+  {
+    "citing": "https://openalex.org/W1544543982",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2008,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2022394899",
+    "cited": "https://openalex.org/W2913116816",
+    "citing_year": 1989,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2131380337",
+    "cited": "https://openalex.org/W4207014596",
+    "citing_year": 2009,
+    "cited_year": 2018
+  },
+  {
+    "citing": "https://openalex.org/W2059798000",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2002,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2059798000",
+    "cited": "https://openalex.org/W2895552032",
+    "citing_year": 2002,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W1976903061",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2001,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2154380314",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2002,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2154380314",
+    "cited": "https://openalex.org/W1603542031",
+    "citing_year": 2002,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2154380314",
+    "cited": "https://openalex.org/W2895552032",
+    "citing_year": 2002,
+    "cited_year": 2004
+  },
+  {
+    "citing": "https://openalex.org/W2154380314",
+    "cited": "https://openalex.org/W2081852155",
+    "citing_year": 2002,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2166730164",
+    "cited": "https://openalex.org/W2139095040",
+    "citing_year": 2004,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W2124032921",
+    "cited": "https://openalex.org/W1529670513",
+    "citing_year": 2010,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2124032921",
+    "cited": "https://openalex.org/W2285786022",
+    "citing_year": 2010,
+    "cited_year": 2017
+  },
+  {
+    "citing": "https://openalex.org/W2157506458",
+    "cited": "https://openalex.org/W2139095040",
+    "citing_year": 2006,
+    "cited_year": 2007
+  },
+  {
+    "citing": "https://openalex.org/W2046296558",
+    "cited": "https://openalex.org/W1579726138",
+    "citing_year": 1994,
+    "cited_year": 1995
+  },
+  {
+    "citing": "https://openalex.org/W2562571300",
+    "cited": "https://openalex.org/W2611317624",
+    "citing_year": 2016,
+    "cited_year": 2017
+  },
+  {
+    "citing": "https://openalex.org/W2077133006",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 2011,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2918153637",
+    "cited": "https://openalex.org/W2595301449",
+    "citing_year": 2019,
+    "cited_year": 2020
+  },
+  {
+    "citing": "https://openalex.org/W2034258955",
+    "cited": "https://openalex.org/W2159401492",
+    "citing_year": 2011,
+    "cited_year": 2014
+  },
+  {
+    "citing": "https://openalex.org/W2034258955",
+    "cited": "https://openalex.org/W2039148485",
+    "citing_year": 2011,
+    "cited_year": 2012
+  },
+  {
+    "citing": "https://openalex.org/W2150690631",
+    "cited": "https://openalex.org/W1483679835",
+    "citing_year": 2006,
+    "cited_year": 2013
+  },
+  {
+    "citing": "https://openalex.org/W2150690631",
+    "cited": "https://openalex.org/W1544543982",
+    "citing_year": 2006,
+    "cited_year": 2008
+  },
+  {
+    "citing": "https://openalex.org/W2150690631",
+    "cited": "https://openalex.org/W2139095040",
+    "citing_year": 2006,
+    "cited_year": 2007
+  }
+]

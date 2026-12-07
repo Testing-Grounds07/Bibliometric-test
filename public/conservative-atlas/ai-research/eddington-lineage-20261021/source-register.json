@@ -1,0 +1,36 @@
+[
+  {
+    "id": "focal",
+    "title": "Eddington et al.2020: Addressing Organizational Cultural Conflicts in Engineering with Design Thinking",
+    "url": "https://doi.org/10.1111/ncmr.12191",
+    "public_fulltext": "https://par.nsf.gov/servlets/purl/10191784",
+    "scope": "Published focal text pp263–280 and bibliography pp280–283 inspected by parent; original PDF22pages retained privately",
+    "pdf_sha256": "5256a3baaefcc0ddd63c31f7a39122d983aa257af8e8c34f7cb1287682324281"
+  },
+  {
+    "id": "Aakhus2007",
+    "title": "Communication as Design",
+    "url": "https://doi.org/10.1080/03637750701196383",
+    "inspected_author_upload": "https://www.researchgate.net/publication/228417161_Communication_as_Design",
+    "scope": "Parent inspected author-uploaded original passages pp112–115 and references p117; full original file bytes not archived; no whole-document hash claimed"
+  },
+  {
+    "id": "AakhusRumsey2010",
+    "title": "Crafting Supportive Communication Online",
+    "url": "https://doi.org/10.1080/00909880903483581",
+    "inspected_author_upload": "https://www.researchgate.net/publication/233344554_Crafting_Supportive_Communication_Online_A_Communication_Design_Analysis_of_Conflict_in_an_Online_Support_Group",
+    "scope": "Parent inspected original p68 and reference-list p82 through author-uploaded full-text rendering; original file bytes not archived"
+  },
+  {
+    "id": "Batagelj2003",
+    "title": "Efficient Algorithms for Citation Network Analysis",
+    "url": "https://arxiv.org/abs/cs/0309023",
+    "scope": "Bibliographic/abstract verification; study-specific recurrence specified and independently recomputed, no published implementation-equivalence claim"
+  },
+  {
+    "id": "LiuLu2012",
+    "title": "An integrated approach for main path analysis",
+    "url": "https://doi.org/10.1002/asi.21692",
+    "scope": "Publisher abstract inspected for global/multiple/key-route method distinctions. Our constrained focal variant is explicitly specified, not asserted to reproduce every published key-route algorithm."
+  }
+]

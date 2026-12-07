@@ -13,7 +13,7 @@ export class MultiuserStore {
  }
  async init() {
   await this.legacy.init();
-  for (const label of ['BMUser','BMSession','BMLogin','BMInvitation','BMMembership','BMWorkspace','BMArtifact','BMArtifactNode','BMArtifactWork','BMReferenceIdentity','BMArtifactBundle','BMArtifactHyperedge','BMReferenceVersion','BMScreeningVersion','BMCalculation','BMJob','BMSubscription','BMResult','BMEvidenceRef','BMGuard','BMWorkerSlot','BMScheduler']) await this.driver.executeQuery(`CREATE CONSTRAINT ${label.toLowerCase()}_id IF NOT EXISTS FOR (item:${label}) REQUIRE item.id IS UNIQUE`, {}, {database: this.database});
+  for (const label of ['BMUser','BMSession','BMLogin','BMInvitation','BMMembership','BMWorkspace','BMArtifact','BMArtifactNode','BMArtifactWork','BMReferenceIdentity','BMArtifactBundle','BMArtifactHyperedge','BMReferenceVersion','BMScreeningVersion','BMCalculation','BMJob','BMSubscription','BMResult','BMEvidenceRef','BMGuard','BMDisplayMetadata','BMWorkerSlot','BMScheduler']) await this.driver.executeQuery(`CREATE CONSTRAINT ${label.toLowerCase()}_id IF NOT EXISTS FOR (item:${label}) REQUIRE item.id IS UNIQUE`, {}, {database: this.database});
  }
  async lock(transaction, id) { await transaction.run('MERGE (guard:BMGuard {id:$id}) SET guard.version=coalesce(guard.version,0)+1', {id}); }
  async gate(userId, projectId, required = 'viewer', transaction) {
@@ -116,6 +116,12 @@ export class MultiuserStore {
    const id=digest([userId,projectId]);await this.lock(transaction,'workspace:'+id);
    const previous=properties(await transaction.run('MATCH (item:BMWorkspace {id:$id}) RETURN item',{id}));if(revision!==(previous?.revision||0))throw error('Your workspace changed on another device. Reload before saving.',409);
    if(payload.resultId){const base=await this.resultIn(transaction,userId,projectId,payload.resultId);await this.validateAttachments(transaction,userId,projectId,base,payload.attachmentIds||[]);}
+   if(payload.studyView){
+    const view=payload.studyView;
+    if(typeof view!=='object'||Array.isArray(view)||!/^[a-f0-9]{64}$/.test(view.resultId||'')||typeof view.step!=='string'||view.step.length>80||!['chart','table','network','files'].includes(view.view)||!Number.isSafeInteger(view.run)||view.run<0||view.run>99)throw error('Choose an exact saved analysis, step, run and view.',422);
+    const selected=await this.resultIn(transaction,userId,projectId,view.resultId);
+    if(selected.job.stage!=='research-engine')throw error('This analysis is not a shared-engine result.',422);
+   }
    if(payload.findingId){const record=await this.legacy.getIn(transaction,'analyses',payload.findingId);if(record?.project_id!==projectId)throw error('Finding not found.',404);}
    const next=revision+1;await transaction.run('MERGE (item:BMWorkspace {id:$id}) SET item.projectId=$projectId,item.userId=$userId,item.payload=$payload,item.revision=$revision,item.updatedAt=$now WITH item MATCH (user:BMUser {id:$userId}) SET user.lastProjectId=$projectId',{id,projectId,userId,payload:JSON.stringify(payload),revision:next,now:Date.now()});return {revision:next};
   });
@@ -128,8 +134,8 @@ export class MultiuserStore {
  async projectEvidence(transaction,artifactId,snapshot){
   await this.lock(transaction,'artifact:'+artifactId);const artifact=await this.artifactIn(transaction,artifactId);if(artifact.evidenceProjected)return;
   for(let offset=0;offset<snapshot.works.length;offset+=250){
-   const works=snapshot.works.slice(offset,offset+250).map(work=>({id:digest([artifactId,work.id]),workId:work.id,payload:JSON.stringify(work),identityId:digest([artifact.scope,work.id]),references:[...new Set(work.referenced_works||[])].map(id=>({id:digest([artifact.scope,id]),workId:id}))}));
-   await transaction.run('MATCH (artifact:BMArtifact {id:$artifactId}) UNWIND $works AS work MERGE (identity:BMReferenceIdentity {id:work.identityId}) ON CREATE SET identity.workId=work.workId,identity.scope=$scope CREATE (item:BMArtifactWork {id:work.id,artifactId:$artifactId,workId:work.workId,payload:work.payload}) CREATE (artifact)-[:OBSERVED]->(item)-[:REPRESENTS]->(identity) WITH item,work UNWIND work.references AS reference MERGE (target:BMReferenceIdentity {id:reference.id}) ON CREATE SET target.workId=reference.workId,target.scope=$scope CREATE (item)-[:CITES {artifactId:$artifactId}]->(target)',{artifactId,scope:artifact.scope,works});
+   const works=snapshot.works.slice(offset,offset+250).map((work,index)=>{const workId=typeof work.id==='string'&&work.id.trim()?work.id:null;return {id:digest([artifactId,'observation',offset+index]),workId,payload:JSON.stringify(work),identityId:workId?digest([artifact.scope,workId]):null,references:[...new Set(Array.isArray(work.referenced_works)?work.referenced_works.filter(id=>typeof id==='string'&&id.trim()):[])].map(id=>({id:digest([artifact.scope,id]),workId:id}))};});
+   await transaction.run('MATCH (artifact:BMArtifact {id:$artifactId}) UNWIND $works AS work CREATE (item:BMArtifactWork {id:work.id,artifactId:$artifactId,payload:work.payload}) SET item.workId=work.workId CREATE (artifact)-[:OBSERVED]->(item) FOREACH (_ IN CASE WHEN work.identityId IS NULL THEN [] ELSE [1] END | MERGE (identity:BMReferenceIdentity {id:work.identityId}) ON CREATE SET identity.workId=work.workId,identity.scope=$scope CREATE (item)-[:REPRESENTS]->(identity)) WITH item,work UNWIND work.references AS reference MERGE (target:BMReferenceIdentity {id:reference.id}) ON CREATE SET target.workId=reference.workId,target.scope=$scope CREATE (item)-[:CITES {artifactId:$artifactId}]->(target)',{artifactId,scope:artifact.scope,works});
   }
   await transaction.run('MATCH (artifact:BMArtifact {id:$id}) SET artifact.evidenceProjected=true',{id:artifactId});
  }
@@ -140,11 +146,29 @@ export class MultiuserStore {
    const id=digest([projectId,artifactId]);await transaction.run('MATCH (project:BMProject {id:$projectId}),(artifact:BMArtifact {id:$artifactId}) MERGE (item:BMEvidenceRef {id:$id}) ON CREATE SET item.projectId=$projectId,item.artifactId=$artifactId,item.details=$details,item.createdAt=$now MERGE (project)-[:HAS_EVIDENCE]->(item) MERGE (item)-[:USES]->(artifact)',{id,projectId,artifactId,details:JSON.stringify(details),now:Date.now()});return {id,...details};
   });
  }
+ async projectLegacyEvidence(artifactId,snapshot){
+  // Migration publication happens only after every immutable record is indexed.
+  // Commit bounded batches so large historical corpora fit the current host.
+  for(;;){
+   const complete=await this.tx(true,async transaction=>{
+    await this.lock(transaction,'artifact:'+artifactId);const artifact=await this.artifactIn(transaction,artifactId);
+    if(!artifact)throw error('Migration artifact missing.',409);if(artifact.evidenceProjected)return true;
+    const offset=artifact.evidenceProjectionOffset||0;
+    if(!Number.isSafeInteger(offset)||offset<0||offset>snapshot.works.length)throw error('Invalid migration projection checkpoint.',409);
+    const works=snapshot.works.slice(offset,offset+100).map((work,index)=>({id:digest([artifactId,'legacy',offset+index]),workId:work.id,payload:JSON.stringify(work),identityId:digest([artifact.scope,work.id]),references:[...new Set(work.referenced_works||[])].map(id=>({id:digest([artifact.scope,id]),workId:id}))}));
+    await transaction.run('MATCH (artifact:BMArtifact {id:$artifactId}) UNWIND $works AS work MERGE (identity:BMReferenceIdentity {id:work.identityId}) ON CREATE SET identity.workId=work.workId,identity.scope=$scope MERGE (item:BMArtifactWork {id:work.id}) ON CREATE SET item.artifactId=$artifactId,item.workId=work.workId,item.payload=work.payload MERGE (artifact)-[:OBSERVED]->(item) MERGE (item)-[:REPRESENTS]->(identity) WITH item,work UNWIND work.references AS reference MERGE (target:BMReferenceIdentity {id:reference.id}) ON CREATE SET target.workId=reference.workId,target.scope=$scope MERGE (item)-[:CITES {artifactId:$artifactId}]->(target)',{artifactId,scope:artifact.scope,works});
+    const next=offset+works.length,done=next===snapshot.works.length;
+    await transaction.run('MATCH (artifact:BMArtifact {id:$id}) SET artifact.evidenceProjectionOffset=$next,artifact.evidenceProjected=$done',{id:artifactId,next,done});return done;
+   });
+   if(complete)return;
+  }
+ }
  async evidence(userId,projectId,id){return this.tx(false,async transaction=>{await this.gate(userId,projectId,'viewer',transaction);const item=properties(await transaction.run('MATCH (:BMProject {id:$projectId})-[:HAS_EVIDENCE]->(item:BMEvidenceRef {id:$id}) RETURN item',{projectId,id}));if(!item)throw error('Evidence not found.',404);return {...item,artifact:await this.artifactIn(transaction,item.artifactId)};});}
  async screening(userId,projectId){return this.tx(false,async transaction=>{await this.gate(userId,projectId,'viewer',transaction);const project=properties(await transaction.run('MATCH (item:BMProject {id:$id}) RETURN item',{id:projectId})),versions=rows(await transaction.run('MATCH (:BMProject {id:$id})-[:HAS_SCREENING]->(item:BMScreeningVersion) RETURN item ORDER BY item.revision DESC',{id:projectId}));return {revision:project.screeningRevision||0,versions:versions.map(item=>({...item,decisions:JSON.parse(item.decisions)}))};});}
- async saveScreening(userId,projectId,revision,parent,blob,snapshot,decisions){
+ async saveScreening(userId,projectId,revision,parent,blob,snapshot,decisions,guard){
   return this.tx(true,async transaction=>{
    await this.lock(transaction,'project:'+projectId);await this.gate(userId,projectId,'editor',transaction);
+   if(guard)await guard(transaction);
    const project=properties(await transaction.run('MATCH (item:BMProject {id:$id}) RETURN item',{id:projectId}));if(revision!==(project.screeningRevision||0))throw error('Screening changed. Reload its latest version before saving.',409);
    const evidence=properties(await transaction.run('MATCH (:BMProject {id:$projectId})-[:HAS_EVIDENCE]->(item:BMEvidenceRef {id:$id}) RETURN item',{projectId,id:parent.id}));if(evidence?.artifactId!==parent.artifact.id)throw error('Evidence not found.',404);
    const artifactId=await this.registerArtifact(transaction,{...blob,scope:'project:'+projectId,kind:'evidence'}),evidenceId=digest([projectId,artifactId]),id=randomUUID(),next=revision+1,now=Date.now();
@@ -170,7 +194,7 @@ export class MultiuserStore {
   await this.lock(transaction,'calculation:'+specification.id);
   await transaction.run('MERGE (item:BMCalculation {id:$id}) ON CREATE SET item.scope=$scope,item.stage=$stage,item.specification=$specification',{id:specification.id,scope:specification.specification.scope,stage:specification.specification.stage,specification:canonical(specification.specification)});
   if(!force){const found=properties(await transaction.run('MATCH (:BMCalculation {id:$id})-[:HAS_RUN]->(item:BMJob) WHERE item.state="succeeded" OR (item.state IN ["queued","running"] AND item.forced=false) RETURN item ORDER BY CASE item.state WHEN "succeeded" THEN 0 ELSE 1 END,item.createdAt DESC LIMIT 1',{id:specification.id}));if(found){await transaction.run('MATCH (item:BMCalculation {id:$id}) SET item.cacheHits=coalesce(item.cacheHits,0)+$hit,item.joinedRequests=coalesce(item.joinedRequests,0)+$joined',{id:specification.id,hit:found.state==='succeeded'?1:0,joined:found.state==='succeeded'?0:1});return found;}}
-  const job={id:randomUUID(),calculationId:specification.id,stage:specification.specification.stage,scope:specification.specification.scope,inputArtifact,userId,state:'queued',forced:force,createdAt:Date.now(),attempt:0,lease:0,availableAt:Date.now(),resource:['analysis','retrieval-result'].includes(specification.specification.stage)?'coordinator':specification.specification.stage==='retrieval'||specification.specification.stage==='reference-metadata'?'retrieval':['keywords','description'].includes(specification.specification.stage)?'model':'cpu'};
+  const job={id:randomUUID(),calculationId:specification.id,stage:specification.specification.stage,scope:specification.specification.scope,inputArtifact,userId,state:'queued',forced:force,createdAt:Date.now(),attempt:0,lease:0,availableAt:Date.now(),resource:specification.specification.stage==='research-engine'?(specification.specification.settings.resource||'model'):['analysis','retrieval-result'].includes(specification.specification.stage)?'coordinator':specification.specification.stage==='retrieval'||specification.specification.stage==='reference-metadata'?'retrieval':['keywords','description'].includes(specification.specification.stage)?'model':'cpu'};
   await transaction.run('MATCH (calculation:BMCalculation {id:$calculationId}),(input:BMArtifact {id:$inputId}) CREATE (item:BMJob) SET item=$job CREATE (calculation)-[:HAS_RUN]->(item) CREATE (item)-[:INPUT]->(input)',{calculationId:specification.id,inputId:inputArtifact,job});return job;
  }
  async child(parent,specification,inputArtifact,force=false){
@@ -216,7 +240,11 @@ export class MultiuserStore {
    await this.fenced(transaction,job);if(!await this.hasDemand(transaction,job.id))throw error('No active subscribers remain.',409);
    if(authorize)await authorize(transaction);
    const analysisKey=payload?.graph?digest([payload.evidenceChecksum||null,payload.algorithmVersion||null,payload.textVersion||null,payload.settings||{},payload.graph.semantic||null,payload.graph.collaboration||null,payload.graph.nodes.map(node=>[node.id,node.cluster]),payload.graph.links.map(edge=>[edge.source,edge.target,edge.strength??null])]):null;
-   const artifactId=await this.registerArtifact(transaction,{...artifact,scope:job.scope,kind:job.stage,...(payload?.operation==='research-method'?{summary:JSON.stringify({operation:'research-method',method:payload.exchange.summary.operation,backend:'independent-bnr-methods',nodes:payload.exchange.summary.nodes,parentResultId:payload.parentResultId})}:{}),...(analysisKey?{analysisKey,summary:JSON.stringify({method:payload.settings?.method,algorithm:payload.graph.clustering?.algorithm||'chronology',operation:payload.operation||null,resolution:payload.graph.resolution,threshold:payload.settings?.threshold,nodes:payload.graph.nodes.length,clusters:payload.graph.stats?.clusters,evidenceDate:payload.evidenceDate})}:{})});
+   const artifactId=await this.registerArtifact(transaction,{...artifact,scope:job.scope,kind:job.stage,...(['research-unified','research-study-import'].includes(payload?.operation)?{summary:JSON.stringify({operation:payload.operation,method:'Shared engine analysis',backend:'unified-bnr',question:payload.input_binding?.request?.input_json?JSON.parse(payload.input_binding.request.input_json).protocol.question:null})}:{}),...(payload?.operation==='research-method'?{summary:JSON.stringify({operation:'research-method',method:payload.exchange.summary.operation,backend:'independent-bnr-methods',nodes:payload.exchange.summary.nodes,parentResultId:payload.parentResultId})}:{}),...(payload?.operation==='research-interpretation'?{interpretationSelection:payload.selectionChecksum,interpretationOperation:payload.interpretationOperation,interpretationCluster:payload.cluster||'',summary:JSON.stringify({operation:'research-interpretation',method:'Cluster text interpretation',interpretationOperation:payload.interpretationOperation,heading:payload.value?.heading||null,status:payload.value?.status||null,selectionChecksum:payload.selectionChecksum,cluster:payload.cluster||null})}:{}),...(analysisKey?{analysisKey,summary:JSON.stringify({method:payload.settings?.method,algorithm:payload.graph.clustering?.algorithm||'chronology',operation:payload.operation||null,resolution:payload.graph.resolution,threshold:payload.settings?.threshold,nodes:payload.graph.nodes.length,clusters:payload.graph.stats?.clusters,evidenceDate:payload.evidenceDate})}:{})});
+   if(['research-unified','research-study-import'].includes(payload?.operation)||payload?.model_execution)for(const descriptor of payload.typed_artifacts){
+    const childId=await this.registerArtifact(transaction,{...descriptor,scope:job.scope,kind:'unified-byte'});
+    await transaction.run('MATCH (root:BMArtifact {id:$root}),(child:BMArtifact {id:$child}) MERGE (root)-[:DEPENDS_ON]->(child)',{root:artifactId,child:childId});
+   }
    if(Array.isArray(payload?.works)&&payload.complete)await this.projectEvidence(transaction,artifactId,payload);
    const graph=payload?.graph;
    if(graph){
@@ -236,7 +264,7 @@ export class MultiuserStore {
    await transaction.run('MATCH (job:BMJob {id:$id}),(artifact:BMArtifact {id:$artifactId}) SET job.state="succeeded",job.artifactId=$artifactId,job.completedAt=$now,job.message="Completed" MERGE (job)-[:PRODUCED]->(artifact)',{id:job.id,artifactId,now:Date.now()});
    await transaction.run('MATCH (job:BMJob {id:$id})-[:NEEDS]->(child:BMJob)-[:PRODUCED]->(dependency:BMArtifact),(artifact:BMArtifact {id:$artifactId}) MERGE (artifact)-[:DEPENDS_ON]->(dependency)',{id:job.id,artifactId});
    await transaction.run('MATCH (job:BMJob {id:$id})-[:INPUT]->(input:BMArtifact),(artifact:BMArtifact {id:$artifactId}) MERGE (artifact)-[:COMPUTED_FROM]->(input)',{id:job.id,artifactId});
-   for(const dependencyId of [payload?.evidenceArtifactId,payload?.parentArtifactId].filter(Boolean))await transaction.run('MATCH (artifact:BMArtifact {id:$id}),(dependency:BMArtifact {id:$dependencyId}) MERGE (artifact)-[:DEPENDS_ON]->(dependency)',{id:artifactId,dependencyId});return artifactId;
+   for(const dependencyId of [payload?.evidenceArtifactId,payload?.parentArtifactId,payload?.retryArtifactId].filter(Boolean))await transaction.run('MATCH (artifact:BMArtifact {id:$id}),(dependency:BMArtifact {id:$dependencyId}) MERGE (artifact)-[:DEPENDS_ON]->(dependency)',{id:artifactId,dependencyId});return artifactId;
   });
  }
  async fail(job,problem){await this.tx(true,async transaction=>{await this.fenced(transaction,job);const needed=await this.hasDemand(transaction,job.id),retry=needed&&problem.transient&&job.attempt<3,state=!needed?'cancelled':retry?'queued':'failed';await transaction.run('MATCH (item:BMJob {id:$id}) SET item.state=$state,item.availableAt=$availableAt,item.error=$message,item.completedAt=$now',{id:job.id,state,availableAt:Date.now()+Math.max(job.attempt*30000,(problem.retryAfter||0)*1000),message:problem.status?problem.message:'Computation did not complete. Retry or inspect server diagnostics.',now:Date.now()});});}
@@ -256,11 +284,11 @@ export class MultiuserStore {
   return this.tx(false,async transaction=>{
    await this.gate(userId,projectId,'viewer',transaction);
    const evidence=rows(await transaction.run('MATCH (:BMProject {id:$projectId})-[:HAS_EVIDENCE]->(item) RETURN item ORDER BY item.createdAt DESC',{projectId}));
-   const results=(await transaction.run('MATCH (:BMProject {id:$projectId})-[:HAS_RESULT]->(item)-[:USES_RUN]->(job:BMJob {state:"succeeded"})-[:PRODUCED]->(artifact:BMArtifact) RETURN item,job,artifact.summary AS summary ORDER BY item.createdAt DESC',{projectId})).records.map(record=>{
-    const item=record.get('item').properties,job=record.get('job').properties;return {id:item.id,createdAt:item.createdAt,computedAt:job.completedAt,stage:job.stage,...JSON.parse(record.get('summary')||'{}')};
+   const results=(await transaction.run('MATCH (:BMProject {id:$projectId})-[:HAS_RESULT]->(item)-[:USES_RUN]->(job:BMJob {state:"succeeded"})-[:PRODUCED]->(artifact:BMArtifact) RETURN item,job,artifact.summary AS summary,artifact.checksum AS checksum ORDER BY item.createdAt DESC',{projectId})).records.map(record=>{
+    const item=record.get('item').properties,job=record.get('job').properties;return {id:item.id,checksum:record.get('checksum'),createdAt:item.createdAt,computedAt:job.completedAt,stage:job.stage,...JSON.parse(record.get('summary')||'{}')};
    });
-   const findings=await this.legacy.listIn(transaction,'analyses',projectId),subscriptions=rows(await transaction.run('MATCH (item:BMSubscription {userId:$userId,projectId:$projectId,cancelled:false})-[:SUBSCRIBES]->(job:BMJob) WHERE job.state IN ["running","queued"] RETURN item',{userId,projectId}));
-   return {evidence:evidence.map(item=>({id:item.id,...JSON.parse(item.details),createdAt:item.createdAt})),results,findings:findings.map(item=>({id:item.id,name:item.name,created_at:item.created_at,legacy:!item.view_state.resultId})),jobs:subscriptions.map(item=>({id:item.id}))};
+   const findings=(await transaction.run('MATCH (item:BMRecord:BMAnalysis {project_id:$projectId}) RETURN item.id AS id,item.name AS name,item.created_at AS created_at,NOT EXISTS { (item)-[:PINNED_RESULT]->() } AS legacy ORDER BY item.updated_at DESC,item.id',{projectId})).records.map(record=>record.toObject()),subscriptions=rows(await transaction.run('MATCH (item:BMSubscription {userId:$userId,projectId:$projectId,cancelled:false})-[:SUBSCRIBES]->(job:BMJob) WHERE job.state IN ["running","queued"] RETURN item',{userId,projectId}));
+   return {evidence:evidence.map(item=>({id:item.id,...JSON.parse(item.details),createdAt:item.createdAt})),results,findings,jobs:subscriptions.map(item=>({id:item.id}))};
   });
  }
  async saveFinding(userId,projectId,input){
@@ -277,6 +305,7 @@ export class MultiuserStore {
   await transaction.run('MATCH ()-[relation:CITES]->() WHERE relation.record_id IN $ids DELETE relation',{ids});
   for(const [label,field] of [['BMObservation','record_id'],['BMNetworkNode','analysis_id'],['BMCoCitationBundle','analysis_id']])await transaction.run(`MATCH (item:${label}) WHERE item.${field} IN $ids DETACH DELETE item`,{ids});
   await transaction.run('MATCH (item:BMRecord) WHERE item.id IN $ids DETACH DELETE item',{ids});
-  await transaction.run('MATCH (item:BMProject {id:$id}) SET item.deleted_at=$now,item.name="Deleted project",item.payload=$payload',{id:projectId,now:Date.now(),payload:JSON.stringify({id:projectId,name:'Deleted project'})});await transaction.run('MATCH (item:BMSubscription {projectId:$id}) SET item.cancelled=true',{id:projectId});await transaction.run('MATCH (item) WHERE (item:BMMembership OR item:BMWorkspace OR item:BMEvidenceRef OR item:BMResult OR item:BMScreeningVersion) AND item.projectId=$id DETACH DELETE item',{id:projectId});await transaction.run('MATCH (item:BMInvitation {projectId:$id}) DELETE item',{id:projectId});
+  await transaction.run('MATCH (item:BMProject {id:$id}) SET item.deleted_at=$now,item.name="Deleted project",item.payload=$payload',{id:projectId,now:Date.now(),payload:JSON.stringify({id:projectId,name:'Deleted project'})});await transaction.run('MATCH (item:BMSubscription {projectId:$id}) SET item.cancelled=true',{id:projectId});await transaction.run('MATCH (item) WHERE (item:BMMembership OR item:BMWorkspace OR item:BMEvidenceRef OR item:BMResult OR item:BMScreeningVersion OR item:BMScreeningCase OR item:BMScreeningRecord OR item:BMScreeningChange OR item:BMScreeningRun OR item:BMScreeningRequest OR item:BMScreeningBulkPreview OR item:BMScreeningBulkExport OR item:BMScreeningDecisionBatch OR item:BMScreeningBulkRequest OR item:BMClusterTagsHead OR item:BMClusterTagsVersion OR item:BMClusterTagsRequest OR item:BMClusterTagMetadata OR item:BMDisplayMetadata OR item:BMHighlightsHead OR item:BMHighlightsVersion OR item:BMHighlightsRequest OR item:BMHighlightsImport OR item:BMHighlightsChoice) AND item.projectId=$id DETACH DELETE item',{id:projectId});await transaction.run('MATCH (item:BMInvitation {projectId:$id}) DELETE item',{id:projectId});
  });}
 }
+

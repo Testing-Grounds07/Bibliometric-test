@@ -68,3 +68,10 @@ export function wheelStackStep(cursor,count,delta,mode=0,remainder=0) {
 export function threeDPreviewSummary({articles, totalArticles, combinations, totalCombinations, crossing}) {
  return '3D preview: '+articles+' / '+totalArticles+' articles in '+combinations+' / '+totalCombinations+' within-cluster combinations'+(crossing?' · '+crossing+' cross-cluster groups stay in 2D':'')+'. Analysis unchanged.';
 }
+
+export function empty3DExplanation(graph,{error='',crossing=0}={}) {
+ if(error)return 'The saved combinations could not be displayed: '+error+' Your analysis is unchanged.';
+ if(graph.canvasKind!=='coupling'&&graph.order===2&&!graph.hyperedges?.some(group=>group.members.length>=3))return 'This map uses pairwise connections. 3D shows each cluster on a base sheet; there are no saved larger groups to explode. Use Adjust analysis to create a separate higher-order or whole-group version.';
+ if(crossing)return 'The saved larger groups cross cluster boundaries, so they stay intact in the 2D view. No partial groups are invented for these cluster stacks. Clear a display filter to check the full saved map.';
+ return 'No complete within-cluster groups with three or more members match this selection. Articles remain on their cluster’s base sheet. Clear a display filter or inspect another cluster; no partial groups are invented.';
+}

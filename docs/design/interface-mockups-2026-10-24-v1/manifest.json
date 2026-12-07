@@ -1,0 +1,49 @@
+{
+  "upscaled": false,
+  "status": "Concept mockups; example data; not implemented",
+  "native_resolution": true,
+  "assets": [
+    {
+      "width": 1672,
+      "bytes": 1287039,
+      "sha256": "6ad056ed0572539f4bc8963630a2231c06e1cc81f447f1d201f28148812df36c",
+      "name": "01-project-overview.png",
+      "height": 941
+    },
+    {
+      "width": 1672,
+      "bytes": 1313563,
+      "sha256": "29bad7b113ba083f81d2eaed954bead7138ba9c0a04e48791616707c00eafe83",
+      "name": "02-analysis-setup.png",
+      "height": 941
+    },
+    {
+      "width": 1672,
+      "bytes": 1468602,
+      "sha256": "6cc4cc73fc4c52dfd1917236604d4af2073203cbba78a3238fe94101a6da6596",
+      "name": "03-results-workspace.png",
+      "height": 941
+    },
+    {
+      "width": 1672,
+      "bytes": 1515311,
+      "sha256": "966b424d8742faddb7151cce2c2cef166ce016c06f18d5e0e98e45b5f5fbe78f",
+      "name": "04-adjust-existing-analysis.png",
+      "height": 941
+    },
+    {
+      "width": 1672,
+      "bytes": 1314402,
+      "sha256": "a4f98e61d65ac92c6910e641a972f54d4891426e7348c503e233f906114b8047",
+      "name": "05-reference-years.png",
+      "height": 941
+    },
+    {
+      "width": 1672,
+      "height": 941,
+      "sha256": "f38093180d0dfa4019dca727c8423accb724053e76a2a55175575603927e74d9",
+      "name": "06-retained-network-canvas.png",
+      "bytes": 1541424
+    }
+  ]
+}

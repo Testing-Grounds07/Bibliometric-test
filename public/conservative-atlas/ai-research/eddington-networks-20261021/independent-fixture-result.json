@@ -1,0 +1,17 @@
+{
+  "checker": "independent-all-pairs-v1",
+  "dependencies": "Python standard library only",
+  "fixture": {
+    "status": "passed",
+    "coupling_potential_pairs": 10,
+    "cocitation_potential_pairs": 3,
+    "analytic_modularity": 0.5,
+    "scope": "R1 set and normalization fixture; explicit self and duplicate exclusion; isolate-aware modularity fixture"
+  },
+  "scope_limits": [
+    "Does not certify OpenAlex identities, source completeness, semantic themes, optimizer optimality, or interpretation.",
+    "Every potential node pair is checked for each declared graph; no sampling.",
+    "Partition quality is recomputed only for explicitly declared memberships and backend quality paths."
+  ],
+  "status": "passed"
+}

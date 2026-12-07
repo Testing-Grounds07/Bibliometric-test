@@ -1,23 +1,23 @@
 import {Worker} from 'node:worker_threads';
+import {execFile} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {calculation, digest, canonical, analysisSettings, topologyInputs, workInputs, scopeFor, error} from './core.mjs';
+import {calculation, digest, canonical, analysisSettings, updatedAnalysisSettings, topologyInputs, workInputs, scopeFor, error} from './core.mjs';
 import {implementationVersion, decorateGraph, OPENALEX_FIELDS} from './stages.mjs';
 import {referenceMetadataCandidates} from '../work-deduplication.mjs';
-import {evidenceDataset, searchSpecification} from '../workspace-projects-core.mjs';
+import {searchSpecification} from '../workspace-projects-core.mjs';
 import {descriptionRequest} from '../cluster-description-core.mjs';
-import {createScientificManifest, SCIENCE_VERSION, pinnedEvidenceProvenance} from '../scientific-manifest.mjs';
-import {semanticSettings} from '../semantic-network.mjs';
-import {temporalSettings,temporalSupport} from '../temporal-series.mjs';
-import {burstSettings} from '../publication-bursts.mjs';
-import {collaborationSettings} from '../collaboration-networks.mjs';
+import {nativeEngine} from './native-runtime.mjs';
+import {runEngine} from './research-runner.mjs';
+import {executeModel} from './native-models.mjs';
 import {researchCanvasPacket} from './research-canvas.mjs';
 import {methodCanvasPacket} from './research-method-canvas.mjs';
 
 const delay=milliseconds=>new Promise(resolve=>setTimeout(resolve,milliseconds));
 export class Computations {
  constructor(store,files,options={}){this.store=store;this.files=files;this.workerId=randomUUID();this.running=new Map();this.limits={cpu:2,retrieval:1,model:1,coordinator:2,...options.limits};this.pollMs=options.pollMs||500;this.closed=false;this.versions=new Map();}
- async version(stage){if(!this.versions.has(stage))this.versions.set(stage,await implementationVersion(stage));return this.versions.get(stage);}
+ async modelProfile(){const runner=this.researchIntegration?.runner;if(!runner?.researchConfig)throw error('Configure pinned shared-engine model presets before computing.',503);const catalog=await runEngine(runner,{operation:'engine_catalog'});if(!catalog.operator_identity)throw error('Model operator identity is unavailable.',503);if(this.modelIdentity&&this.modelIdentity!==catalog.operator_identity)throw error('Model assets changed; restart and submit a new calculation.',409);this.modelIdentity=catalog.operator_identity;return this.modelIdentity;}
+ async version(stage){const model=['keywords','description'].includes(stage)?await this.modelProfile():null;if(!this.versions.has(stage))this.versions.set(stage,await implementationVersion(stage,this.researchIntegration?.runner?.engineRoot));return digest([this.versions.get(stage),model]);}
  async input(scope,payload){const blob=await this.files.put(payload);const id=await this.store.tx(true,transaction=>this.store.registerArtifact(transaction,{...blob,scope,kind:'input'}));return {id,...blob};}
  async request(userId,projectId,stage,scope,input,settings={},force=false){
   const artifact=await this.input(scope,input),specification=calculation(stage,scope,digest(input.identity||input),settings,[],await this.version(stage));
@@ -41,6 +41,7 @@ export class Computations {
   const blob=await this.files.put(snapshot);return this.store.saveScreening(userId,projectId,input.revision,parent,blob,snapshot,decisions);
  }
  async derive(userId,projectId,resultId,stage,options={},force=false){
+  const {semanticSettings,temporalSettings,temporalSupport,burstSettings,collaborationSettings}=await nativeEngine(this.researchIntegration?.runner?.engineRoot);
   const result=await this.store.result(userId,projectId,resultId),saved=await this.files.get(result.artifact.checksum);
   if(result.job.stage==='research-engine')throw error('Native derived stages do not apply to this imported engine definition. Use the project Research controls or deliberately create a separate native analysis.',422);
   if(!saved.graph)throw error('Open a completed analysis first.');
@@ -66,7 +67,7 @@ export class Computations {
    return this.request(userId,projectId,'analysis',result.artifact.scope,{identity:{parent:result.artifact.checksum,stage,settings,cacheChecksum},parentArtifactId:result.artifact.id,evidenceArtifactId:saved.evidenceArtifactId,settings:saved.settings,operation:stage,operationSettings:settings,cacheArtifactId,cacheChecksum,force},{},force);
   }
   if(stage==='clustering'||stage==='history'||stage==='coupling'){
-   const settings=analysisSettings({...saved.settings,...options,...(stage==='history'?{method:'history',history:options}:stage==='coupling'?{method:'coupling'}:{})});
+   const settings=updatedAnalysisSettings(saved.settings,{...options,...(stage==='history'?{method:'history',history:options}:stage==='coupling'?{method:'coupling'}:{})});
    if(stage==='clustering'&&saved.graph.temporal)return this.request(userId,projectId,'analysis',result.artifact.scope,{identity:{parent:result.artifact.checksum,stage:'recluster',settings},parentArtifactId:result.artifact.id,evidenceArtifactId:saved.evidenceArtifactId,settings,operation:'recluster',operationSettings:settings,force},{},force);
    return this.request(userId,projectId,'analysis',result.artifact.scope,{identity:{evidence:saved.evidenceChecksum,settings},evidenceArtifactId:saved.evidenceArtifactId,settings,force},{},force);
   }
@@ -80,11 +81,13 @@ export class Computations {
   if(stage==='reliability'){if(![10,50].includes(Number(options.samples||10)))throw error('Choose 10 or 50 resamples.');settings.samples=Number(options.samples||10);settings.options={mode:options.mode||'evidence',seedOffset:options.mode==='sources'?2000:0};if(!['evidence','sources'].includes(settings.options.mode))throw error('Invalid reliability mode.');}
   if(stage==='description'){if(!/^\d+$/.test(String(options.cluster))||!saved.graph.nodes.some(node=>String(node.cluster)===String(options.cluster)))throw error('Unknown cluster.');settings.cluster=String(options.cluster);settings.model=process.env.BIBLIOMAP_QWEN_REVISION||'unconfigured';}
   if(['keywords','description'].includes(stage))settings.miniLM=process.env.BIBLIOMAP_MINILM_REVISION||'unconfigured';
+  if(['keywords','description'].includes(stage))settings.modelOperatorIdentity=await this.modelProfile();
   if(['validation','backbone'].includes(stage)){settings.alpha=Number(options.alpha??.05);if(!Number.isFinite(settings.alpha)||settings.alpha<=0||settings.alpha>=1)throw error('Choose alpha between zero and one.');}
   if(stage==='temporal'){settings.from=Number(options.from);settings.to=Number(options.to);if(!Number.isInteger(settings.from)||!Number.isInteger(settings.to)||settings.from<1500||settings.to>2100||settings.from>settings.to)throw error('Invalid temporal window.');}
   return this.request(userId,projectId,'analysis',result.artifact.scope,{identity:{parent:result.artifact.checksum,stage,settings},parentArtifactId:result.artifact.id,evidenceArtifactId:saved.evidenceArtifactId,settings:saved.settings,operation:stage,operationSettings:settings,force},{},force);
  }
  async child(parent,stage,input,settings={},force=false,identityInput=input){
+  if(['keywords','description'].includes(stage))settings={...settings,modelOperatorIdentity:await this.modelProfile()};
   const artifact=await this.input(parent.scope,input),specification=calculation(stage,parent.scope,digest(identityInput),settings,[],await this.version(stage));
   const job=await this.store.child(parent,specification,artifact.id,force);
   while(!this.closed){
@@ -95,10 +98,12 @@ export class Computations {
   throw error('Worker is shutting down.',503);
  }
  async pipeline(job,input){
+  const {evidenceDataset,createScientificManifest,SCIENCE_VERSION,pinnedEvidenceProvenance}=await nativeEngine(this.researchIntegration?.runner?.engineRoot);
   const evidenceArtifact=await this.store.artifact(input.evidenceArtifactId),snapshot=await this.files.get(evidenceArtifact.checksum),settings=input.settings;
   const audit=[];
   const stage=async(name,value,configuration={},force=false,identityInput=value)=>{const result=await this.child(job,name,value,configuration,force,identityInput);audit.push({stage:name,checksum:result.artifact.checksum,reused:result.reused});return result.value;};
   if(input.operation){
+   if(['keywords','description'].includes(input.operation)&&input.operationSettings.modelOperatorIdentity!==await this.modelProfile())throw error('Queued model profile changed; submit a fresh explicit calculation.',409);
    const parent=await this.store.artifact(input.parentArtifactId),saved=await this.files.get(parent.checksum),operation=input.operation;
    let value;
    if(['collaboration-network','collaboration-sensitivity','temporal-series','publication-bursts'].includes(operation))value=await stage(operation,{graph:saved.graph,works:saved.prepared.works,sourceCorpusId:'immutable-evidence'},input.operationSettings,input.force);
@@ -150,7 +155,7 @@ export class Computations {
     const bundles=await stage('bundles',{graph},{support:settings.support},input.force);
     graph=await stage('order',{graph,bundles},{order:settings.order,maximumOrder:Math.min(settings.maximumOrder,bundles.maximumOrder)},input.force);
    }
-   const clustering={algorithm:settings.algorithm,networkModel:settings.networkModel,resolution:settings.resolution??null,markovTime:settings.markovTime??null,hypergraphObjective:settings.hypergraphObjective??null,hypergraphResolution:settings.hypergraphResolution??null,hypergraphSearch:settings.hypergraphSearch??null,hypergraphSearchVersion:settings.hypergraphSearchVersion??null,selectedLevel:settings.selectedLevel??0,seed:settings.seed,trials:settings.trials};
+   const clustering={algorithm:settings.algorithm,networkModel:settings.networkModel,resolution:settings.resolution??null,markovTime:settings.markovTime??null,hypergraphObjective:settings.hypergraphObjective??null,hypergraphResolution:settings.hypergraphResolution??null,hypergraphSearch:settings.hypergraphSearch??null,hypergraphSearchVersion:settings.hypergraphSearchVersion??null,selectedLevel:settings.selectedLevel??0,seed:settings.seed,trials:settings.trials,...(settings.pairwiseBackend!==undefined?{pairwiseBackend:settings.pairwiseBackend}:settings.method==='cocitation'&&settings.algorithm==='leiden'&&settings.networkModel==='pairwise'?{pairwiseBackend:'ngraph'}:{}),...(settings.pairwiseBackend==='leidenalg'?{cpmMaxIterations:settings.cpmMaxIterations,cpmPatience:settings.cpmPatience,cpmTolerance:settings.cpmTolerance}:{})};
    graph=await stage('clustering',{graph,articleIds:evidence.articles.map(article=>article.id)},clustering,input.force);
    graph=decorateGraph(graph,prepared);
   }
@@ -164,18 +169,23 @@ export class Computations {
   if(wait)await delay(wait);
  }
  async execute(job){
+  const nativeRuntime={...this.researchIntegration?.runner?.nativeRuntime,container_name:'bnr-native-'+digest(job.id).slice(0,32),memory_mb:1024,threads:2,timeout_seconds:90,bytecode_cache:this.files.root+'/unused-native-bytecode-cache-'+digest(job.id).slice(0,32)};
   const controller=new AbortController();job.controller=controller;let message='Running',worker;
   controller.signal.addEventListener('abort',()=>{worker?.postMessage({cancel:true});const timer=setTimeout(()=>worker?.terminate(),1000);timer.unref();},{once:true});
-  const timeout=setTimeout(()=>controller.abort(error('Computation reached its time limit. Narrow the scope and retry.',422)),({analysis:7200000,retrieval:3600000,scan:3600000,keywords:1200000,description:190000,bundles:190000}[job.stage]||1200000));
+  let timeout=setTimeout(()=>controller.abort(error('Computation reached its time limit. Narrow the scope and retry.',422)),({analysis:7200000,retrieval:3600000,scan:3600000,keywords:1200000,description:190000,bundles:190000}[job.stage]||1200000));
   const heartbeat=setInterval(async()=>{try{if(!await this.store.heartbeat(job,message)){controller.abort();worker?.terminate();}}catch{controller.abort();worker?.terminate();}},15000);
   try{
    const artifact=await this.store.artifact(job.inputArtifact),input=await this.files.get(artifact.checksum);let result;
+   const record=await this.store.tx(false,async transaction=>(await transaction.run('MATCH (item:BMCalculation {id:$id}) RETURN item.specification AS value',{id:job.calculationId})).records[0].get('value'));
+   if(job.stage!=='research-engine'&&JSON.parse(record).version!==await this.version(job.stage))throw error('Queued scientific implementation changed; submit a fresh explicit calculation.',409);
+   if(input.operation==='research-unified'){clearTimeout(timeout);const seconds=JSON.parse(input.request.input_json).protocol.budget.max_seconds||300;timeout=setTimeout(()=>controller.abort(error('Unified execution reached its admitted time budget.',422)),(seconds+300)*1000);}
+   if(['keywords','description'].includes(job.stage)){clearTimeout(timeout);timeout=setTimeout(()=>controller.abort(error('Model execution reached its admitted time budget.',422)),((this.researchIntegration?.runner?.nativeModelBudget?.max_seconds||600)+300)*1000);}
    if(job.stage==='research-engine'){if(!this.researchIntegration)throw error('Independent engine integration is not configured.',503);result=await this.researchIntegration.run(job,input,controller.signal);}
    else if(job.stage==='analysis')result=await this.pipeline(job,input);
    else{
-    const record=await this.store.tx(false,async transaction=>(await transaction.run('MATCH (item:BMCalculation {id:$id}) RETURN item.specification AS value',{id:job.calculationId})).records[0].get('value'));
-    result=await new Promise((resolve,reject)=>{
-     worker=new Worker(new URL('./stage-worker.mjs',import.meta.url),{resourceLimits:{maxOldGenerationSizeMb:512},workerData:{job:{...job,controller:undefined},input:artifact,settings:JSON.parse(record).settings,storageRoot:this.files.root}});
+    if(['keywords','description'].includes(job.stage))result=await executeModel(this,job,input,JSON.parse(record).settings,controller.signal);
+    else result=await new Promise((resolve,reject)=>{
+     worker=new Worker(new URL('./stage-worker.mjs',import.meta.url),{resourceLimits:{maxOldGenerationSizeMb:512},workerData:{job:{...job,controller:undefined},input:artifact,settings:JSON.parse(record).settings,storageRoot:this.files.root,engineRoot:this.researchIntegration?.runner?.engineRoot,nativeRuntime,nativeModels:this.researchIntegration?.runner?.nativeModels,modelAdmission:this.modelIdentity?{python:this.researchIntegration.runner.python,config:this.researchIntegration.runner.researchConfig,operator_identity:this.modelIdentity}:null}});
      let completed=false;
      worker.on('message',async event=>{
       if(event.progress){message=event.progress;return;}
@@ -184,9 +194,9 @@ export class Computations {
      });worker.on('error',reject);worker.on('exit',code=>{if(!completed)reject(controller.signal.aborted?controller.signal.reason:Object.assign(error('Worker stopped before publication.',503),{transient:true}));});
     });
    }
-   controller.signal.throwIfAborted();const blob=await this.files.put(result);await this.store.publish(job,blob,result,this.researchIntegration?tx=>this.researchIntegration.publication(job,result,tx):undefined);
+   controller.signal.throwIfAborted();if(result?.model_execution){if(result.operatorIdentity!==await this.modelProfile())throw error('Model assets changed before publication.',409);for(const descriptor of result.typed_artifacts){const verified=await this.files.verifyBytes(descriptor.checksum,{maxBytes:descriptor.bytes});if(verified.bytes!==descriptor.bytes)throw error('Staged model artifact changed before publication.',409);}}const blob=await this.files.put(result);await this.store.publish(job,blob,result,this.researchIntegration?tx=>this.researchIntegration.publication(job,result,tx):undefined);
   }catch(problem){if(this.closed)problem.transient=true;if(problem.retryAfter>0)await this.store.tx(true,async transaction=>{await this.store.lock(transaction,'openalex-rate');await transaction.run('MERGE (item:BMScheduler {id:"openalex"}) SET item.nextAt=CASE WHEN coalesce(item.nextAt,0)>$until THEN item.nextAt ELSE $until END',{until:Date.now()+problem.retryAfter*1000});}).catch(()=>{});console.error(JSON.stringify({job:job.id,stage:job.stage,error:problem.message}));await this.store.fail(job,problem).catch(()=>{});}
-  finally{clearTimeout(timeout);clearInterval(heartbeat);worker?.terminate();this.running.delete(job.id);}
+  finally{clearTimeout(timeout);clearInterval(heartbeat);await worker?.terminate();if(worker&&nativeRuntime.docker)await new Promise(resolve=>execFile(nativeRuntime.docker,['rm','--force',nativeRuntime.container_name],{timeout:15000,windowsHide:true},()=>resolve()));this.running.delete(job.id);}
  }
  start(){
   let polling=false;
@@ -204,8 +214,9 @@ export class Computations {
   return response;
  }
  async result(userId,projectId,resultId,attachmentIds=[],methodDisplay={}){
+  const {SCIENCE_VERSION,pinnedEvidenceProvenance}=await nativeEngine(this.researchIntegration?.runner?.engineRoot);
   const reference=await this.store.result(userId,projectId,resultId),result=await this.files.get(reference.artifact.checksum);
-  if(reference.job.stage==='research-engine'){if(attachmentIds.length)throw error('Native attachments do not apply to an imported engine result.',409);if(result.operation==='research-method'){const parent=await this.result(userId,projectId,result.parentResultId);return methodCanvasPacket(result,parent,{resultId,projectId,computedAt:reference.job.completedAt,analysisKey:reference.artifact.analysisKey},methodDisplay);}return researchCanvasPacket(result,{resultId,projectId,computedAt:reference.job.completedAt,analysisKey:reference.artifact.analysisKey});}
+  if(reference.job.stage==='research-engine'){if(attachmentIds.length)throw error('Native attachments do not apply to an imported engine result.',409);if(result.operation==='research-interpretation'){this.researchIntegration.interpretations.check(result);return {id:resultId,projectId,backend:'bibliomap-interpretation',computedAt:reference.job.completedAt,operation:result.operation};}if(['research-unified','research-study-import'].includes(result.operation))return {id:resultId,projectId,backend:'unified-bnr',computedAt:reference.job.completedAt,operation:result.operation};if(result.operation==='research-method'){const parent=await this.result(userId,projectId,result.parentResultId);return methodCanvasPacket(result,parent,{resultId,projectId,computedAt:reference.job.completedAt,analysisKey:reference.artifact.analysisKey},methodDisplay);}return researchCanvasPacket(result,{resultId,projectId,computedAt:reference.job.completedAt,analysisKey:reference.artifact.analysisKey});}
   const graph=structuredClone(result.graph);graph._resultId=resultId;graph._projectId=projectId;graph._analysisKey=reference.artifact.analysisKey;graph.sourceCorpusId=projectId;
   if(!graph.evidenceProvenance&&result.evidenceArtifactId){const pinned=await this.store.artifact(result.evidenceArtifactId);if(!pinned||pinned.checksum!==result.evidenceChecksum)throw error('Pinned evidence provenance could not be verified.',409);graph.evidenceProvenance=pinnedEvidenceProvenance(await this.files.get(pinned.checksum),pinned.checksum,{algorithm:result.algorithmVersion,science:SCIENCE_VERSION},{evidence:result.textVersion});}
   if(!Array.isArray(attachmentIds)||attachmentIds.length>200)throw error('Invalid analysis attachments.');

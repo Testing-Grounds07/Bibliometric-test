@@ -1,0 +1,23 @@
+{
+  "role": "methods_reviewer",
+  "candidate_sha256": "76804a559f8ab5cead51931c2635a7ee274a4329310ce0f59f1854662e6096a9",
+  "decision": "accept_with_limits",
+  "major_objections": [],
+  "minor_objections": [
+    "The two predecessor-original inspections are less reproducible because their exact file bytes were not archived. Preserve passage transcriptions, page references, retrieval details, and source identifiers where available.",
+    "Use 'computational direction' rather than implying strict chronology: retained year-reversed links and condensed cycles prevent chronological interpretation.",
+    "Define the custom constrained key-route procedure alongside its results so readers do not assume equivalence to every conventional key-route implementation."
+  ],
+  "scope": "Packet-only methods review; I did not inspect files, originals, code, or checker outputs. On the supplied evidence, the acquisition, identity correction, graph construction, computational verification, and scoped textual appraisal support exploratory research. F01–F07 are supportable within their stated limits. No major methods issue described in this packet must be fixed before saving the final report.",
+  "required_limits": [
+    "Describe retrieval as exhaustive inspection of the available pinned snapshot shards for the requested IDs, not complete recovery of the literature or citation history. Retain the unavailable IDs and 14 unresolved bibliography identities visibly.",
+    "Treat empty indexed reference lists as unknown bibliography coverage. Their resulting graph-source status does not establish historical priority or absence of predecessors.",
+    "Keep raw and reviewed identities, records, and graph variants distinguishable; do not imply that metadata corrections reconstruct the full printed bibliography.",
+    "Present the severe depth and date sensitivity prominently wherever routes receive substantive interpretation. Raw-versus-reviewed stability alone does not establish robustness.",
+    "Describe numerical routes as paths through the observed, SCC-condensed graph. They do not establish causality, intellectual influence, quality, thematic communities, or a definitive lineage; no ordering within SCC blocks is supported.",
+    "Keep the documented textual CAD branch distinct from the algorithmic global main paths. Mark the unread 2005 chapter and Parker original, the unresolved editions, and the mediated Sewell attribution explicitly.",
+    "Present F05 as an account of the focal authors' argument rather than independently established novelty or validity. Keep curriculum provenance separate from research-analysis methods.",
+    "State that full source-file hashing, broad original-source verification, model diversity, and human expert approval were not assessed. Do not imply that the independent computational checks establish those forms of validation.",
+    "Keep co-citation and community analysis outside the completed scope."
+  ]
+}

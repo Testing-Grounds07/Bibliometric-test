@@ -1,0 +1,8 @@
+{
+  "method": "bibliographic_coupling",
+  "counting": "full",
+  "normalization": "cosine",
+  "min_support": 2,
+  "min_occurrence": 1,
+  "min_weight": 0
+}

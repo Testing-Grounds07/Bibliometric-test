@@ -1,0 +1,16 @@
+{
+  "id": "20261021T184650351110-5d09f580",
+  "stage": "report",
+  "state": "failed",
+  "elapsed_seconds": 0.156,
+  "error": {
+    "status": "failed",
+    "code": "missing_prerequisite",
+    "message": "No completed run_analysis job",
+    "details": {}
+  },
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\study\\eddington-lineage-20261021-v3\\jobs\\20261021T184650351110-5d09f580",
+  "artifacts": [
+    "jobs/20261021T184650351110-5d09f580/progress.json"
+  ]
+}

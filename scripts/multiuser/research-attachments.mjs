@@ -2,17 +2,20 @@
 import {canonical,digest,error} from './core.mjs';
 import {unwire,zipContents} from './research-contracts.mjs';
 import {checkMethodResult} from './research-method-contracts.mjs';
+import {unifiedAttachment} from './unified-attachments.mjs';
 
 export async function prepareAttachments(integration,binding,selected,evidenceId){
  if(!Array.isArray(selected)||selected.length>3)throw error('Choose at most3 explicit existing scientific result attachments.',422);
  const values=[],seen=new Set();let bytes=0;const current=await integration.store.evidence(binding.userId,binding.projectId,evidenceId);
  for(const choice of selected){
-  if(!choice||Object.keys(choice).some(key=>!['resultId','relationship','run','layer'].includes(key))||!/^[a-f0-9]{64}$/.test(choice.resultId)||!['same_evidence','explicit_comparison'].includes(choice.relationship)||seen.has(choice.resultId))throw error('Choose distinct exact project results and an explicit evidence relationship.',422);
+  if(!choice||Object.keys(choice).some(key=>!['resultId','relationship','step','run','layer','checkSteps'].includes(key))||!/^[a-f0-9]{64}$/.test(choice.resultId)||!['same_evidence','explicit_comparison'].includes(choice.relationship)||seen.has(choice.resultId))throw error('Choose distinct exact project results and an explicit evidence relationship.',422);
   seen.add(choice.resultId);const result=await integration.result(binding,choice.resultId),documents=[];
   const add=(name,text,scope)=>{bytes+=Buffer.byteLength(text);if(bytes>4*1024*1024)throw error('Complete public attachment documents exceed4MiB; no automatic sampling.',413);documents.push({name,text,sha256:digest(Buffer.from(text,'utf8')),scope});};
   let parentEvidenceId,parentEvidenceChecksum,definition,universe,sourceIds,operation,settings,selection={};
   const actualSources=original=>{if(original.payload)return(original.payload.prepared?.works||[]).map(row=>String(row.id));const archive=zipContents(Buffer.from(original.exchange.exact_study_archive.data_base64,'base64')),build=original.exchange.jobs.find(job=>job.stage==='build_corpus');return build?JSON.parse(archive.get('jobs/'+build.id+'/corpus.json')).map(row=>row.id):[];};
-  if(result.backend==='independent-bnr-methods'){
+  if(result.backend==='unified-bnr'){
+   ({parentEvidenceId,parentEvidenceChecksum,definition,universe,sourceIds,operation,settings,selection}=await unifiedAttachment(integration,binding,choice,add));
+  }else if(result.backend==='independent-bnr-methods'){
    const checked=checkMethodResult(result.exchange,result.input_binding),request=result.input_binding.request;settings=request.settings;operation=settings.operation;definition=request.exchange.parent;const original=await integration.result(binding,result.parentResultId);parentEvidenceId=original.exchange?.parent?.evidence_id;parentEvidenceChecksum=original.exchange?.parent?.evidence_checksum||original.payload?.evidenceChecksum;sourceIds=actualSources(original);
    const graph=unwire(request.exchange,'graph');universe=graph.nodes.map(node=>node.id);add('graph.json',request.exchange.graph_json,'Exact original parent graph of this method; attachment is not a new executed check');
    add('method-results.json',checked.entries.get(result.exchange.result_artifact.path).toString('utf8'),'Complete original public computed method output, including achieved objectives/uncertainty; private provider material excluded');

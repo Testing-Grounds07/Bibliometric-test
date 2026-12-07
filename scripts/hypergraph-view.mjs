@@ -41,7 +41,7 @@ if (typeof window !== 'undefined') {
    viewport.querySelector('#hyperedgeOverlay')?.remove();
    if(mode==='network'){status.hidden=true;return;}
    status.hidden=false;
-   const coupling=graph.canvasKind==='coupling';
+   const coupling=graph.canvasKind==='coupling'||graph.studyDisplay?.hypergraphKind==='coupling';
    if(cachedGraph!==graph){cachedGraph=graph;cachedError=null;try{cachedEdges=(graph.hyperedges||(coupling?couplingHyperedges(graph):buildHyperedges(graph,bundles||graph.bundles||[],20000))).map(edge=>({...edge,id:edge.id||edge.reference}));}catch(error){cachedEdges=[];cachedError=error.message;}}
    if(cachedError){status.textContent=cachedError;return;}
    const selected=visibleHyperedges(cachedEdges,nodes,focus),byId=new Map(nodes.map(node=>[node.id,node]));

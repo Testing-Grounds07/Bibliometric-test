@@ -1,0 +1,92 @@
+{
+  "co_primary": {
+    "source_records": 44,
+    "reference_bearing": 39,
+    "empty": 5,
+    "incidences": 1696,
+    "distinct_reference_ids": 1563,
+    "metadata_available_reference_ids": 1525,
+    "co_pair_contributions": 54785,
+    "coupling_pair_contributions": 162
+  },
+  "coupling_primary": {
+    "source_records": 45,
+    "reference_bearing": 40,
+    "empty": 5,
+    "incidences": 1740,
+    "distinct_reference_ids": 1587,
+    "metadata_available_reference_ids": 1549,
+    "co_pair_contributions": 55731,
+    "coupling_pair_contributions": 193
+  },
+  "co_focal_included": {
+    "source_records": 45,
+    "reference_bearing": 40,
+    "empty": 5,
+    "incidences": 1740,
+    "distinct_reference_ids": 1587,
+    "metadata_available_reference_ids": 1549,
+    "co_pair_contributions": 55731,
+    "coupling_pair_contributions": 193
+  },
+  "co_support1": {
+    "source_records": 44,
+    "reference_bearing": 39,
+    "empty": 5,
+    "incidences": 1696,
+    "distinct_reference_ids": 1563,
+    "metadata_available_reference_ids": 1525,
+    "co_pair_contributions": 54785,
+    "coupling_pair_contributions": 162
+  },
+  "co_cosine": {
+    "source_records": 44,
+    "reference_bearing": 39,
+    "empty": 5,
+    "incidences": 1696,
+    "distinct_reference_ids": 1563,
+    "metadata_available_reference_ids": 1525,
+    "co_pair_contributions": 54785,
+    "coupling_pair_contributions": 162
+  },
+  "coupling_support2": {
+    "source_records": 45,
+    "reference_bearing": 40,
+    "empty": 5,
+    "incidences": 1740,
+    "distinct_reference_ids": 1587,
+    "metadata_available_reference_ids": 1549,
+    "co_pair_contributions": 55731,
+    "coupling_pair_contributions": 193
+  },
+  "coupling_raw": {
+    "source_records": 45,
+    "reference_bearing": 40,
+    "empty": 5,
+    "incidences": 1740,
+    "distinct_reference_ids": 1587,
+    "metadata_available_reference_ids": 1549,
+    "co_pair_contributions": 55731,
+    "coupling_pair_contributions": 193
+  },
+  "co_broad": {
+    "source_records": 1561,
+    "reference_bearing": 1007,
+    "empty": 554,
+    "incidences": 53947,
+    "distinct_reference_ids": 36332,
+    "metadata_available_reference_ids": 1544,
+    "co_pair_contributions": 2827081,
+    "coupling_pair_contributions": 72717
+  },
+  "coupling_broad": {
+    "source_records": 1562,
+    "reference_bearing": 1008,
+    "empty": 554,
+    "incidences": 53991,
+    "distinct_reference_ids": 36348,
+    "metadata_available_reference_ids": 1560,
+    "co_pair_contributions": 2828027,
+    "coupling_pair_contributions": 72841
+  }
+}

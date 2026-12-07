@@ -355,6 +355,137 @@
         "status": "Separate scoped methods and statistics/reproducibility agent reviews accepted",
         "scope": "Reviewed exploratory evidence and numerical reproduction within the declared corpus. Content and historical priority remain provisional; human expert interpretation is not_assessed. Existing source study and13 saved maps are unchanged."
       }
+    },
+    {
+      "id": "eddington-lineage-20261021",
+      "title": "Eddington 2020: research lineage",
+      "summary": "Snapshot citation ancestry, 58 reference-context appraisals, and exploratory main-path candidates with independent scoped reviews.",
+      "scope": "1,562 snapshot records;5,711 reviewed citation links.44of58 printed references resolved;14unresolved. Main paths are strongly boundary/date sensitive. Co-citation deferred.",
+      "project_id": "fdbb54d1-c389-4feb-8154-875bbb3c3e53",
+      "reports": [
+        {
+          "label": "Read research lineage report",
+          "url": "/conservative-atlas/ai-research/eddington-lineage-20261021/report.html",
+          "sha256": "67eb30e3a57a99921ce68724b8cd0742b6c327ef614220e0422c22dcc811fd4d"
+        }
+      ],
+      "downloads": [
+        {
+          "label": "Download evidence and results",
+          "url": "/conservative-atlas/ai-research/eddington-lineage-20261021/result-bundle.zip",
+          "sha256": "d7e2754473b150591b8e0c18636951412e6148860948b578573368896c2b64d1"
+        },
+        {
+          "label": "Reference-context appraisal table",
+          "url": "/conservative-atlas/ai-research/eddington-lineage-20261021/citation-context-appraisal.csv",
+          "sha256": "68f15429ad212c716bd813ea8feb33093aa51f372b43193fde08d6af967da410"
+        },
+        {
+          "label": "Review scope and dispositions",
+          "url": "/conservative-atlas/ai-research/eddington-lineage-20261021/review-provenance.json",
+          "sha256": "43deef6f93d2964db3b72c26e469f5e2110814f14d8360b4d99f700beaabffbe"
+        },
+        {
+          "label": "Evidence file hashes",
+          "url": "/conservative-atlas/ai-research/eddington-lineage-20261021/file-manifest.json",
+          "sha256": "332054baf85e89e4ced049322224ef9c5aaa66861c5a51823ea18f3453be9a68"
+        }
+      ],
+      "maps": [
+        {
+          "label": "Focal references · resolved printed bibliography",
+          "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/261cb7a9-24d1-480e-b6f6-898bb061775e",
+          "node_count": 45,
+          "edge_count": 75,
+          "scope": "Induced graph of the focal article and resolved printed references; unresolved entries remain in the report."
+        },
+        {
+          "label": "Citation ancestry · 200-article overview",
+          "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/104dee7f-0c83-4f69-876f-edee149d579a",
+          "node_count": 200,
+          "edge_count": 664,
+          "scope": "Induced overview: focal, all resolved printed references, all selected main-path components, then highest incoming citation counts up to200. Full analytical graph retained in report/data; this view is an explicitly selected display."
+        },
+        {
+          "label": "Main-path candidates · exploratory routes",
+          "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/7dd2cb82-7b63-4195-be94-423fe141e813",
+          "node_count": 20,
+          "edge_count": 47,
+          "scope": "Induced citation graph on articles in global/constrained key-route candidate components. All direct citations among selected works shown. SCC membership/internal order and sensitivity are in the report; these are not validated causal lineages."
+        }
+      ],
+      "review": {
+        "status": "Separate methods and statistics reviews accepted with limits",
+        "scope": "Two fresh, isolated agent contexts reviewed supplied frozen evidence packets only. Neither reviewer inspected local files or independently retrieved sources. The numerical checker was separately authored and parent-executed; all sensitivity variants were parent-computed. No human expert approval, model diversity, or controlled-runtime review attestation is claimed."
+      }
+    },
+    {
+      "id": "eddington-networks-20261021",
+      "title": "Eddington: co-citation and bibliographic coupling",
+      "summary": "Shared cited foundations and shared-reference neighborhoods, with five-seed partitions, threshold/normalization/boundary comparisons and scoped independent reviews.",
+      "scope": "Retained snapshot follow-up. Primaryco-citation44sources/109nodes/334links/20isolates;coupling45nodes/89links/10isolates. Provisional18linked-groupappraisals. Strong two-source concentration; unresolved identities. Broad maps are ancestry-conditioned.",
+      "project_id": "fdbb54d1-c389-4feb-8154-875bbb3c3e53",
+      "reports": [
+        {
+          "label": "Read co-citation and coupling report",
+          "url": "/conservative-atlas/ai-research/eddington-networks-20261021/report.html",
+          "sha256": "14ede2756a5be7f333b8c96b80b695ebb8f2b87839337c855988118b25f570a8"
+        }
+      ],
+      "downloads": [
+        {
+          "label": "Download full follow-up evidence and results",
+          "url": "/conservative-atlas/ai-research/eddington-networks-20261021/result-bundle.zip",
+          "sha256": "d7cd124651449ea8220f5184b86c129f501acf4586abbb040a43ce2d9e716c3b"
+        },
+        {
+          "label": "Community appraisals and focal-neighbor evidence",
+          "url": "/conservative-atlas/ai-research/eddington-networks-20261021/literature/community-appraisal.json",
+          "sha256": "e3ac66b78c96e3001bc72d027ed0508f9b520a89f86a9799901972ce752aacc8"
+        },
+        {
+          "label": "Sensitivity comparisons",
+          "url": "/conservative-atlas/ai-research/eddington-networks-20261021/comparisons.json",
+          "sha256": "cf36a796ee5157117da1d46c6e132c9833478f9b0fe2658aef372c7412f5ce31"
+        },
+        {
+          "label": "Review scopes and dispositions",
+          "url": "/conservative-atlas/ai-research/eddington-networks-20261021/review-provenance.json",
+          "sha256": "6c65a2184d7e90dcd30db25fb3b13fc1f081f26c1b7accc9acb7c4ad965d0413"
+        },
+        {
+          "label": "File hashes",
+          "url": "/conservative-atlas/ai-research/eddington-networks-20261021/file-manifest.json",
+          "sha256": "8ba95e251301ede9030ace40b512fa7148c6b21b64d7cca210f930c661297702"
+        }
+      ],
+      "maps": [
+        {
+          "label": "Co-citation · predecessors’ shared foundations",
+          "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/6d55dc99-80df-4306-a17b-3aba1ca68f28",
+          "node_count": 109,
+          "edge_count": 334,
+          "scope": "44 first-generation citing sources, focal article excluded.109eligible cited IDs;334full-counted pairs with at least2supporting sources;20isolates. Unscaled association strength; Leiden modularity, seed11. Four cited IDs lack acquired metadata. Canonical first seed, not best-quality or consensus."
+        },
+        {
+          "label": "Bibliographic coupling · focal article and predecessors",
+          "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/5cf6955b-9d05-4b19-a899-eb19f18a0e12",
+          "node_count": 45,
+          "edge_count": 89,
+          "scope": "45 source works, all observed reference IDs in cosine denominators;89edges with at least1shared reference;10isolates. Leiden modularity seed11; five tested seeds agree. Similarity within selected ancestry, not a field-wide peer search."
+        },
+        {
+          "label": "Bibliographic coupling · 200-work ancestry overview",
+          "url": "/conservative-atlas/projects/fdbb54d1-c389-4feb-8154-875bbb3c3e53/maps/79d0c216-f6a2-458b-8630-0a04fd0736c1",
+          "node_count": 200,
+          "edge_count": 10287,
+          "scope": "Display subset of1562-source/42863-edge full ancestry coupling graph: focal+44resolved references, then highest full-graph weighted strength until200. Display links induced from full graph; full-data memberships inherited.584full-graph isolates; empty references unknown coverage. This is not a representative research front."
+        }
+      ],
+      "review": {
+        "status": "Fresh methods and statistics reviews accepted with limits",
+        "scope": "Separate fresh agents inspected actual local frozen files. Methods reviewer checked all bindings, primary boundaries, appraisals and sampled raw metadata. Statistics reviewer reexecuted the independent primary checker, reproduced all7comparison records and90seed-pair ARIs, incidence rows and numeric claims. Neither reviewer established semantic truth, complete bibliographies, optimizer global optimality or human expert approval. Broad/sensitivity graph construction was not all independently reconstructed."
+      }
     }
   ]
 }

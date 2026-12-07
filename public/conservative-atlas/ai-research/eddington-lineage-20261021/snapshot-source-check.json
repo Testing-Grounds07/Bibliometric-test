@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "actor": "parent research lead computational check; not independent reviewer execution",
+  "checks": [
+    {
+      "pass": 0,
+      "matched_records": 1,
+      "source_receipt_sha256": "b6d8fc5fa1430b455e4da11551a4d9ddd5b4fa3f3c645c1949ecfd6d27604e43",
+      "exact_frozen_file_sha256_verified": true,
+      "all_record_locator_hashes_verified": true,
+      "available_scope_scan_complete": true
+    },
+    {
+      "pass": 1,
+      "matched_records": 50,
+      "source_receipt_sha256": "cd0faf34a58a1de328751b55aa773c7b46d060ca47314e09c412bc6dec1f7fee",
+      "exact_frozen_file_sha256_verified": true,
+      "all_record_locator_hashes_verified": true,
+      "available_scope_scan_complete": true
+    },
+    {
+      "pass": 2,
+      "matched_records": 1511,
+      "source_receipt_sha256": "eae380648f29792204645d7c3b56cb2b7785cfa647d9af125471b45a533a7cd4",
+      "exact_frozen_file_sha256_verified": true,
+      "all_record_locator_hashes_verified": true,
+      "available_scope_scan_complete": true
+    }
+  ],
+  "source_readback_samples": [
+    {
+      "pass": 0,
+      "record_index": 0,
+      "work_id": "https://openalex.org/W3046787538",
+      "file_id": "f-2710cf243d25cd4a37eb00e2",
+      "row_group": 1,
+      "row_index": 38643,
+      "exact_record_equal": true
+    },
+    {
+      "pass": 1,
+      "record_index": 0,
+      "work_id": "https://openalex.org/W2081001058",
+      "file_id": "f-47f64552b3b64272fcea6c64",
+      "row_group": 6,
+      "row_index": 30786,
+      "exact_record_equal": true
+    },
+    {
+      "pass": 1,
+      "record_index": 25,
+      "work_id": "https://openalex.org/W2014806649",
+      "file_id": "f-1f9606a4eba678890384a976",
+      "row_group": 0,
+      "row_index": 38233,
+      "exact_record_equal": true
+    },
+    {
+      "pass": 1,
+      "record_index": 49,
+      "work_id": "https://openalex.org/W2783048652",
+      "file_id": "f-be05a78c27e695e2ad4cf355",
+      "row_group": 2,
+      "row_index": 47017,
+      "exact_record_equal": true
+    },
+    {
+      "pass": 2,
+      "record_index": 0,
+      "work_id": "https://openalex.org/W87995244",
+      "file_id": "f-015961afdfa7f09d89ba6447",
+      "row_group": 0,
+      "row_index": 77955,
+      "exact_record_equal": true
+    },
+    {
+      "pass": 2,
+      "record_index": 755,
+      "work_id": "https://openalex.org/W2913116816",
+      "file_id": "f-be610741b93d93e1ee1ae9f5",
+      "row_group": 2,
+      "row_index": 37506,
+      "exact_record_equal": true
+    },
+    {
+      "pass": 2,
+      "record_index": 1510,
+      "work_id": "https://openalex.org/W2156806445",
+      "file_id": "f-862fb992eb63b99349072ad3",
+      "row_group": 6,
+      "row_index": 27151,
+      "exact_record_equal": true
+    }
+  ],
+  "full_source_hashing": "not_assessed",
+  "scope": "All retained row hashes and acquisition scan receipts, plus deterministic first/middle/last source rereads; no claim of whole-file cryptographic hashing or complete scientific reference coverage"
+}
