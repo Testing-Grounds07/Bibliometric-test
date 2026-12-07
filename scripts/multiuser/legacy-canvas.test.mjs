@@ -82,5 +82,8 @@ test('legacy coupling and direct-citation networks open on the display canvas un
   // Citing-source attribution is co-citation only: nodes keep just their recorded edge evidence.
   assert.deepEqual(restored.graph.nodes[0].articles,['https://openalex.org/W90']);assert.deepEqual(restored.graph.nodes[2].articles,[]);
  }
+ // Early trial networks record no order, representation or combined scores: they are pairwise.
+ const trial=legacyFixture();trial.parameters={};delete trial.network.representation;delete trial.network.edges[0].combined_score;
+ assert.equal(legacyNetworkCanvas(trial).snapshot.graph.order,2);assert.equal(legacyNetworkCanvas(legacyFixture()).snapshot.graph.order,'all');
  const other=legacyFixture();other.network.method='collaboration';assert.throws(()=>legacyNetworkCanvas(other),/method-specific canvas adapter/);
 });
