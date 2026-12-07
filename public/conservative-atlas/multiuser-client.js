@@ -24,8 +24,6 @@
  }
  function stage(graph,kind,settings={},progress=()=>{},force=false){
   const selected=graph||window.atlasSharedCanvas?.graph();
-  // The engine refuses these refits on Python-solver maps; say so before submitting a job.
-  if(['drill','temporal-series','coupling-scan'].includes(kind)&&selected?.clustering?.pairwiseBackend==='leidenalg')return {promise:Promise.reject(Error("These tools refit with the earlier JavaScript clustering, which would not match this map: it was clustered with the Python CPM solver. They are unavailable here; the map itself and its other checks are unaffected.")),cancel(){}};
   if(selected?._backend==='independent-bnr-unified'){
    if(!window.ATLAS_STUDY?.canvasStage)return {promise:Promise.reject(Error('Study controls are still loading. Reopen this result and try again.')),cancel(){}};
    return window.ATLAS_STUDY.canvasStage(selected,kind,settings,progress,force);
