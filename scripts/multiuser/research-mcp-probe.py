@@ -35,7 +35,14 @@ async def main():
                 original_sources.extend(source_page["sources"])
                 if source_page["next_offset"]is None:break
                 offset=source_page["next_offset"]
-            assert original_sources==common["runtime"]["sources"]
+            common_sources=[];offset=0
+            while True:
+                source_page=await call("engine_sources",{"offset":offset,"limit":100})
+                common_sources.extend(source_page["sources"])
+                if source_page["next_offset"]is None:break
+                offset=source_page["next_offset"]
+            assert original_sources==common_sources
+            assert len(common_sources)==common["runtime"]["source_manifest_read"]["total"]==protected["engine"]["runtime"]["source_manifest_read"]["total"]
             from bnr.contracts import load_json
             from bnr.resources import resource_root
             plan={"schema_version":"bnr.engine-plan.v1","steps":[{"id":"sdk-map","stage":"construct_network","parameters":{"method":"bibliographic_coupling","counting":"full","normalization":"raw","min_support":1,"min_occurrence":1,"min_weight":0},"dependencies":{"build_corpus":"corpus","audit_corpus":"audit"},"related_jobs":[],"job_bindings":{},"artifact_bindings":{}}]}
