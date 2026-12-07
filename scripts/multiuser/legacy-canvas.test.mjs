@@ -45,3 +45,36 @@ test('complete stored views and non-co-citation views are returned unchanged',()
  const recorded={...importedView(),state:{method:'cocitation',view:'table',zoom:2}},done=completeLegacySnapshot({name:'x',corpus_id:'c'},recorded);
  assert.equal(done.state.view,'table');assert.equal(done.state.zoom,2);assert.equal(done.texts.methodTitle,'x');
 });
+// Shapes of the stored imported "Waller" views: a citation-history view and a text-theme view
+// whose parent is a citation-history view. Both kept graph and historyView but omitted texts.
+const historyView=()=>({graph:{canvasKind:'historiography',method:'direct_citation',directed:true,networkModel:'direct-citation',historiography:{version:1,settings:{core:1000}},nodes:[{id:'W1',key:'W1',label:'W1',cluster:1,x:490,y:90,year:2017},{id:'W2',key:'W2',label:'Two',cluster:1,x:40,y:0,year:null}],links:[{source:'W2',target:'W1',count:1,strength:1,articles:['W2']}],sourceCorpusId:'c'},evidenceCorpusId:'c',controls:{},state:{method:'historiography'},historyView:{reduced:true,zoom:1.5,tx:3,ty:4}});
+const themeView=()=>({graph:{canvasKind:'semantic',method:'semantic',entityKind:'source',semantic:{kind:'embeddings',minimumSimilarity:0.65},nodes:[{id:'W1',key:'W1',label:'One',cluster:0,x:40,y:0}],links:[],sourceCorpusId:'c'},reference:{graph:historyView().graph,evidenceCorpusId:'c',controls:{},state:{method:'historiography'},historyView:{zoom:1}},evidenceCorpusId:'c',controls:{},state:{method:'semantic',name:'waller-backward-text-themes'},themeVisibility:true,importProvenance:{referenceGraphFile:'x'}});
+
+test('imported citation-history and text-theme views open with the empty display layer native views keep',()=>{
+ for(const stored of [historyView(),themeView()]){
+  const before=JSON.stringify(stored);
+  assert.throws(()=>prepareCanvasSnapshot(stored,{corpusId:'c'}),/missing required graph, controls or display state/);
+  const completed=completeLegacySnapshot({name:'x',corpus_id:'c'},stored),restored=prepareCanvasSnapshot(completed,{corpusId:'c',completedBrowse:true});
+  assert.equal(JSON.stringify(stored),before);assert.equal(completed.graph,stored.graph);
+  assert.deepEqual(completed.texts,{});assert.deepEqual(completed.controls,{});assert.equal(restored.expanded,false);assert.ok(restored.hiddenClusters instanceof Set);
+ }
+ const history=completeLegacySnapshot({},historyView());
+ assert.deepEqual(history.historyView,historyView().historyView);assert.equal(history.state.method,'historiography');assert.equal(history.state.view,'network');assert.equal(history.hideUnlinked,false);
+ const theme=completeLegacySnapshot({},themeView());
+ assert.equal(theme.state.method,'semantic');assert.equal(theme.state.name,'waller-backward-text-themes');assert.equal(theme.state.width,980);assert.equal(theme.hideUnlinked,true);assert.equal(theme.themeVisibility,true);
+ assert.deepEqual(theme.reference.texts,{});assert.deepEqual(theme.reference.graph,themeView().reference.graph);assert.deepEqual(theme.reference.historyView,{zoom:1});
+});
+
+test('legacy coupling and direct-citation networks open on the display canvas under their own method',()=>{
+ for(const [method,title,node]of [['bibliographic_coupling','Saved bibliographic coupling map','Source article'],['direct_citation','Saved direct citation map','Article']]){
+  const record=legacyFixture();record.name='';record.network.method=method;record.network.bundles=[];record.corpus=[{id:'https://openalex.org/W1',display_name:'Embedded title',publication_year:2001}];
+  const corpus=source(record),before=JSON.stringify([record,corpus]),{snapshot}=legacyNetworkCanvas(record,corpus),restored=prepareCanvasSnapshot(snapshot,{corpusId:corpus.id});
+  assert.equal(JSON.stringify([record,corpus]),before);
+  assert.equal(restored.graph.legacyMethod,method);assert.equal(restored.texts.methodTitle,title);assert.equal(restored.texts.nodeColumn,node);
+  assert.deepEqual(restored.graph.nodes.map(n=>[n.id,n.cluster]),record.network.nodes.map((n,i)=>[n.id,[1,2,0][i]]));
+  assert.equal(restored.graph.nodes[0].label,'Embedded title');assert.equal(restored.graph.nodes[0].year,2001);
+  // Citing-source attribution is co-citation only: nodes keep just their recorded edge evidence.
+  assert.deepEqual(restored.graph.nodes[0].articles,['https://openalex.org/W90']);assert.deepEqual(restored.graph.nodes[2].articles,[]);
+ }
+ const other=legacyFixture();other.network.method='collaboration';assert.throws(()=>legacyNetworkCanvas(other),/method-specific canvas adapter/);
+});
