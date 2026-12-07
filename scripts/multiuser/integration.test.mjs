@@ -17,6 +17,9 @@ import {identity,digest,calculation} from './core.mjs';
 import {migrate,cleanup} from './maintenance.mjs';
 import {fixture as scientificFixture} from './fixtures.mjs';
 
+// Native clustering runs only through an owned Python runtime; production supplies it via the research runner.
+const nativePython=process.env.BNR_TEST_PYTHON||path.resolve('../bibliometric-network-researcher/.venv/Scripts/python.exe');
+const owned=computations=>Object.assign(computations,{researchIntegration:{runner:{nativeRuntime:{python:nativePython}},publication:async()=>{}}});
 export const fixture=()=>{
  const works=Array.from({length:10},(_,index)=>({id:'source-'+index,display_name:'Distinct research source '+index,doi:'10.123/source-'+index,type:'article',language:'en',is_retracted:false,primary_location:{source:{type:'journal',is_core:true}},authorships:[{author:{display_name:'Author '+index},institutions:[{}]}],institutions_distinct_count:1,publication_year:2000+index,referenced_works:[...(index<5?['reference-a','reference-b','reference-c']:['reference-d','reference-e','reference-f']),...(index?['source-'+(index-1)]:[])],referenced_works_count:4}));
  return {...scientificFixture(),works:works.map((work,index)=>({...work,topics:scientificFixture().works[index].topics,authorships:scientificFixture({richMetadata:true}).works[index].authorships,authors_count:2}))};
@@ -27,7 +30,7 @@ test('disposable Neo4j multiuser reuse, privacy, durable jobs and immutable find
  const legacy=Neo4jStore.fromEnvironment({NEO4J_URI:process.env.BIBLIOMAP_TEST_URI,NEO4J_USERNAME:'neo4j',NEO4J_PASSWORD:process.env.BIBLIOMAP_TEST_PASSWORD,NEO4J_DATABASE:'neo4j'}),store=new MultiuserStore(legacy),directory=await mkdtemp(path.join(os.tmpdir(),'bibliomap-multiuser-')),files=new FileArtifacts(directory);await files.init(path.resolve('public'));await store.init();
  const issuer='https://institution.example.test/'+randomUUID(),users=['first','second','outsider'].map(subject=>({id:identity(issuer,subject),issuer,subject,name:subject,email:subject+'@example.test',enabled:true,admin:subject==='first'}));
  for(const user of users)await store.tx(true,transaction=>transaction.run('CREATE (item:BMUser) SET item=$user',{user}));
- let computations=new Computations(store,files,{pollMs:30});let server;
+ let computations=owned(new Computations(store,files,{pollMs:30}));let server;
  try{
   const first=await store.createProject(users[0].id,'First private project'),second=await store.createProject(users[1].id,'Second private project');
   const snapshot=fixture(),suffix=randomUUID();for(const work of snapshot.works){work.id+='-'+suffix;work.referenced_works=work.referenced_works.map(id=>id+'-'+suffix);}for(const work of snapshot.metadata)work.id+='-'+suffix;
@@ -64,7 +67,7 @@ test('disposable Neo4j multiuser reuse, privacy, durable jobs and immutable find
    const forced=await wait(users[0].id,(await computations.analysis(users[0].id,first.id,firstEvidence.id,settings,true)).id);assert.notEqual(forced.resultId,firstResult);assert.equal((await computations.result(users[0].id,first.id,firstResult)).settings.resolution,.02);
   });
   await context.test('restart reuses completed work and retains project findings',async()=>{
-   await computations.close();computations=new Computations(store,files,{pollMs:30}).start();const completed=await wait(users[1].id,(await computations.analysis(users[1].id,second.id,secondEvidence.id,settings)).id);assert(completed.resultId);assert.equal((await store.history(users[0].id,first.id)).findings.length,1);
+   await computations.close();computations=owned(new Computations(store,files,{pollMs:30})).start();const completed=await wait(users[1].id,(await computations.analysis(users[1].id,second.id,secondEvidence.id,settings)).id);assert(completed.resultId);assert.equal((await store.history(users[0].id,first.id)).findings.length,1);
   });
   await context.test('coupling, Infomap, direct hypergraph, higher orders, history and method-specific reliability persist',async()=>{
    for(const configured of [{method:'coupling',minimumShared:2,minimumCosine:.05,algorithm:'infomap',resolution:null},{...settings,algorithm:'infomap'},{...settings,networkModel:'higher-order',order:3,maximumOrder:3,algorithm:'hypergraph'},{method:'history',history:{core:0,limit:100}}]){
@@ -85,7 +88,7 @@ test('disposable Neo4j multiuser reuse, privacy, durable jobs and immutable find
     await assert.rejects(computations.result(users[1].id,first.id,completed.resultId),problem=>problem.status===404);
    }
    const finding=await store.saveFinding(users[0].id,first.id,{resultId:firstResult,attachmentIds:attachments,name:'Scientifically audited finding'});
-   await computations.close();computations=new Computations(store,files,{pollMs:30}).start();
+   await computations.close();computations=owned(new Computations(store,files,{pollMs:30})).start();
    const saved=await legacy.get('analyses',finding.id),restored=await computations.result(users[0].id,first.id,saved.view_state.resultId,saved.view_state.attachmentIds);
    assert.deepEqual(Object.keys(restored.graph.scienceAudit).sort(),['construction','null','optimization','roleSensitivity','roles']);assert.equal(restored.graph.scienceAudit.null.marginsPreserved,true);assert.equal(restored.graph.scienceAudit.construction.comparisons.length,6);assert.equal(restored.graph.scienceAudit.roles.paths.distance,'inverse-strength');
   });
@@ -107,7 +110,7 @@ test('disposable Neo4j multiuser reuse, privacy, durable jobs and immutable find
     const completed=await wait(users[0].id,(await computations.derive(users[0].id,first.id,firstResult,'collaboration-network',{kind,minimumPublications:1,counting:'fractional-pair'})).id),result=await computations.result(users[0].id,first.id,completed.resultId);
     assert.equal(result.graph.canvasKind,'collaboration');assert.equal(result.graph.entityKind,kind);assert(result.graph.nodes.length>1);assert.equal(result.graph.collaboration.coverage.records,10);assert.equal(result.graph.scientificManifest.settings.collaboration.kind,kind);assert.equal(result.graph.scientificManifest.evidence.retrievedAt,snapshot.retrievedAt);assert.match(result.graph.collaboration.implementationVersion,/^[a-f0-9]{64}$/);assert.equal(result.graph.scientificManifest.versions.collaboration,result.graph.collaboration.implementationVersion);
     const checked=await wait(users[0].id,(await computations.derive(users[0].id,first.id,completed.resultId,'collaboration-sensitivity',{})).id),finding=await store.saveFinding(users[0].id,first.id,{resultId:completed.resultId,attachmentIds:[checked.resultId],name:'Observed '+kind,display:{collaborationEgo:{seedId:result.graph.nodes[0].id,hops:1}}});
-    await computations.close();computations=new Computations(store,files,{pollMs:30}).start();const saved=await legacy.get('analyses',finding.id),restored=await computations.result(users[0].id,first.id,saved.view_state.resultId,saved.view_state.attachmentIds);assert(restored.graph.collaborationSensitivity.completed>=2);assert.equal(saved.view_state.display.collaborationEgo.hops,1);assert.equal(restored.graph.collaboration.metadataFingerprint,result.graph.collaboration.metadataFingerprint);
+    await computations.close();computations=owned(new Computations(store,files,{pollMs:30})).start();const saved=await legacy.get('analyses',finding.id),restored=await computations.result(users[0].id,first.id,saved.view_state.resultId,saved.view_state.attachmentIds);assert(restored.graph.collaborationSensitivity.completed>=2);assert.equal(saved.view_state.display.collaborationEgo.hops,1);assert.equal(restored.graph.collaboration.metadataFingerprint,result.graph.collaboration.metadataFingerprint);
     await assert.rejects(computations.result(users[1].id,first.id,completed.resultId),problem=>problem.status===404);for(const stage of ['reliability','clustering','description','keywords','incidence-null','temporal-series','publication-bursts'])await assert.rejects(computations.derive(users[0].id,first.id,completed.resultId,stage,{}),/not supported/);
    }
    const fake=await store.tx(false,transaction=>transaction.run('MATCH (work:BMWork) WHERE work.id STARTS WITH "https://openalex.org/A" OR work.id STARTS WITH "https://openalex.org/I" OR work.id STARTS WITH "country:" OR work.id STARTS WITH "audit:" RETURN count(work) AS total'));assert.equal(fake.records[0].get('total'),0);
@@ -125,7 +128,7 @@ test('disposable Neo4j multiuser reuse, privacy, durable jobs and immutable find
     assert.equal(value.evidence.evidenceId,original.graph.evidenceProvenance.evidenceId);assert.match(value.implementationVersion,/^[a-f0-9]{64}$/);assert.equal(value.coverage.knownYear,10);if(operation==='temporal-series'){assert.equal(value.windows.length,4);assert.equal(value.windows[0].graph.clustering.algorithm,'leiden');}else assert.equal(value.status,'completed');attachments.push(completed.resultId);
     await assert.rejects(computations.result(users[1].id,first.id,completed.resultId),problem=>problem.status===404);
    }
-   const finding=await store.saveFinding(users[0].id,first.id,{resultId:firstResult,attachmentIds:attachments,name:'Pinned publication-time series',display:{temporalWindow:2}}),saved=await legacy.get('analyses',finding.id);await computations.close();computations=new Computations(store,files,{pollMs:30}).start();
+   const finding=await store.saveFinding(users[0].id,first.id,{resultId:firstResult,attachmentIds:attachments,name:'Pinned publication-time series',display:{temporalWindow:2}}),saved=await legacy.get('analyses',finding.id);await computations.close();computations=owned(new Computations(store,files,{pollMs:30})).start();
    const reopened=await computations.result(users[0].id,first.id,saved.view_state.resultId,saved.view_state.attachmentIds);assert.equal(reopened.graph.temporalSeries.windows.length,4);assert.equal(reopened.graph.burstReport.settings.kind,'references');assert.deepEqual(reopened.graph.nodes.map(node=>[node.id,node.cluster]),original.graph.nodes.map(node=>[node.id,node.cluster]));assert.equal((await computations.result(users[0].id,first.id,firstResult)).graph.temporalSeries,undefined);
   });
   await context.test('private inputs never share calculation identities',async()=>{
@@ -147,7 +150,7 @@ test('disposable Neo4j multiuser reuse, privacy, durable jobs and immutable find
    const output=await files.put({completed:true});await assert.rejects(store.publish(previous,output,{completed:true}),problem=>problem.status===409);await store.publish(recovered,output,{completed:true});assert.equal((await store.subscription(users[1].id,requested[1].id)).job.state,'succeeded');assert.equal((await computations.status(users[0].id,requested[0].id)).status,'cancelled');
    const failedRequest=await store.submit(users[0].id,first.id,calculation('roles','public',{test:randomUUID()}),inputId),failedId=(await store.subscription(users[0].id,failedRequest.id)).job.id;await store.tx(true,transaction=>transaction.run('MATCH (item:BMJob {id:$id}) SET item.resource="lease-test"',{id:failedId}));const failing=await store.claim('failing-worker',limits);await store.fail(failing,Object.assign(Error('Transient upstream error'),{transient:true}));assert.equal((await store.job(failedId)).state,'queued');assert.equal((await store.job(failedId)).artifactId,undefined);
    await store.tx(true,transaction=>transaction.run('MATCH (item:BMJob {id:$id}) SET item.availableAt=0',{id:failedId}));const retry=await store.claim('retry-worker',limits);assert.equal(retry.attempt,2);await store.fail(retry,Object.assign(Error('Invalid data'),{status:422}));assert.equal((await store.job(failedId)).state,'failed');assert.equal((await store.job(failedId)).artifactId,undefined);
-   computations=new Computations(store,files,{pollMs:30}).start();
+   computations=owned(new Computations(store,files,{pollMs:30})).start();
   });
   await context.test('migration is repeatable, leaves other owners alone and retains legacy snapshots',async()=>{
    const legacyProject=await legacy.create('projects',{name:'Legacy research'}),corpus=await legacy.create('corpora',{project_id:legacyProject.id,name:'Original corpus',works:fixture().works}),finding=await legacy.create('analyses',{project_id:legacyProject.id,corpus_id:corpus.id,name:'Historical finding',view_state:{snapshot:{graph:{nodes:[],links:[]},controls:{},state:{}},findings:'Original annotation'}}),owner={issuer,subject:'first',email:users[0].email};
