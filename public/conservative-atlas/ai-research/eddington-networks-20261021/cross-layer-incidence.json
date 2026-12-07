@@ -1,0 +1,487 @@
+[
+  {
+    "source_id": "W3046787538",
+    "source_title": "Addressing Organizational Cultural Conflicts in Engineering with Design Thinking",
+    "coupling_cluster": 2,
+    "co_citation_cluster_reference_counts": {
+      "1": 1,
+      "3": 2,
+      "4": 1,
+      "8": 1,
+      "15": 1,
+      "18": 1,
+      "19": 1
+    },
+    "observed_reference_denominator": 44,
+    "references_in_co_citation_universe": 8
+  },
+  {
+    "source_id": "W2081001058",
+    "source_title": "Learning Engineering: Design, Languages, and Experiences*",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "20": 1
+    },
+    "observed_reference_denominator": 17,
+    "references_in_co_citation_universe": 1
+  },
+  {
+    "source_id": "W2543519626",
+    "source_title": "Design thinking as a disruptive discourse embracing conflict as a creative factor",
+    "coupling_cluster": 3,
+    "co_citation_cluster_reference_counts": {
+      "3": 3,
+      "26": 1
+    },
+    "observed_reference_denominator": 19,
+    "references_in_co_citation_universe": 4
+  },
+  {
+    "source_id": "W2729497829",
+    "source_title": "Damned If I Do and Damned If I Don’t",
+    "coupling_cluster": 5,
+    "co_citation_cluster_reference_counts": {
+      "1": 6,
+      "2": 9
+    },
+    "observed_reference_denominator": 18,
+    "references_in_co_citation_universe": 15
+  },
+  {
+    "source_id": "W2153660944",
+    "source_title": "Introduction",
+    "coupling_cluster": 4,
+    "co_citation_cluster_reference_counts": {
+      "5": 6
+    },
+    "observed_reference_denominator": 35,
+    "references_in_co_citation_universe": 6
+  },
+  {
+    "source_id": "W2005206274",
+    "source_title": "WORK HARD, PLAY HARD",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 1,
+      "6": 1,
+      "12": 1
+    },
+    "observed_reference_denominator": 16,
+    "references_in_co_citation_universe": 3
+  },
+  {
+    "source_id": "W3018979688",
+    "source_title": "Expanding structurational divergence theory by exploring the escalation of incompatible structures to conflict cycles in nursing",
+    "coupling_cluster": 5,
+    "co_citation_cluster_reference_counts": {
+      "1": 17
+    },
+    "observed_reference_denominator": 55,
+    "references_in_co_citation_universe": 17
+  },
+  {
+    "source_id": "W2317359737",
+    "source_title": "Conversations about Diversity: Institutional Barriers for Underrepresented Engineering Students",
+    "coupling_cluster": 2,
+    "co_citation_cluster_reference_counts": {
+      "27": 1,
+      "30": 1
+    },
+    "observed_reference_denominator": 26,
+    "references_in_co_citation_universe": 2
+  },
+  {
+    "source_id": "W2593002250",
+    "source_title": "The Expansive (Dis)Integration of Electrical Engineering Education",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "8": 1
+    },
+    "observed_reference_denominator": 69,
+    "references_in_co_citation_universe": 1
+  },
+  {
+    "source_id": "W2914066619",
+    "source_title": "Pipelines, pathways, and ecosystems: An argument for participation paradigms",
+    "coupling_cluster": 15,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 10,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2030874059",
+    "source_title": "Student Engineers and Engineer Identity: Campus Engineer Identities as Figured World",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 6,
+      "6": 4,
+      "28": 1
+    },
+    "observed_reference_denominator": 44,
+    "references_in_co_citation_universe": 11
+  },
+  {
+    "source_id": "W2744735080",
+    "source_title": "Board # 159 : Understanding the Professional Formation of Engineers through the Lens of Design Thinking: Unpacking the Wicked Problem of Diversity and Inclusion",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 1,
+      "6": 1,
+      "8": 5,
+      "19": 1
+    },
+    "observed_reference_denominator": 39,
+    "references_in_co_citation_universe": 8
+  },
+  {
+    "source_id": "W2980277331",
+    "source_title": "Tensions in Applying a Design-Thinking Approach to Address Barriers to Increasing Diversity and Inclusion in a Large, Legacy Engineering Program",
+    "coupling_cluster": 2,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 2,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2647500623",
+    "source_title": "Cultures Within Cultures: Welcoming Or Unwelcoming For Women?",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 1,
+      "6": 3,
+      "12": 1
+    },
+    "observed_reference_denominator": 8,
+    "references_in_co_citation_universe": 5
+  },
+  {
+    "source_id": "W2079501173",
+    "source_title": "Becoming More Reflective about the Role of Design in Communication",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "4": 3,
+      "9": 3,
+      "16": 1
+    },
+    "observed_reference_denominator": 17,
+    "references_in_co_citation_universe": 7
+  },
+  {
+    "source_id": "W2083310192",
+    "source_title": "Doing gender in engineering workplace cultures. I. Observations from the field",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 14,
+      "6": 2
+    },
+    "observed_reference_denominator": 43,
+    "references_in_co_citation_universe": 16
+  },
+  {
+    "source_id": "W2951320737",
+    "source_title": "Diversity and Inclusion in Engineering: Students’ Perceptions of Learning and Engaging with Difference",
+    "coupling_cluster": 2,
+    "co_citation_cluster_reference_counts": {
+      "18": 1,
+      "27": 1
+    },
+    "observed_reference_denominator": 3,
+    "references_in_co_citation_universe": 2
+  },
+  {
+    "source_id": "W2763761408",
+    "source_title": "Constituting Intercultural Harmony by Design Thinking",
+    "coupling_cluster": 13,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 1,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2913935104",
+    "source_title": "A How-To Guide for Promoting Diversity and Inclusion in Biomedical Engineering",
+    "coupling_cluster": 14,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 10,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W1589454789",
+    "source_title": "Change by Design",
+    "coupling_cluster": 7,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 0,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W3039787196",
+    "source_title": "What You Need to Succeed: Examining Culture and Capital in Biomedical Engineering Undergraduate Education",
+    "coupling_cluster": 2,
+    "co_citation_cluster_reference_counts": {
+      "18": 1,
+      "19": 1,
+      "24": 1
+    },
+    "observed_reference_denominator": 24,
+    "references_in_co_citation_universe": 3
+  },
+  {
+    "source_id": "W1889218672",
+    "source_title": "Worlds in the Making: Design, Management, and the Reform of Organizational Culture",
+    "coupling_cluster": 9,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 0,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2014806649",
+    "source_title": "Communication as Design",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "4": 3,
+      "14": 1
+    },
+    "observed_reference_denominator": 14,
+    "references_in_co_citation_universe": 4
+  },
+  {
+    "source_id": "W2032826709",
+    "source_title": "Wicked problems revisited",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 1,
+      "20": 1
+    },
+    "observed_reference_denominator": 58,
+    "references_in_co_citation_universe": 2
+  },
+  {
+    "source_id": "W2019006480",
+    "source_title": "Doing gender in engineering workplace cultures. II. Gender in/authenticity and the in/visibility paradox",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "0": 16,
+      "15": 1
+    },
+    "observed_reference_denominator": 44,
+    "references_in_co_citation_universe": 17
+  },
+  {
+    "source_id": "W1546088626",
+    "source_title": "Students' Ways of Experiencing Human‐Centered Design",
+    "coupling_cluster": 3,
+    "co_citation_cluster_reference_counts": {
+      "11": 2,
+      "26": 1,
+      "29": 1,
+      "31": 1
+    },
+    "observed_reference_denominator": 35,
+    "references_in_co_citation_universe": 5
+  },
+  {
+    "source_id": "W2076272996",
+    "source_title": "Promoting Sustained Engagement with Diversity: The Reciprocal Relationships between Informal and Formal College Diversity Experiences",
+    "coupling_cluster": 4,
+    "co_citation_cluster_reference_counts": {
+      "13": 1,
+      "30": 1
+    },
+    "observed_reference_denominator": 59,
+    "references_in_co_citation_universe": 2
+  },
+  {
+    "source_id": "W2050562235",
+    "source_title": "Rethinking intractable conflict: The perspective of dynamical systems.",
+    "coupling_cluster": 4,
+    "co_citation_cluster_reference_counts": {
+      "5": 6,
+      "23": 1,
+      "30": 1
+    },
+    "observed_reference_denominator": 83,
+    "references_in_co_citation_universe": 8
+  },
+  {
+    "source_id": "W2161411308",
+    "source_title": "Differences Between Tight and Loose Cultures: A 33-Nation Study",
+    "coupling_cluster": 10,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 63,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2538824855",
+    "source_title": "Revitalizing Conflict Research with a Communication Perspective: Celebrating and Learning from Linda Putnam's Contributions to the Study of Conflict",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "10": 2,
+      "17": 1,
+      "22": 1,
+      "23": 1
+    },
+    "observed_reference_denominator": 101,
+    "references_in_co_citation_universe": 5
+  },
+  {
+    "source_id": "W2160660535",
+    "source_title": "Managing Ambivalent Prejudices",
+    "coupling_cluster": 4,
+    "co_citation_cluster_reference_counts": {
+      "13": 1
+    },
+    "observed_reference_denominator": 78,
+    "references_in_co_citation_universe": 1
+  },
+  {
+    "source_id": "W1579325548",
+    "source_title": "Organizational Culture and Identity: Unity and Division at Work",
+    "coupling_cluster": 6,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 0,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2036050124",
+    "source_title": "Enhancing Communication Interventions and Evaluations through Communication Design",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "4": 2,
+      "14": 1
+    },
+    "observed_reference_denominator": 30,
+    "references_in_co_citation_universe": 3
+  },
+  {
+    "source_id": "W2806770854",
+    "source_title": "An Integrative Methodology for Organizational Oppositions: Aligning Grounded Theory and Discourse Analysis",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "7": 5,
+      "10": 2,
+      "25": 1,
+      "28": 1
+    },
+    "observed_reference_denominator": 101,
+    "references_in_co_citation_universe": 9
+  },
+  {
+    "source_id": "W2009611417",
+    "source_title": "Designing Communication Process for the Design of an Idea Zone at a Science Center",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "4": 2,
+      "9": 3,
+      "30": 1
+    },
+    "observed_reference_denominator": 49,
+    "references_in_co_citation_universe": 6
+  },
+  {
+    "source_id": "W2131764468",
+    "source_title": "Crafting Supportive Communication Online: A Communication Design Analysis of Conflict in an Online Support Group",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "4": 4,
+      "16": 1
+    },
+    "observed_reference_denominator": 36,
+    "references_in_co_citation_universe": 5
+  },
+  {
+    "source_id": "W2917390862",
+    "source_title": "Learning from small numbers: Studying ruling relations that gender and race the structure of U.S. engineering education",
+    "coupling_cluster": 2,
+    "co_citation_cluster_reference_counts": {
+      "24": 1
+    },
+    "observed_reference_denominator": 59,
+    "references_in_co_citation_universe": 1
+  },
+  {
+    "source_id": "W2083566771",
+    "source_title": "Mapping the Cultural Landscape in Engineering Education",
+    "coupling_cluster": 0,
+    "co_citation_cluster_reference_counts": {
+      "6": 5,
+      "8": 5,
+      "11": 2,
+      "15": 1
+    },
+    "observed_reference_denominator": 64,
+    "references_in_co_citation_universe": 13
+  },
+  {
+    "source_id": "W2291288208",
+    "source_title": "Wicked Problems in Design Thinking",
+    "coupling_cluster": 11,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 0,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2800597722",
+    "source_title": "Organizational Communication Design Logics: A Theory of Communicative Intervention and Collective Communication Design",
+    "coupling_cluster": 1,
+    "co_citation_cluster_reference_counts": {
+      "4": 7,
+      "7": 5,
+      "17": 1,
+      "21": 1
+    },
+    "observed_reference_denominator": 64,
+    "references_in_co_citation_universe": 14
+  },
+  {
+    "source_id": "W2611317624",
+    "source_title": "Conflict management systems for large scientific research projects",
+    "coupling_cluster": 12,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 60,
+    "references_in_co_citation_universe": 0
+  },
+  {
+    "source_id": "W2141682775",
+    "source_title": "An Exploratory Study on the Evolution of Design Thinking: Comparison of Apple and Samsung",
+    "coupling_cluster": 3,
+    "co_citation_cluster_reference_counts": {
+      "3": 6,
+      "31": 1
+    },
+    "observed_reference_denominator": 22,
+    "references_in_co_citation_universe": 7
+  },
+  {
+    "source_id": "W1978641147",
+    "source_title": "Between Rocks and Hard Places",
+    "coupling_cluster": 5,
+    "co_citation_cluster_reference_counts": {
+      "1": 14,
+      "2": 9,
+      "22": 1
+    },
+    "observed_reference_denominator": 80,
+    "references_in_co_citation_universe": 24
+  },
+  {
+    "source_id": "W2783048652",
+    "source_title": "Design Thinking and Organizational Culture: A Review and Framework for Future Research",
+    "coupling_cluster": 3,
+    "co_citation_cluster_reference_counts": {
+      "3": 8,
+      "8": 1,
+      "9": 3,
+      "21": 1,
+      "25": 1,
+      "29": 1
+    },
+    "observed_reference_denominator": 140,
+    "references_in_co_citation_universe": 15
+  },
+  {
+    "source_id": "W178016035",
+    "source_title": "Change by design : how design thinking transforms organizations and inspires innovation",
+    "coupling_cluster": 8,
+    "co_citation_cluster_reference_counts": {},
+    "observed_reference_denominator": 0,
+    "references_in_co_citation_universe": 0
+  }
+]

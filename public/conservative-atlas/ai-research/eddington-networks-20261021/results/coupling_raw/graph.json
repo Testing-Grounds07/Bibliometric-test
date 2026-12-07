@@ -1,0 +1,1121 @@
+{
+  "schema_version": "bnr.graph.v1",
+  "spec": {
+    "method": "bibliographic_coupling",
+    "counting": "full",
+    "normalization": "raw",
+    "min_support": 1,
+    "min_occurrence": 1,
+    "min_weight": 0
+  },
+  "directed": false,
+  "node_universe": "eligible_source_works",
+  "nodes": [
+    {
+      "id": "W1546088626",
+      "denominator": 35
+    },
+    {
+      "id": "W1579325548",
+      "denominator": 0
+    },
+    {
+      "id": "W1589454789",
+      "denominator": 0
+    },
+    {
+      "id": "W178016035",
+      "denominator": 0
+    },
+    {
+      "id": "W1889218672",
+      "denominator": 0
+    },
+    {
+      "id": "W1978641147",
+      "denominator": 80
+    },
+    {
+      "id": "W2005206274",
+      "denominator": 16
+    },
+    {
+      "id": "W2009611417",
+      "denominator": 49
+    },
+    {
+      "id": "W2014806649",
+      "denominator": 14
+    },
+    {
+      "id": "W2019006480",
+      "denominator": 44
+    },
+    {
+      "id": "W2030874059",
+      "denominator": 44
+    },
+    {
+      "id": "W2032826709",
+      "denominator": 58
+    },
+    {
+      "id": "W2036050124",
+      "denominator": 30
+    },
+    {
+      "id": "W2050562235",
+      "denominator": 83
+    },
+    {
+      "id": "W2076272996",
+      "denominator": 59
+    },
+    {
+      "id": "W2079501173",
+      "denominator": 17
+    },
+    {
+      "id": "W2081001058",
+      "denominator": 17
+    },
+    {
+      "id": "W2083310192",
+      "denominator": 43
+    },
+    {
+      "id": "W2083566771",
+      "denominator": 64
+    },
+    {
+      "id": "W2131764468",
+      "denominator": 36
+    },
+    {
+      "id": "W2141682775",
+      "denominator": 22
+    },
+    {
+      "id": "W2153660944",
+      "denominator": 35
+    },
+    {
+      "id": "W2160660535",
+      "denominator": 78
+    },
+    {
+      "id": "W2161411308",
+      "denominator": 63
+    },
+    {
+      "id": "W2291288208",
+      "denominator": 0
+    },
+    {
+      "id": "W2317359737",
+      "denominator": 26
+    },
+    {
+      "id": "W2538824855",
+      "denominator": 101
+    },
+    {
+      "id": "W2543519626",
+      "denominator": 19
+    },
+    {
+      "id": "W2593002250",
+      "denominator": 69
+    },
+    {
+      "id": "W2611317624",
+      "denominator": 60
+    },
+    {
+      "id": "W2647500623",
+      "denominator": 8
+    },
+    {
+      "id": "W2729497829",
+      "denominator": 18
+    },
+    {
+      "id": "W2744735080",
+      "denominator": 39
+    },
+    {
+      "id": "W2763761408",
+      "denominator": 1
+    },
+    {
+      "id": "W2783048652",
+      "denominator": 140
+    },
+    {
+      "id": "W2800597722",
+      "denominator": 64
+    },
+    {
+      "id": "W2806770854",
+      "denominator": 101
+    },
+    {
+      "id": "W2913935104",
+      "denominator": 10
+    },
+    {
+      "id": "W2914066619",
+      "denominator": 10
+    },
+    {
+      "id": "W2917390862",
+      "denominator": 59
+    },
+    {
+      "id": "W2951320737",
+      "denominator": 3
+    },
+    {
+      "id": "W2980277331",
+      "denominator": 2
+    },
+    {
+      "id": "W3018979688",
+      "denominator": 55
+    },
+    {
+      "id": "W3039787196",
+      "denominator": 24
+    },
+    {
+      "id": "W3046787538",
+      "denominator": 44
+    }
+  ],
+  "edges": [
+    {
+      "source": "W1546088626",
+      "target": "W2083566771",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2013513928",
+        "W2489106173"
+      ]
+    },
+    {
+      "source": "W1546088626",
+      "target": "W2141682775",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W6831071378"
+      ]
+    },
+    {
+      "source": "W1546088626",
+      "target": "W2543519626",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2173094353"
+      ]
+    },
+    {
+      "source": "W1546088626",
+      "target": "W2783048652",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4242982667"
+      ]
+    },
+    {
+      "source": "W1978641147",
+      "target": "W2538824855",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2094936449"
+      ]
+    },
+    {
+      "source": "W1978641147",
+      "target": "W2729497829",
+      "raw_support": 12,
+      "weight": 12.0,
+      "evidence": [
+        "W1515810707",
+        "W1887003266",
+        "W2001863909",
+        "W2006155468",
+        "W2006770647",
+        "W2033119634",
+        "W2038303793",
+        "W2122407370",
+        "W2312724354",
+        "W3044291841",
+        "W3214923421",
+        "W4242641294"
+      ]
+    },
+    {
+      "source": "W1978641147",
+      "target": "W3018979688",
+      "raw_support": 14,
+      "weight": 14.0,
+      "evidence": [
+        "W1515810707",
+        "W1976358832",
+        "W1979868088",
+        "W2033119634",
+        "W2065643263",
+        "W2066317965",
+        "W2134049139",
+        "W2134130132",
+        "W2173850709",
+        "W2312724354",
+        "W2324789628",
+        "W2489393468",
+        "W2892343516",
+        "W366717096"
+      ]
+    },
+    {
+      "source": "W2005206274",
+      "target": "W2019006480",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2061092664"
+      ]
+    },
+    {
+      "source": "W2005206274",
+      "target": "W2030874059",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2061092664",
+        "W2067386609"
+      ]
+    },
+    {
+      "source": "W2005206274",
+      "target": "W2083310192",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2061092664"
+      ]
+    },
+    {
+      "source": "W2005206274",
+      "target": "W2083566771",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2067386609"
+      ]
+    },
+    {
+      "source": "W2005206274",
+      "target": "W2647500623",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W117289285"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2036050124",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2050562235",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4285719527"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2076272996",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4285719527"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2079501173",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W1781458262",
+        "W2568476927"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2131764468",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W1504564440",
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2317359737",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4285719527"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2783048652",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W1781458262",
+        "W4233303140"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W2800597722",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W1504564440",
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2009611417",
+      "target": "W3046787538",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W178016035",
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2014806649",
+      "target": "W2036050124",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1864274370"
+      ]
+    },
+    {
+      "source": "W2014806649",
+      "target": "W2079501173",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2104427906",
+        "W4252590271"
+      ]
+    },
+    {
+      "source": "W2014806649",
+      "target": "W2131764468",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1513237367"
+      ]
+    },
+    {
+      "source": "W2014806649",
+      "target": "W2800597722",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W1513237367",
+        "W2104427906"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W2030874059",
+      "raw_support": 5,
+      "weight": 5.0,
+      "evidence": [
+        "W2034326212",
+        "W2061092664",
+        "W2074380036",
+        "W2622591457",
+        "W4241107592"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W2032826709",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2622591457"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W2083310192",
+      "raw_support": 13,
+      "weight": 13.0,
+      "evidence": [
+        "W2025661830",
+        "W2038600245",
+        "W2061092664",
+        "W2082475064",
+        "W2092702058",
+        "W2114887970",
+        "W2154077593",
+        "W2161778050",
+        "W2976134025",
+        "W3093374121",
+        "W334706443",
+        "W4241107592",
+        "W4246654457"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W2083566771",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2005206274"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W2647500623",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4241107592"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W2744735080",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2976134025"
+      ]
+    },
+    {
+      "source": "W2019006480",
+      "target": "W3046787538",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2005206274",
+        "W2083310192"
+      ]
+    },
+    {
+      "source": "W2030874059",
+      "target": "W2032826709",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2622591457"
+      ]
+    },
+    {
+      "source": "W2030874059",
+      "target": "W2083310192",
+      "raw_support": 4,
+      "weight": 4.0,
+      "evidence": [
+        "W2037058640",
+        "W2061092664",
+        "W2086617994",
+        "W4241107592"
+      ]
+    },
+    {
+      "source": "W2030874059",
+      "target": "W2083566771",
+      "raw_support": 3,
+      "weight": 3.0,
+      "evidence": [
+        "W2067386609",
+        "W2086617994",
+        "W2139113466"
+      ]
+    },
+    {
+      "source": "W2030874059",
+      "target": "W2647500623",
+      "raw_support": 3,
+      "weight": 3.0,
+      "evidence": [
+        "W1992514238",
+        "W2086617994",
+        "W4241107592"
+      ]
+    },
+    {
+      "source": "W2030874059",
+      "target": "W2744735080",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1992514238"
+      ]
+    },
+    {
+      "source": "W2030874059",
+      "target": "W2806770854",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2797504378"
+      ]
+    },
+    {
+      "source": "W2032826709",
+      "target": "W2081001058",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2091579301"
+      ]
+    },
+    {
+      "source": "W2036050124",
+      "target": "W2131764468",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2036050124",
+      "target": "W2800597722",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2014806649",
+        "W87429994"
+      ]
+    },
+    {
+      "source": "W2036050124",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2050562235",
+      "target": "W2076272996",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4285719527"
+      ]
+    },
+    {
+      "source": "W2050562235",
+      "target": "W2153660944",
+      "raw_support": 6,
+      "weight": 6.0,
+      "evidence": [
+        "W1564879206",
+        "W1577229075",
+        "W2017472428",
+        "W2051733957",
+        "W2145759567",
+        "W561920578"
+      ]
+    },
+    {
+      "source": "W2050562235",
+      "target": "W2317359737",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4285719527"
+      ]
+    },
+    {
+      "source": "W2050562235",
+      "target": "W2538824855",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2104768477"
+      ]
+    },
+    {
+      "source": "W2076272996",
+      "target": "W2160660535",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1545278396"
+      ]
+    },
+    {
+      "source": "W2076272996",
+      "target": "W2317359737",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W4285719527"
+      ]
+    },
+    {
+      "source": "W2079501173",
+      "target": "W2131764468",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2024179187"
+      ]
+    },
+    {
+      "source": "W2079501173",
+      "target": "W2783048652",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W1781458262",
+        "W1963596419"
+      ]
+    },
+    {
+      "source": "W2079501173",
+      "target": "W2800597722",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2104427906",
+        "W4253718661"
+      ]
+    },
+    {
+      "source": "W2083310192",
+      "target": "W2083566771",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2056495085",
+        "W2086617994"
+      ]
+    },
+    {
+      "source": "W2083310192",
+      "target": "W2647500623",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2086617994",
+        "W4241107592"
+      ]
+    },
+    {
+      "source": "W2083310192",
+      "target": "W2744735080",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2976134025"
+      ]
+    },
+    {
+      "source": "W2083566771",
+      "target": "W2593002250",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2647500623"
+      ]
+    },
+    {
+      "source": "W2083566771",
+      "target": "W2647500623",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2086617994",
+        "W2514214475"
+      ]
+    },
+    {
+      "source": "W2083566771",
+      "target": "W2744735080",
+      "raw_support": 5,
+      "weight": 5.0,
+      "evidence": [
+        "W2027320617",
+        "W2148535699",
+        "W2647500623",
+        "W3124872368",
+        "W4229896038"
+      ]
+    },
+    {
+      "source": "W2083566771",
+      "target": "W2783048652",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2027320617"
+      ]
+    },
+    {
+      "source": "W2083566771",
+      "target": "W3046787538",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2005206274",
+        "W2647500623"
+      ]
+    },
+    {
+      "source": "W2131764468",
+      "target": "W2800597722",
+      "raw_support": 4,
+      "weight": 4.0,
+      "evidence": [
+        "W1504564440",
+        "W1513237367",
+        "W2014806649",
+        "W991652364"
+      ]
+    },
+    {
+      "source": "W2131764468",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2014806649"
+      ]
+    },
+    {
+      "source": "W2141682775",
+      "target": "W2543519626",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W612651853"
+      ]
+    },
+    {
+      "source": "W2141682775",
+      "target": "W2783048652",
+      "raw_support": 6,
+      "weight": 6.0,
+      "evidence": [
+        "W1494785284",
+        "W1969418791",
+        "W2170538679",
+        "W2291288208",
+        "W2905316561",
+        "W612651853"
+      ]
+    },
+    {
+      "source": "W2141682775",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2291288208"
+      ]
+    },
+    {
+      "source": "W2317359737",
+      "target": "W2951320737",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2528921060"
+      ]
+    },
+    {
+      "source": "W2538824855",
+      "target": "W2800597722",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2039914944"
+      ]
+    },
+    {
+      "source": "W2538824855",
+      "target": "W2806770854",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2127211117",
+        "W2486368925"
+      ]
+    },
+    {
+      "source": "W2538824855",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2153660944"
+      ]
+    },
+    {
+      "source": "W2543519626",
+      "target": "W2783048652",
+      "raw_support": 3,
+      "weight": 3.0,
+      "evidence": [
+        "W1589454789",
+        "W2075587842",
+        "W612651853"
+      ]
+    },
+    {
+      "source": "W2543519626",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1589454789"
+      ]
+    },
+    {
+      "source": "W2593002250",
+      "target": "W2744735080",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2647500623"
+      ]
+    },
+    {
+      "source": "W2593002250",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2647500623"
+      ]
+    },
+    {
+      "source": "W2647500623",
+      "target": "W2744735080",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1992514238"
+      ]
+    },
+    {
+      "source": "W2729497829",
+      "target": "W3018979688",
+      "raw_support": 6,
+      "weight": 6.0,
+      "evidence": [
+        "W1515810707",
+        "W1974135600",
+        "W1978641147",
+        "W1985160856",
+        "W2033119634",
+        "W2312724354"
+      ]
+    },
+    {
+      "source": "W2729497829",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1978641147"
+      ]
+    },
+    {
+      "source": "W2744735080",
+      "target": "W2783048652",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2027320617"
+      ]
+    },
+    {
+      "source": "W2744735080",
+      "target": "W3039787196",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2083566771"
+      ]
+    },
+    {
+      "source": "W2744735080",
+      "target": "W3046787538",
+      "raw_support": 2,
+      "weight": 2.0,
+      "evidence": [
+        "W2083566771",
+        "W2647500623"
+      ]
+    },
+    {
+      "source": "W2783048652",
+      "target": "W2800597722",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2093215543"
+      ]
+    },
+    {
+      "source": "W2783048652",
+      "target": "W2806770854",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2135369082"
+      ]
+    },
+    {
+      "source": "W2783048652",
+      "target": "W3046787538",
+      "raw_support": 4,
+      "weight": 4.0,
+      "evidence": [
+        "W1589454789",
+        "W1889218672",
+        "W2141682775",
+        "W2291288208"
+      ]
+    },
+    {
+      "source": "W2800597722",
+      "target": "W2806770854",
+      "raw_support": 5,
+      "weight": 5.0,
+      "evidence": [
+        "W2167965466",
+        "W2341022915",
+        "W4230341080",
+        "W4231826647",
+        "W615256537"
+      ]
+    },
+    {
+      "source": "W2800597722",
+      "target": "W3046787538",
+      "raw_support": 5,
+      "weight": 5.0,
+      "evidence": [
+        "W2009611417",
+        "W2014806649",
+        "W2036050124",
+        "W2079501173",
+        "W2131764468"
+      ]
+    },
+    {
+      "source": "W2917390862",
+      "target": "W3039787196",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2111647798"
+      ]
+    },
+    {
+      "source": "W2951320737",
+      "target": "W3039787196",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2076272996"
+      ]
+    },
+    {
+      "source": "W2951320737",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2076272996"
+      ]
+    },
+    {
+      "source": "W2980277331",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W2783048652"
+      ]
+    },
+    {
+      "source": "W3018979688",
+      "target": "W3046787538",
+      "raw_support": 1,
+      "weight": 1.0,
+      "evidence": [
+        "W1978641147"
+      ]
+    },
+    {
+      "source": "W3039787196",
+      "target": "W3046787538",
+      "raw_support": 4,
+      "weight": 4.0,
+      "evidence": [
+        "W2019006480",
+        "W2076272996",
+        "W2083566771",
+        "W2317359737"
+      ]
+    }
+  ],
+  "preflight": {
+    "pair_operations": 193,
+    "max_pairs": 20000000
+  },
+  "isolates": [
+    "W1579325548",
+    "W1589454789",
+    "W178016035",
+    "W1889218672",
+    "W2161411308",
+    "W2291288208",
+    "W2611317624",
+    "W2763761408",
+    "W2913935104",
+    "W2914066619"
+  ],
+  "excluded_self_loops": [],
+  "evidence_semantics": "shared_reference_ids",
+  "display_filter": "none; full analytical universe preserved"
+}

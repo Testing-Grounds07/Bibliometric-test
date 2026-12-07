@@ -1,0 +1,111 @@
+{
+  "id": "20261021T200259808785-d9029277",
+  "stage": "audit_corpus",
+  "state": "completed",
+  "elapsed_seconds": 0.203,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\coupling_primary\\study\\eddington-networks-20261021-v2-coupling_primary\\jobs\\20261021T200259808785-d9029277",
+  "artifacts": [
+    "jobs/20261021T200259808785-d9029277/data-quality.json",
+    "jobs/20261021T200259808785-d9029277/progress.json"
+  ],
+  "result": {
+    "schema_version": "bnr.data-quality.v1",
+    "corpus_job": "20261021T200259481614-ab219c6f",
+    "raw_rows": 45,
+    "exact_ids": 45,
+    "eligible_sources": 45,
+    "reviewed_canonical_count": 45,
+    "reviewed_identity_groups": 0,
+    "reference_status": {
+      "observed_nonempty": 40,
+      "observed_empty": 5
+    },
+    "reference_bearing_sources": 40,
+    "cited_work_universe": 1587,
+    "external_cited_works": 1543,
+    "conflicting_identity_groups": 0,
+    "invalid_id_rows": 0,
+    "missingness_by_stratum": {
+      "year:2012": {
+        "observed_nonempty": 3
+      },
+      "type:None": {
+        "observed_nonempty": 40,
+        "observed_empty": 5
+      },
+      "observed_provider_field:unknown": {
+        "observed_nonempty": 40,
+        "observed_empty": 5
+      },
+      "year:2000": {
+        "observed_empty": 1
+      },
+      "year:2011": {
+        "observed_empty": 1,
+        "observed_nonempty": 2
+      },
+      "year:2009": {
+        "observed_empty": 1,
+        "observed_nonempty": 2
+      },
+      "year:2015": {
+        "observed_empty": 1,
+        "observed_nonempty": 1
+      },
+      "year:1999": {
+        "observed_nonempty": 2
+      },
+      "year:2014": {
+        "observed_nonempty": 2
+      },
+      "year:2007": {
+        "observed_nonempty": 2
+      },
+      "year:2006": {
+        "observed_nonempty": 1
+      },
+      "year:2004": {
+        "observed_nonempty": 1
+      },
+      "year:2013": {
+        "observed_nonempty": 3
+      },
+      "year:2010": {
+        "observed_nonempty": 3
+      },
+      "year:1992": {
+        "observed_empty": 1
+      },
+      "year:2016": {
+        "observed_nonempty": 2
+      },
+      "year:2017": {
+        "observed_nonempty": 3
+      },
+      "year:2020": {
+        "observed_nonempty": 6
+      },
+      "year:2018": {
+        "observed_nonempty": 4
+      },
+      "year:2019": {
+        "observed_nonempty": 3
+      }
+    },
+    "metadata_coverage": {
+      "abstract_missing": 45,
+      "author_missing_or_malformed": 45,
+      "institution_missing_or_malformed": 45,
+      "country_missing_or_malformed": 45
+    },
+    "field_strata_policy": "Observed primary_topic.field.id; unknown retained; pinned snapshot assignments, not inferred stable classifier truth",
+    "limitations": [
+      "Missing and empty reference lists do not establish a known zero bibliography",
+      "Exact-ID deduplication does not establish complete entity resolution",
+      "Substantive relevance and complete author/affiliation coverage remain not_assessed",
+      "Country graph uses work-specific institution country_code; authorship country lists are a separate metadata field"
+    ],
+    "snapshot_completeness": "not_assessed",
+    "completeness": "selected_files_only"
+  }
+}

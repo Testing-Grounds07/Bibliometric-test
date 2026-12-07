@@ -1,0 +1,85 @@
+{
+  "role": "methods",
+  "reviewer": "fresh independent methods reviewer agent /root/networks_final_methods; separate from study designer, numerical checker, and literature specialist",
+  "candidate_sha256": "54b7553915976d30e066e2418a6462e9de72e92ac8c15b437b39e44ff6ec0aaa",
+  "decision": "accept_with_limits",
+  "major_objections": [],
+  "minor_objections": [
+    {
+      "id": "M01",
+      "issue": "Network appraisal input_bindings uses the ambiguous basename protocol.json for child-study protocols.",
+      "disposition": "Resolved substantively by inspection: co_primary hash 0c979379ee21444a8c6a98ec96ca8a901e31ed1cffb16713c76fc6c7a6ce8c30 matches results/co_primary/protocol.json; coupling_primary hash 97b7b3f16f1819b3ad650720142f3a8cdb3d0216da1a9b3e0db675db1c7e8af1 matches results/coupling_primary/protocol.json. Scientific policies agree with current root protocol. A supplementary path clarification improves provenance without changing this frozen candidate."
+    },
+    {
+      "id": "M02",
+      "issue": "Content coverage counts describe abstract fields available, including fields later judged unreliable or nonabstract; these are not counts of adequate substantive abstracts.",
+      "disposition": "Keep the stated opening-screen scope and QC exceptions visible. N06 is acceptable as scoped appraisal coverage, not verified content coverage or complete title evidence for the one linked co-citation ID without metadata."
+    }
+  ],
+  "claim_assessment": {
+    "N01": "Supported within scope: primary graph/source count, 109 nodes, 334 edges and 20 isolates inspected; canonical 12 linked communities is consistent with the recorded partition and scoped 12-group appraisal. Four cited IDs lacking acquired metadata are retained. This is an observed exact-ID universe.",
+    "N02": "Supported within scope: independently recounted graph support histogram gives 328 support-two and six support-three links. Exact supporter-set ledger and sampled raw author/title records support the Nicotera/Faulkner-related wording; independent scholarly judgments are not established.",
+    "N03": "Supported within scope: primary graph has 45 nodes, 89 edges and 10 isolates; source/reference-bearing counts and recorded repeated-seed results agree. Seed agreement at fixed settings is not scientific or population robustness.",
+    "N04": "Acceptable provisional interpretation. Inspected both relevant coupling groups and member evidence, directly ranked focal edges: Corple four shared references, cosine 0.12309149097933272; Eddington tensions one shared reference, cosine 0.10660035817780521; Barbour five shared references, cosine 0.09422229518055113. All coupling node denominators equal full retained source reference-list sizes. Raw author metadata corroborates related-team continuity; conceptual influence is not ranked.",
+    "N05": "Supported as parent-computed descriptive sensitivity. The seven comparisons declare common identities, totals, common linked nodes and ARI. The focal-included comparison reports 89 commonly linked nodes with ARI 1 and 121 versus 109 eligible nodes. I did not independently reconstruct the sensitivity graphs or comparisons.",
+    "N06": "Supported as appraisal-scope claim: 12 co-citation plus six coupling linked groups are represented; membership coverage check found all 89 and 35 linked nodes represented exactly once and no isolates appraised as themes. One linked co-citation ID has no acquired metadata. Original fulltexts were not appraised in this follow-up. Sampled raw abstracts confirm the reported film-text mismatch, biography fragment, short sentence fragment and mixed Faulkner context."
+  },
+  "scope": {
+    "skill_packets_read": [
+      "SKILL.md",
+      "core/workflow.md",
+      "research/R1-core-methods.md",
+      "research/R2-reliability.md",
+      "research/R7-research-reasoning-and-governance.md"
+    ],
+    "actual_files_inspected": [
+      "candidate.json",
+      "protocol.json",
+      "incidence-policy.json",
+      "source-inputs.json",
+      "preflight.json",
+      "runtime.json",
+      "results/co_primary/spec.json",
+      "results/co_primary/graph.json",
+      "results/co_primary/analysis.json",
+      "results/co_primary/seed-stability.json",
+      "results/co_primary/protocol.json",
+      "results/coupling_primary/spec.json",
+      "results/coupling_primary/graph.json",
+      "results/coupling_primary/analysis.json",
+      "results/coupling_primary/protocol.json",
+      "comparisons.json",
+      "support-concentration.json",
+      "check-manifest.json",
+      "independent-check-result-v2.json",
+      "independent-check-v2-note.json",
+      "literature/interpretive-protocol.json",
+      "literature/community-appraisal.json",
+      "literature/abstract-qc.json",
+      "C:/Users/Austin/Documents/Codex/bibliometric-network-researcher/.runs/eddington-lineage-20261021/snapshot/works-reviewed.json"
+    ],
+    "inspection_detail": "Relative paths refer to the frozen eddington-networks-20261021 run. Candidate and all candidate-listed input SHA256 bindings checked with no mismatches. Raw source file SHA256 confirmed f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2. Primary graphs were examined for counts, support distributions, focal edge ranks, denominators, source boundaries and appraisal membership coverage. Appraisal inspected at all 18 group descriptor/coverage/alternative levels and in detail for co-citation group0 and coupling groups1/2. Raw titles/authors/abstract fields sampled for W1978641147, W3018979688, W2019006480, W2083310192, W2291288208, W2744735080, W2980277331, W3039787196, W2800597722. Hash validation of other listed inputs is not a claim of full scientific inspection of their content.",
+    "not_performed": [
+      "No source acquisition or original fulltext review",
+      "No new independent all-pairs graph reconstruction or quality-score calculation by this reviewer; inspected separately executed checker receipt",
+      "No reconstruction of seven sensitivity variants",
+      "No null-model, resolution or convergence experiment",
+      "No human domain-expert validation",
+      "No inspection of live imported map state or full snapshot source-file integrity",
+      "No consultation of another reviewer's report"
+    ]
+  },
+  "required_limits": [
+    "Exploratory description of the retained OpenAlex2026-10-14 ancestry inventory, not representative field coverage, causal influence, author intention, novelty, quality or inferential significance.",
+    "Distinguish the 44 predecessor works serving as co-citing source events from the 109 cited-work nodes; coupling uses 45 source-work nodes. Missing or empty indexed references are unknown bibliographic coverage, not known absence.",
+    "Retain full counting, co-citation occurrence/support thresholds of two and unscaled C/(f_r*f_u), and coupling cosine over all retained valid references before edge thresholds; retain isolates and external/unavailable cited IDs.",
+    "Report canonical seed11 by the predeclared rule, fixed modularity gamma1 and ten iterations; co-citation seed79 differs and has higher recorded quality. Five coupling seeds agreeing diagnoses optimizer variability only; convergence and global optimality remain unassessed.",
+    "Report sensitivity variants as parent-computed, with changed universes and aligned intersections explicit. They have not all received independent reconstruction. Resolution sensitivity and null-model tests are not_assessed.",
+    "Keep support concentration explicit: 328/334 links have only two co-citing source events, often related papers; edge density and modularity do not establish independent agreement or substantive schools.",
+    "Treat labels as provisional title/indexed-abstract-opening descriptors with boundary members and alternative explanations. Thin, contaminated, biographical, fragmentary and contents fields cannot support stronger semantic claims.",
+    "Keep exact raw identities and reversible syntax normalization; seven duplicate/edition candidates remain unmerged. Counts are record/ID counts until substantive identity adjudication.",
+    "Report normalized focal proximity alongside raw support and indexed bibliography size; Eddington tensions has only two indexed references. Shared project/team provenance limits corroboration.",
+    "Do not treat the 200-work broad coupling display as the 1562-node analysis universe; primary displays should retain full graphs. This reviewer did not verify live map rendering.",
+    "Agent methods acceptance is scoped and is not human expert approval or snapshot-wide source integrity certification."
+  ]
+}

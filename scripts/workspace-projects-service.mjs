@@ -15,7 +15,9 @@ import {OPENALEX_WORK_SELECT,fetchOpenAlexWorks} from './openalex-request.mjs';
 import {createPaginationAudit,acceptPaginationPage,finishPaginationAudit} from './openalex-pagination.mjs';
 import {retrievedSearchExport} from './retrieved-search-export.mjs';
 import {snapshotSourceDigests,hydrateSnapshotTransport,assertPlainSnapshot} from './snapshot-transport.mjs';
+import {createWorkspaceOriginPolicy} from './workspace-origin.mjs';
 
+const originAllowed=createWorkspaceOriginPolicy(process.env.WORKSPACE_PUBLIC_ORIGIN);
 const store = Neo4jStore.fromEnvironment();
 await store.init();
 const jobs = new Map(), metadataCache = new Map();
@@ -127,7 +129,7 @@ export async function workspaceRequest(request, response) {
   const url = new URL(request.url, 'http://localhost'), route = url.pathname;
   if (route === '/health') return send(200, {ready: true, storage: 'neo4j', openalex: !!process.env.OPENALEX_API_KEY});
   if(route===PUBLIC_COLLABORATION_PATH){if(request.method!=='GET')fail('Supplemental metadata is read-only.',405);if(url.searchParams.getAll('corpus').length!==1||[...url.searchParams.keys()].some(key=>key!=='corpus'))fail('Choose the exact public corpus.',400);const evidence=JSON.parse(await readFile(path.join(root,'public/conservative-atlas/source-evidence.json'),'utf8'));return send(200,await readPublicCollaborationMetadata(process.env.BIBLIOMAP_PUBLIC_COLLABORATION_METADATA,evidence,url.searchParams.get('corpus')));}
-  if (request.method === 'POST' && request.headers.origin && !['127.0.0.1', 'localhost', 'limited-display-lauren-bee.trycloudflare.com'].includes(new URL(request.headers.origin).hostname)) fail('Request origin is not allowed.', 403);
+  if (request.method === 'POST' && request.headers.origin && !originAllowed(request.headers.origin)) fail('Request origin is not allowed.', 403);
   if (request.method === 'GET' && route === '/projects') return send(200, {projects: await projectList()});
   if (request.method === 'POST' && route === '/projects') {
    const input = await body(request);

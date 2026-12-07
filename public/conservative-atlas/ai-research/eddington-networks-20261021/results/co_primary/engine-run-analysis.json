@@ -1,0 +1,19 @@
+{
+  "id": "20261021T200257284774-626e2204",
+  "stage": "run_analysis",
+  "state": "completed",
+  "elapsed_seconds": 0.312,
+  "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-networks-20261021\\results\\co_primary\\study\\eddington-networks-20261021-v2-co_primary\\jobs\\20261021T200257284774-626e2204",
+  "artifacts": [
+    "jobs/20261021T200257284774-626e2204/analysis-results.json",
+    "jobs/20261021T200257284774-626e2204/communities.parquet",
+    "jobs/20261021T200257284774-626e2204/node-metrics.parquet",
+    "jobs/20261021T200257284774-626e2204/progress.json"
+  ],
+  "result": {
+    "network_job": "20261021T200256812980-1c87c4d0",
+    "nodes": 109,
+    "runs": 5,
+    "scientific_assurance": "executed_on_this_study"
+  }
+}

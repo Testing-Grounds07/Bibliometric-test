@@ -1,0 +1,37 @@
+{
+  "retrieval_date": "2026-10-21",
+  "actor": "parent /root",
+  "scope": "Short transcriptions from previously inspected rendered source passages. These receipts are not archived predecessor PDF bytes or independent reinspection.",
+  "passages": [
+    {
+      "source": "Eddington et al.2020",
+      "doi": "10.1111/ncmr.12191",
+      "url": "https://par.nsf.gov/servlets/purl/10191784",
+      "page": 266,
+      "quote": "The present study builds from this use of CAD"
+    },
+    {
+      "source": "Eddington et al.2020",
+      "page": 267,
+      "quote": "we borrow from Parker’s (2000) definition"
+    },
+    {
+      "source": "Aakhus2007",
+      "doi": "10.1080/03637750701196383",
+      "url": "https://www.researchgate.net/publication/228417161_Communication_as_Design",
+      "page": 112,
+      "quote": "A crucial response to this interest is a design enterprise",
+      "inspected_pages": "112–115; references117",
+      "original_file_bytes": "not_archived"
+    },
+    {
+      "source": "Aakhus and Rumsey2010",
+      "doi": "10.1080/00909880903483581",
+      "url": "https://www.researchgate.net/publication/233344554_Crafting_Supportive_Communication_Online_A_Communication_Design_Analysis_of_Conflict_in_an_Online_Support_Group",
+      "page": 68,
+      "quote": "communication is collaboratively designed",
+      "inspected_pages": "68; references82",
+      "original_file_bytes": "not_archived"
+    }
+  ]
+}

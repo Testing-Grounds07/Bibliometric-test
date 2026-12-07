@@ -1,0 +1,252 @@
+{
+  "source": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\works-reviewed.json",
+  "source_sha256": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+  "protocol": "protocol.json",
+  "protocol_sha256": "048d97689bedaef457c3506c93ccbbe746ad3a78349a44dbc583e690d97a68ba",
+  "source_boundary_derivation": "44 distinct reviewed focal referenced_works; coupling adds focal",
+  "variants": [
+    {
+      "name": "co_primary",
+      "graph": "results/co_primary/graph.json",
+      "analysis": "results/co_primary/analysis.json",
+      "source_ids": [
+        "https://openalex.org/W1546088626",
+        "https://openalex.org/W1579325548",
+        "https://openalex.org/W1589454789",
+        "https://openalex.org/W178016035",
+        "https://openalex.org/W1889218672",
+        "https://openalex.org/W1978641147",
+        "https://openalex.org/W2005206274",
+        "https://openalex.org/W2009611417",
+        "https://openalex.org/W2014806649",
+        "https://openalex.org/W2019006480",
+        "https://openalex.org/W2030874059",
+        "https://openalex.org/W2032826709",
+        "https://openalex.org/W2036050124",
+        "https://openalex.org/W2050562235",
+        "https://openalex.org/W2076272996",
+        "https://openalex.org/W2079501173",
+        "https://openalex.org/W2081001058",
+        "https://openalex.org/W2083310192",
+        "https://openalex.org/W2083566771",
+        "https://openalex.org/W2131764468",
+        "https://openalex.org/W2141682775",
+        "https://openalex.org/W2153660944",
+        "https://openalex.org/W2160660535",
+        "https://openalex.org/W2161411308",
+        "https://openalex.org/W2291288208",
+        "https://openalex.org/W2317359737",
+        "https://openalex.org/W2538824855",
+        "https://openalex.org/W2543519626",
+        "https://openalex.org/W2593002250",
+        "https://openalex.org/W2611317624",
+        "https://openalex.org/W2647500623",
+        "https://openalex.org/W2729497829",
+        "https://openalex.org/W2744735080",
+        "https://openalex.org/W2763761408",
+        "https://openalex.org/W2783048652",
+        "https://openalex.org/W2800597722",
+        "https://openalex.org/W2806770854",
+        "https://openalex.org/W2913935104",
+        "https://openalex.org/W2914066619",
+        "https://openalex.org/W2917390862",
+        "https://openalex.org/W2951320737",
+        "https://openalex.org/W2980277331",
+        "https://openalex.org/W3018979688",
+        "https://openalex.org/W3039787196"
+      ],
+      "expected_spec": {
+        "method": "co_citation",
+        "counting": "full",
+        "normalization": "association_strength_unscaled",
+        "min_support": 2,
+        "min_occurrence": 2,
+        "min_weight": 0
+      },
+      "graph_id_encoding": "openalex_short",
+      "method": "co_citation",
+      "normalization": "association_strength_unscaled",
+      "min_occurrence": 2,
+      "min_support": 2,
+      "partitions": [
+        {
+          "membership_path": "runs.0.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.0.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.1.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.1.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.2.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.2.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.3.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.3.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.4.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.4.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coupling_primary",
+      "graph": "results/coupling_primary/graph.json",
+      "analysis": "results/coupling_primary/analysis.json",
+      "source_ids": [
+        "https://openalex.org/W1546088626",
+        "https://openalex.org/W1579325548",
+        "https://openalex.org/W1589454789",
+        "https://openalex.org/W178016035",
+        "https://openalex.org/W1889218672",
+        "https://openalex.org/W1978641147",
+        "https://openalex.org/W2005206274",
+        "https://openalex.org/W2009611417",
+        "https://openalex.org/W2014806649",
+        "https://openalex.org/W2019006480",
+        "https://openalex.org/W2030874059",
+        "https://openalex.org/W2032826709",
+        "https://openalex.org/W2036050124",
+        "https://openalex.org/W2050562235",
+        "https://openalex.org/W2076272996",
+        "https://openalex.org/W2079501173",
+        "https://openalex.org/W2081001058",
+        "https://openalex.org/W2083310192",
+        "https://openalex.org/W2083566771",
+        "https://openalex.org/W2131764468",
+        "https://openalex.org/W2141682775",
+        "https://openalex.org/W2153660944",
+        "https://openalex.org/W2160660535",
+        "https://openalex.org/W2161411308",
+        "https://openalex.org/W2291288208",
+        "https://openalex.org/W2317359737",
+        "https://openalex.org/W2538824855",
+        "https://openalex.org/W2543519626",
+        "https://openalex.org/W2593002250",
+        "https://openalex.org/W2611317624",
+        "https://openalex.org/W2647500623",
+        "https://openalex.org/W2729497829",
+        "https://openalex.org/W2744735080",
+        "https://openalex.org/W2763761408",
+        "https://openalex.org/W2783048652",
+        "https://openalex.org/W2800597722",
+        "https://openalex.org/W2806770854",
+        "https://openalex.org/W2913935104",
+        "https://openalex.org/W2914066619",
+        "https://openalex.org/W2917390862",
+        "https://openalex.org/W2951320737",
+        "https://openalex.org/W2980277331",
+        "https://openalex.org/W3018979688",
+        "https://openalex.org/W3039787196",
+        "https://openalex.org/W3046787538"
+      ],
+      "expected_spec": {
+        "method": "bibliographic_coupling",
+        "counting": "full",
+        "normalization": "cosine",
+        "min_support": 1,
+        "min_occurrence": 1,
+        "min_weight": 0
+      },
+      "graph_id_encoding": "openalex_short",
+      "method": "bibliographic_coupling",
+      "normalization": "cosine",
+      "min_occurrence": 1,
+      "min_support": 1,
+      "partitions": [
+        {
+          "membership_path": "runs.0.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.0.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.1.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.1.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.2.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.2.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.3.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.3.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        },
+        {
+          "membership_path": "runs.4.membership",
+          "resolution": 1,
+          "reported_qualities": [
+            {
+              "path": "runs.4.backend_quality",
+              "backend": "leidenalg.ModularityVertexPartition",
+              "factor": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

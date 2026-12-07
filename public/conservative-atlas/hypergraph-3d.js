@@ -32130,6 +32130,12 @@ void main() {
   function threeDPreviewSummary({ articles, totalArticles, combinations, totalCombinations, crossing }) {
     return "3D preview: " + articles + " / " + totalArticles + " articles in " + combinations + " / " + totalCombinations + " within-cluster combinations" + (crossing ? " \xB7 " + crossing + " cross-cluster groups stay in 2D" : "") + ". Analysis unchanged.";
   }
+  function empty3DExplanation(graph, { error: error2 = "", crossing = 0 } = {}) {
+    if (error2) return "The saved combinations could not be displayed: " + error2 + " Your analysis is unchanged.";
+    if (graph.canvasKind !== "coupling" && graph.order === 2 && !graph.hyperedges?.some((group) => group.members.length >= 3)) return "This map uses pairwise connections. 3D shows each cluster on a base sheet; there are no saved larger groups to explode. Use Adjust analysis to create a separate higher-order or whole-group version.";
+    if (crossing) return "The saved larger groups cross cluster boundaries, so they stay intact in the 2D view. No partial groups are invented for these cluster stacks. Clear a display filter to check the full saved map.";
+    return "No complete within-cluster groups with three or more members match this selection. Articles remain on their cluster\u2019s base sheet. Clear a display filter or inspect another cluster; no partial groups are invented.";
+  }
 
   // node_modules/ngraph.leiden/dist/ngraph-leiden.es.js
   var V = { exports: {} };
@@ -32334,6 +32340,11 @@ void main() {
   var current;
   function mount(options) {
     const { container, graph, nodes, color, inspect, inspectNode, openLayers, sourceArticles, bundles, focus } = options;
+    const coupling = graph.canvasKind === "coupling" || graph.studyDisplay?.hypergraphKind === "coupling";
+    const clusterName = (id) => {
+      const label = options.clusterLabel?.(id) || "Cluster " + id;
+      return window.ATLAS_HIGHLIGHTS?.cluster(graph, id) && !label.startsWith("\u2605 ") ? "\u2605 " + label : label;
+    };
     const host = make("section", "", "hypergraph-three");
     host.setAttribute("aria-label", "Interactive 3D hypergraph");
     container.append(host);
@@ -32426,7 +32437,7 @@ void main() {
     root.rotation.x = -Math.PI / 2;
     scene.add(root);
     const raycaster = new Raycaster(), pointer = new Vector2(), byId = new Map(nodes.map((node) => [node.id, node]));
-    let selectedGroups = [], stacks = [], decks = [], placements = /* @__PURE__ */ new Map(), buildingDeck = null, activeCluster = "", hoveredCluster = "", wheelRemainder = 0, total = 0, oversized = 0, crossing = 0, tracked = "", hovered = "", active = 0, expanded = true, blend = 0, frame = 0, destroyed = false, pickables = [], markers = [], strokes = [], planes = [], guides = [], compact = [], captions = [], connectors = [], leadersDirty = true, lastTime = 0, down, cameraTarget = null;
+    let selectedGroups = [], stacks = [], decks = [], placements = /* @__PURE__ */ new Map(), buildingDeck = null, activeCluster = "", hoveredCluster = "", wheelRemainder = 0, total = 0, oversized = 0, crossing = 0, buildError = "", tracked = "", hovered = "", active = 0, expanded = true, blend = 0, frame = 0, destroyed = false, pickables = [], markers = [], strokes = [], planes = [], guides = [], compact = [], captions = [], connectors = [], leadersDirty = true, lastTime = 0, down, cameraTarget = null;
     const cursors = {}, stackRoot = () => buildingDeck.root, deckOf = (position) => placements.get(position)?.deck, localFocus = (position) => {
       const deck = deckOf(position);
       return deck ? selectedGroups.indexOf(deck.groups[deck.cursor]) : -1;
@@ -32438,14 +32449,14 @@ void main() {
       return resource;
     };
     const palette = { ink: new Color(), muted: new Color(), surface: new Color(), border: new Color() };
-    const ink = () => palette.ink, muted = () => palette.muted, surface = () => palette.surface, border = () => palette.border;
+    const ink = () => palette.ink, muted = () => palette.muted, surface = () => palette.surface, border = () => palette.border, gold = new Color("#b57900");
     const theme = () => {
       const style = getComputedStyle(document.body);
       for (const [name, token, fallback] of [["ink", "--ink", "#202020"], ["muted", "--muted", "#777777"], ["surface", "--surface", "#ffffff"], ["border", "--line", "#e2e2e2"]]) palette[name].set(style.getPropertyValue(token).trim() || fallback);
       scene.background = new Color(style.getPropertyValue("--raised").trim() || "#f4f4f4");
       for (const plane of planes) plane.sheet.material.color.copy(surface());
       for (const marker of markers) {
-        marker.outline.material.color.copy(ink());
+        marker.outline.material.color.copy(marker.important ? gold : ink());
         if (!marker.included) marker.object.material.color.copy(surface());
       }
       for (const caption2 of captions) caption2.paint();
@@ -32467,7 +32478,7 @@ void main() {
       captions = [];
     }
     function mesh(id, base, layer, position, included = true) {
-      const node = byId.get(id), material = own(new MeshBasicMaterial({ color: included ? color(node) : surface(), side: DoubleSide, transparent: true })), object = new Mesh(disc, material), outline = new Mesh(ring, own(new MeshBasicMaterial({ color: ink(), side: DoubleSide, transparent: true }))), radius = included ? Math.max(6, Math.min(9, 4 + Math.sqrt(node.citations || node.referenceCount || 1) * 0.55)) : 4.5;
+      const node = byId.get(id), important = !!window.ATLAS_HIGHLIGHTS?.important(graph, node), material = own(new MeshBasicMaterial({ color: included ? color(node) : surface(), side: DoubleSide, transparent: true })), object = new Mesh(disc, material), outline = new Mesh(ring, own(new MeshBasicMaterial({ color: important ? gold : ink(), side: DoubleSide, transparent: true }))), radius = included ? Math.max(6, Math.min(9, 4 + Math.sqrt(node.citations || node.referenceCount || 1) * 0.55)) : 4.5;
       outline.position.z = 0.08;
       object.add(outline);
       object.scale.setScalar(radius);
@@ -32476,7 +32487,7 @@ void main() {
       object.position.copy(base);
       stackRoot().add(object);
       pickables.push(object);
-      markers.push({ object, outline, base, layer, position, id, radius, included, deck: buildingDeck });
+      markers.push({ object, outline, base, layer, position, id, radius, included, important, deck: buildingDeck });
       return object;
     }
     function line(points, shade, opacity, dashed = false) {
@@ -32544,6 +32555,11 @@ void main() {
         rail.querySelector(`[data-article-row="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
       };
       item.append(button);
+      const highlight = make("span", "", "three-article-important");
+      highlight.dataset.highlightArticle = id;
+      window.ATLAS_HIGHLIGHTS?.mountArticle(highlight, graph, id, { label: node?.label || node?.title || id });
+      item.append(highlight);
+      window.ATLAS_HIGHLIGHTS?.decorateRow?.(item, graph, node || id);
       const path = svgNode("path", { "data-article-connector": id, fill: "none", stroke: "var(--ink)", "stroke-dasharray": "2 5" }), marker = svgNode("circle", { r: 3, fill: "var(--surface)", stroke: "var(--ink)" }), label = svgNode("text", { fill: "var(--ink)", "font-size": 10 });
       label.textContent = articleNumbers.get(id);
       connectors.push({ id, row: button, path, marker, label });
@@ -32555,9 +32571,14 @@ void main() {
       connectors = [];
       leadersDirty = true;
       const deck = decks.find((item) => item.cluster === activeCluster), group = selectedGroups[active];
-      rail.append(make("p", deck ? "Cluster " + deck.cluster + " \xB7 " + deck.nodes.length + " articles" : "Cluster stacks", "three-rail-support"));
+      rail.append(make("p", deck ? clusterName(deck.cluster) + " \xB7 " + deck.nodes.length + " articles" : "Cluster stacks", "three-rail-support"));
+      if (deck) {
+        const highlight = make("div", "", "three-cluster-important");
+        window.ATLAS_HIGHLIGHTS?.mountCluster(highlight, graph, deck.cluster);
+        rail.append(highlight);
+      }
       if (!group) {
-        rail.append(make("h3", "No complete combinations"), make("p", "No complete within-cluster groups with 3+ members match this selection. Articles remain on this cluster\u2019s base sheet; no partial combinations are invented."));
+        rail.append(make("h3", buildError ? "Combinations unavailable" : "No exploded layers in this selection"), make("p", empty3DExplanation(graph, { error: buildError, crossing })));
         rail.append(actions);
         return;
       }
@@ -32572,7 +32593,7 @@ void main() {
       navigation.append(previous, next);
       heading.append(make("h3", "Combination " + (deck.cursor + 1)), navigation);
       rail.append(heading);
-      rail.append(make("p", graph.canvasKind === "coupling" ? group.members.length + " source articles \xB7 one shared reference" : group.members.length + " exact references \xB7 " + (group.articles?.length || 0) + " jointly citing source articles", "three-rail-support"));
+      rail.append(make("p", coupling ? group.members.length + " source articles \xB7 one shared reference" : group.members.length + " exact references \xB7 " + (group.articles?.length || 0) + " jointly citing source articles", "three-rail-support"));
       const articles = railArticles(group, tracked), list = make("ol", "", "three-article-list");
       for (const id of articles.members) list.append(articleRow(id));
       rail.append(list);
@@ -32583,12 +32604,12 @@ void main() {
         context.append(contextList);
         rail.append(context);
       }
-      const evidence = make("details", "", "three-rail-evidence"), summary = make("summary", graph.canvasKind === "coupling" ? "View shared reference" : "View " + (group.articles?.length || 0) + " supporting articles");
+      const evidence = make("details", "", "three-rail-evidence"), summary = make("summary", coupling ? "View shared reference" : "View " + (group.articles?.length || 0) + " supporting articles");
       evidence.append(summary);
       evidence.addEventListener("toggle", () => {
         if (evidence.open && !evidence.dataset.loaded) {
           evidence.dataset.loaded = "true";
-          if (graph.canvasKind === "coupling") {
+          if (coupling) {
             const reference = String(group.reference || "");
             if (/^https?:\/\//i.test(reference)) {
               const link = make("a", reference);
@@ -32648,7 +32669,7 @@ void main() {
         context.fillStyle = ink().getStyle();
         context.font = "500 " + (heading ? 64 : 48) + "px Inter, Segoe UI, sans-serif";
         context.textBaseline = "middle";
-        context.fillText(heading || layerCaption(group, number, graph.canvasKind === "coupling"), 0, 40, canvas.width - 12);
+        context.fillText((typeof heading === "function" ? heading() : heading) || layerCaption(group, number, coupling), 0, 40, canvas.width - 12);
         texture.needsUpdate = true;
       };
       paint();
@@ -32677,8 +32698,30 @@ void main() {
       const group = selectedGroups[active];
       details.disabled = layers.disabled = !group;
       articleDetails.disabled = !tracked;
-      selection.textContent = "Cluster " + activeCluster + " \xB7 " + (group ? "Combination " + (placements.get(active).position + 1) + " \xB7 " + group.members.length + " members" : "No complete combinations");
+      selection.textContent = clusterName(activeCluster) + " \xB7 " + (group ? "Combination " + (placements.get(active).position + 1) + " \xB7 " + group.members.length + " members" : "No complete combinations");
       renderRail();
+    }
+    function refreshHighlights() {
+      if (destroyed || window.atlasSharedCanvas?.graph() !== graph) return;
+      for (const marker of markers) {
+        marker.important = !!window.ATLAS_HIGHLIGHTS?.important(graph, byId.get(marker.id));
+        marker.outline.material.color.copy(marker.important ? gold : ink());
+      }
+      const scroll = rail.scrollTop, evidenceOpen = rail.querySelector?.(".three-rail-evidence")?.open, focused = document.activeElement, article = rail.contains(focused) ? focused.closest("[data-highlight-article]")?.dataset.highlightArticle : null, clusterFocus = rail.contains(focused) && !!focused.closest(".three-cluster-important");
+      for (const entry of captions) if (entry.heading) entry.paint();
+      for (const option of clusterSelect.options) {
+        const deck = decks.find((item) => item.cluster === option.value);
+        if (deck) option.text = clusterName(deck.cluster) + " \xB7 " + deck.groups.length + " layers";
+      }
+      updateSelection();
+      if (evidenceOpen) {
+        const evidence = rail.querySelector?.(".three-rail-evidence");
+        if (evidence) evidence.open = true;
+      }
+      rail.scrollTop = scroll;
+      if (article) rail.querySelector(`[data-highlight-article="${CSS.escape(article)}"] button`)?.focus({ preventScroll: true });
+      else if (clusterFocus) rail.querySelector(".three-cluster-important button")?.focus({ preventScroll: true });
+      leadersDirty = true;
     }
     function rebuild() {
       const focused = selectedGroups[active];
@@ -32700,12 +32743,12 @@ void main() {
         activeCluster = focusedPlacement.deck.cluster;
         focusedPlacement.deck.cursor = focusedPlacement.position;
       }
-      clusterSelect.replaceChildren(...decks.map((deck) => new Option("Cluster " + deck.cluster + " \xB7 " + deck.groups.length + " layers", deck.cluster)));
+      clusterSelect.replaceChildren(...decks.map((deck) => new Option(clusterName(deck.cluster) + " \xB7 " + deck.groups.length + " layers", deck.cluster)));
       syncSelectors();
       for (const deck of decks) {
         buildingDeck = deck;
         const points = clusterLayerCoordinates(deck), ids2 = Object.keys(points), vector = (id) => new Vector3(points[id].x, points[id].y, points[id].z), shape = clusterLayerShape(Object.values(points)), sheetGeometry = own(new ShapeGeometry(shape, 10)), shadowGeometry = own(new PlaneGeometry(deck.width + 70, deck.height + 70)), shadowTexture = sheetShadow(shape, deck.width + 70, deck.height + 70);
-        caption(null, -1, "Cluster " + deck.cluster);
+        caption(null, -1, () => clusterName(deck.cluster));
         if (!deck.groups.length) {
           const sheet = new Mesh(sheetGeometry, own(new MeshBasicMaterial({ color: surface(), transparent: true, opacity: 0.6, side: DoubleSide, depthWrite: false })));
           sheet.userData = { cluster: deck.cluster };
@@ -32764,6 +32807,9 @@ void main() {
       const used = new Set(selectedGroups.flatMap((group) => group.members));
       preview.textContent = threeDPreviewSummary({ articles: used.size, totalArticles: nodes.length, combinations: selectedGroups.length, totalCombinations: total, crossing });
       status.textContent = decks.length + " cluster stacks \xB7 2D map layout retained \xB7 " + selectedGroups.length + " / " + total + " complete combinations \xB7 " + used.size + " / " + nodes.length + " articles in shown combinations." + (crossing ? " " + crossing + " cross-cluster groups not split into stacks." : "") + " Preview: " + limit.value + " layers / cluster; limits 256 sheets, 12,000 occurrences overall, 240 members / group." + (oversized ? " " + oversized + " oversized groups omitted." : "") + " Analysis unchanged.";
+      explode.disabled = !selectedGroups.length;
+      explode.title = selectedGroups.length ? "Separate or collapse the saved complete groups." : empty3DExplanation(graph, { error: buildError, crossing });
+      if (buildError) status.textContent = empty3DExplanation(graph, { error: buildError, crossing });
       updateSelection();
       resize();
     }
@@ -32824,7 +32870,7 @@ void main() {
           object.visible = blend > 0.01;
         }
         outline.material.opacity = object.material.opacity;
-        outline.scale.setScalar(emphasis === id ? 1.12 : 1);
+        outline.scale.setScalar(marker.important ? 1.2 : emphasis === id ? 1.12 : 1);
         object.scale.setScalar((emphasis === id ? 10 : radius) * markerScale);
       }
       for (const object of compact) {
@@ -32923,7 +32969,7 @@ void main() {
       hoveredCluster = cluster;
       const deck = decks.find((item) => item.cluster === cluster);
       hoverHint.hidden = !deck?.groups.length || !expanded;
-      hoverHint.textContent = deck ? "Cluster " + cluster + " \xB7 wheel to explore " + deck.groups.length + " layers" : "";
+      hoverHint.textContent = deck ? clusterName(cluster) + " \xB7 wheel to explore " + deck.groups.length + " layers" : "";
       sceneHost.dataset.hoveredCluster = cluster;
       return deck;
     };
@@ -32996,13 +33042,14 @@ void main() {
     const themeObserver = new MutationObserver(theme);
     themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     try {
-      const edges = graph.hyperedges || (graph.canvasKind === "coupling" ? couplingHyperedges(graph) : buildHyperedges(graph, bundles || []));
+      const edges = graph.hyperedges || (coupling ? couplingHyperedges(graph) : buildHyperedges(graph, bundles || []));
       const result = clusterStacks(edges, nodes, focus, graph.nodes);
       stacks = result.stacks;
       crossing = result.crossing;
       total = stacks.reduce((sum, stack) => sum + stack.total, 0);
       oversized = stacks.reduce((sum, stack) => sum + stack.oversized, 0);
     } catch (error2) {
+      buildError = error2.message;
       status.textContent = error2.message;
     }
     const ids = [...new Set(stacks.flatMap((stack) => stack.nodes.map((node) => node.id)))].sort((left, right) => (byId.get(left)?.label || left).localeCompare(byId.get(right)?.label || right));
@@ -33011,7 +33058,14 @@ void main() {
     rebuild();
     resetCamera();
     frame = requestAnimationFrame(tick);
-    return { host, captureCamera() {
+    return { host, refreshHighlights, refreshLabels() {
+      for (const entry of captions) if (entry.heading) entry.paint();
+      for (const option of clusterSelect.options) {
+        const deck = decks.find((item) => item.cluster === option.value);
+        if (deck) option.text = clusterName(deck.cluster) + " \xB7 " + deck.groups.length + " layers";
+      }
+      updateSelection();
+    }, captureCamera() {
       return { layoutVersion: "map-xy-v1", position: camera.position.toArray(), target: controls.target.toArray(), zoom: camera.zoom, expanded, tracked, matching: matching.checked, limit: +limit.value, active, activeCluster, cursors: { ...cursors } };
     }, restoreCamera(saved) {
       if (!saved || ![saved.position, saved.target].every((value) => Array.isArray(value) && value.length === 3 && value.every((coordinate) => Number.isFinite(coordinate) && Math.abs(coordinate) <= 1e6))) return;
@@ -33063,6 +33117,12 @@ void main() {
         window.BIBLIOMAP.pendingCamera = null;
       }
     },
+    refreshLabels() {
+      current?.view.refreshLabels?.();
+    },
+    refreshHighlights() {
+      current?.view.refreshHighlights?.();
+    },
     captureCamera() {
       return current?.view.captureCamera() || null;
     },
@@ -33082,3 +33142,4 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
+//# sourceMappingURL=hypergraph-3d.js.map

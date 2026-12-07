@@ -76,6 +76,7 @@ async function run(kind) {
   job = kind === 'sources' ? window.ATLAS_COMMUNITIES.startReliability(evidence, articleIds, 10, progress, {mode: 'sources', seedOffset: 2000}) : window.ATLAS_COMMUNITIES.startSettings(evidence, articleIds, kind, progress);
   const result = await job.promise;
   if (ticket !== generation || selected !== graph) return;
+  if(result?._studyContinuation){record.status='Completed and saved: '+result._studyContinuation.title+'. Inspect the saved output; the original grouping is unchanged.';return;}
   if (kind === 'sources') { record.source = result; graph.sourceReliability = result; }
   else if (kind === 'sensitivity') { record.sensitivity = result; graph.evidenceSensitivity = result; }
   else { record.report = result; graph.settingsSearch = result; }
@@ -126,7 +127,7 @@ function draw() {
  const controls = element('div'); controls.className = 'reliability-controls';
  panel.append(element('p', 'Compare settings; apply a result to update the map.'));
  const readOnly=window.BIBLIOMAP?.active&&window.BIBLIOMAP.canCompute===false;
- action(controls, report ? 'Rerun Auto settings' : 'Find stable settings', () => run('auto'), record.running || !graph.links.length || readOnly).id = 'validationSettings';
+ action(controls, graph.studyDisplay?'Compare detail levels':report ? 'Rerun Auto settings' : 'Find stable settings', () => run('auto'), record.running || !graph.links.length || readOnly).id = 'validationSettings';
  if(settingsAlgorithm(graph)==='hypergraph')action(controls,'Compare experimental objectives',()=>run('objectives'),record.running||!graph.links.length||readOnly);
  action(controls, 'Check evidence sensitivity', () => run('sensitivity'), record.running || !graph.links.length || readOnly);
  if (isCouplingGraph(graph)) action(controls, 'Check source sampling · 10', () => run('sources'), record.running || !graph.links.length || readOnly);

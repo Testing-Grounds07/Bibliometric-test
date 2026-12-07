@@ -1,0 +1,424 @@
+{
+  "candidate_sha256": "54b7553915976d30e066e2418a6462e9de72e92ac8c15b437b39e44ff6ec0aaa",
+  "status": "passed",
+  "hashes_passed": 72,
+  "checker_rerun_variants": [
+    {
+      "name": "co_primary",
+      "status": "passed",
+      "graph_sha256": "039327f75d02cd191b9fb013b4140d6eb85ce8d2428ffee612802bd5a99927a3",
+      "nodes": 109,
+      "edges": 334,
+      "isolates": 20,
+      "all_potential_pairs_tested": 5886,
+      "method": "co_citation",
+      "source_count": 44,
+      "normalization": "association_strength_unscaled",
+      "analysis_sha256": "f2f19ed6358e1101b29977310deee26e97702d84cc62ba91fc39cab87bc74baf",
+      "weighted_modularity_checks": [
+        {
+          "membership_path": "runs.0.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.1.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.2.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.3.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.4.membership",
+          "independent_normalized_Q": 0.7025349622278803,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.7025349622278803,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        }
+      ]
+    },
+    {
+      "name": "coupling_primary",
+      "status": "passed",
+      "graph_sha256": "70f6568d69de29aa8218ad16922cd104d3f4e7ec9e1025e7d520e02a456507f6",
+      "nodes": 45,
+      "edges": 89,
+      "isolates": 10,
+      "all_potential_pairs_tested": 990,
+      "method": "bibliographic_coupling",
+      "source_count": 45,
+      "normalization": "cosine",
+      "analysis_sha256": "51d2f242ad0cd7f1ad3f6d7a488e775263342bac11adbcc8bdb428187b4853a2",
+      "weighted_modularity_checks": [
+        {
+          "membership_path": "runs.0.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.1.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.2.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.3.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.4.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        }
+      ]
+    }
+  ],
+  "checker_fixture": {
+    "status": "passed",
+    "coupling_potential_pairs": 10,
+    "cocitation_potential_pairs": 3,
+    "analytic_modularity": 0.5,
+    "scope": "R1 set and normalization fixture; explicit self and duplicate exclusion; isolate-aware modularity fixture"
+  },
+  "comparisons": [
+    {
+      "base": "co_primary",
+      "other": "co_focal_included",
+      "status": "passed",
+      "common": 109,
+      "linked": 89
+    },
+    {
+      "base": "co_primary",
+      "other": "co_support1",
+      "status": "passed",
+      "common": 109,
+      "linked": 89
+    },
+    {
+      "base": "co_primary",
+      "other": "co_cosine",
+      "status": "passed",
+      "common": 109,
+      "linked": 89
+    },
+    {
+      "base": "co_primary",
+      "other": "co_broad",
+      "status": "passed",
+      "common": 109,
+      "linked": 89
+    },
+    {
+      "base": "coupling_primary",
+      "other": "coupling_support2",
+      "status": "passed",
+      "common": 45,
+      "linked": 26
+    },
+    {
+      "base": "coupling_primary",
+      "other": "coupling_raw",
+      "status": "passed",
+      "common": 45,
+      "linked": 35
+    },
+    {
+      "base": "coupling_primary",
+      "other": "coupling_broad",
+      "status": "passed",
+      "common": 45,
+      "linked": 35
+    }
+  ],
+  "seed_stability": [
+    {
+      "variant": "co_primary",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 0.8386303635349676,
+      "quality_range": [
+        0.6997048675443461,
+        0.7025349622278803
+      ]
+    },
+    {
+      "variant": "coupling_primary",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 1.0,
+      "quality_range": [
+        0.6052990220067639,
+        0.6052990220067639
+      ]
+    },
+    {
+      "variant": "co_focal_included",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 0.8733869183688519,
+      "quality_range": [
+        0.7229176158197219,
+        0.7241665417427487
+      ]
+    },
+    {
+      "variant": "co_support1",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 1.0,
+      "quality_range": [
+        0.6486298840869418,
+        0.6486298840869418
+      ]
+    },
+    {
+      "variant": "co_cosine",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 0.866515168730826,
+      "quality_range": [
+        0.6888343043339051,
+        0.6905444421846682
+      ]
+    },
+    {
+      "variant": "coupling_support2",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 0.6571632216678546,
+      "quality_range": [
+        0.6377232137061729,
+        0.638794055779065
+      ]
+    },
+    {
+      "variant": "coupling_raw",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 1.0,
+      "quality_range": [
+        0.5732502885983516,
+        0.5732502885983516
+      ]
+    },
+    {
+      "variant": "co_broad",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 0.7369768998414885,
+      "quality_range": [
+        0.5209519330158195,
+        0.5211944803774279
+      ]
+    },
+    {
+      "variant": "coupling_broad",
+      "status": "passed",
+      "seed_pairs": 10,
+      "min_ari_linked": 0.8632528830862388,
+      "quality_range": [
+        0.44111314074451735,
+        0.4422364163388604
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "variant": "co_primary",
+      "sources": 44,
+      "reference_bearing": 39,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "coupling_primary",
+      "sources": 45,
+      "reference_bearing": 40,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "co_focal_included",
+      "sources": 45,
+      "reference_bearing": 40,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "co_support1",
+      "sources": 44,
+      "reference_bearing": 39,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "co_cosine",
+      "sources": 44,
+      "reference_bearing": 39,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "coupling_support2",
+      "sources": 45,
+      "reference_bearing": 40,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "coupling_raw",
+      "sources": 45,
+      "reference_bearing": 40,
+      "empty_observed_lists": 5
+    },
+    {
+      "variant": "co_broad",
+      "sources": 1561,
+      "reference_bearing": 1007,
+      "empty_observed_lists": 554
+    },
+    {
+      "variant": "coupling_broad",
+      "sources": 1562,
+      "reference_bearing": 1008,
+      "empty_observed_lists": 554
+    }
+  ],
+  "focal_top3": [
+    {
+      "id": "W3039787196",
+      "support": 4,
+      "weight": 0.12309149097933272,
+      "title": "What You Need to Succeed: Examining Culture and Capital in Biomedical Engineering Undergraduate Education",
+      "reference_denominator": 24
+    },
+    {
+      "id": "W2980277331",
+      "support": 1,
+      "weight": 0.10660035817780521,
+      "title": "Tensions in Applying a Design-Thinking Approach to Address Barriers to Increasing Diversity and Inclusion in a Large, Legacy Engineering Program",
+      "reference_denominator": 2
+    },
+    {
+      "id": "W2800597722",
+      "support": 5,
+      "weight": 0.09422229518055113,
+      "title": "Organizational Communication Design Logics: A Theory of Communicative Intervention and Collective Communication Design",
+      "reference_denominator": 64
+    }
+  ],
+  "highest_focal_raw_overlap": 5,
+  "support_histogram": {
+    "2": 328,
+    "3": 6
+  },
+  "appraisal_coverage_structural_only": [
+    {
+      "network": "co_primary",
+      "communities": 12,
+      "appraised_linked_members": 89
+    },
+    {
+      "network": "coupling_primary",
+      "communities": 6,
+      "appraised_linked_members": 35
+    }
+  ],
+  "runtime_script_hash": "passed"
+}

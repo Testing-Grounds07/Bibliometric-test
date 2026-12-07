@@ -1,0 +1,1267 @@
+{
+  "label": "one_generation",
+  "inventory_nodes": 45,
+  "inventory_edges": 75,
+  "focal_reachable_nodes": 45,
+  "focal_reachable_edges": 75,
+  "outside_focal_reachable": [],
+  "scc_count": 45,
+  "cyclic_components": [],
+  "focal_component": 44,
+  "focal_component_members": [
+    "https://openalex.org/W3046787538"
+  ],
+  "condensation_edges": 75,
+  "observed_sources": 27,
+  "source_to_focal_path_count": 65,
+  "global_path": {
+    "components": [
+      24,
+      20,
+      34,
+      41,
+      44
+    ],
+    "score": 13,
+    "tied_optimal_paths": 1
+  },
+  "key_routes": [
+    {
+      "components": [
+        24,
+        20,
+        34,
+        41,
+        44
+      ],
+      "score": 13,
+      "seed_edges": [
+        [
+          34,
+          41
+        ],
+        [
+          41,
+          44
+        ]
+      ]
+    },
+    {
+      "components": [
+        6,
+        18,
+        43,
+        44
+      ],
+      "score": 11,
+      "seed_edges": [
+        [
+          43,
+          44
+        ]
+      ]
+    },
+    {
+      "components": [
+        3,
+        7,
+        35,
+        44
+      ],
+      "score": 10,
+      "seed_edges": [
+        [
+          35,
+          44
+        ]
+      ]
+    },
+    {
+      "components": [
+        24,
+        20,
+        34,
+        44
+      ],
+      "score": 9,
+      "seed_edges": [
+        [
+          34,
+          44
+        ]
+      ]
+    }
+  ],
+  "seed_policy": {
+    "top_edge_ranks": 5,
+    "include_cutoff_ties": true,
+    "eligible_seeds": 5,
+    "executed_seeds": 5,
+    "report_limit": 50,
+    "omitted_seeds": 0
+  },
+  "components": {
+    "0": [
+      "https://openalex.org/W1546088626"
+    ],
+    "1": [
+      "https://openalex.org/W1579325548"
+    ],
+    "2": [
+      "https://openalex.org/W1589454789"
+    ],
+    "3": [
+      "https://openalex.org/W178016035"
+    ],
+    "4": [
+      "https://openalex.org/W1889218672"
+    ],
+    "5": [
+      "https://openalex.org/W1978641147"
+    ],
+    "6": [
+      "https://openalex.org/W2005206274"
+    ],
+    "7": [
+      "https://openalex.org/W2009611417"
+    ],
+    "8": [
+      "https://openalex.org/W2014806649"
+    ],
+    "9": [
+      "https://openalex.org/W2019006480"
+    ],
+    "10": [
+      "https://openalex.org/W2030874059"
+    ],
+    "11": [
+      "https://openalex.org/W2032826709"
+    ],
+    "12": [
+      "https://openalex.org/W2036050124"
+    ],
+    "13": [
+      "https://openalex.org/W2050562235"
+    ],
+    "14": [
+      "https://openalex.org/W2076272996"
+    ],
+    "15": [
+      "https://openalex.org/W2079501173"
+    ],
+    "16": [
+      "https://openalex.org/W2081001058"
+    ],
+    "17": [
+      "https://openalex.org/W2083310192"
+    ],
+    "18": [
+      "https://openalex.org/W2083566771"
+    ],
+    "19": [
+      "https://openalex.org/W2131764468"
+    ],
+    "20": [
+      "https://openalex.org/W2141682775"
+    ],
+    "21": [
+      "https://openalex.org/W2153660944"
+    ],
+    "22": [
+      "https://openalex.org/W2160660535"
+    ],
+    "23": [
+      "https://openalex.org/W2161411308"
+    ],
+    "24": [
+      "https://openalex.org/W2291288208"
+    ],
+    "25": [
+      "https://openalex.org/W2317359737"
+    ],
+    "26": [
+      "https://openalex.org/W2538824855"
+    ],
+    "27": [
+      "https://openalex.org/W2543519626"
+    ],
+    "28": [
+      "https://openalex.org/W2593002250"
+    ],
+    "29": [
+      "https://openalex.org/W2611317624"
+    ],
+    "30": [
+      "https://openalex.org/W2647500623"
+    ],
+    "31": [
+      "https://openalex.org/W2729497829"
+    ],
+    "32": [
+      "https://openalex.org/W2744735080"
+    ],
+    "33": [
+      "https://openalex.org/W2763761408"
+    ],
+    "34": [
+      "https://openalex.org/W2783048652"
+    ],
+    "35": [
+      "https://openalex.org/W2800597722"
+    ],
+    "36": [
+      "https://openalex.org/W2806770854"
+    ],
+    "37": [
+      "https://openalex.org/W2913935104"
+    ],
+    "38": [
+      "https://openalex.org/W2914066619"
+    ],
+    "39": [
+      "https://openalex.org/W2917390862"
+    ],
+    "40": [
+      "https://openalex.org/W2951320737"
+    ],
+    "41": [
+      "https://openalex.org/W2980277331"
+    ],
+    "42": [
+      "https://openalex.org/W3018979688"
+    ],
+    "43": [
+      "https://openalex.org/W3039787196"
+    ],
+    "44": [
+      "https://openalex.org/W3046787538"
+    ]
+  },
+  "edges": [
+    {
+      "source": 35,
+      "target": 44,
+      "spc": 6,
+      "left_paths": 6,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2800597722",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 43,
+      "target": 44,
+      "spc": 6,
+      "left_paths": 6,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W3039787196",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 34,
+      "target": 41,
+      "spc": 4,
+      "left_paths": 4,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2783048652",
+          "https://openalex.org/W2980277331"
+        ]
+      ]
+    },
+    {
+      "source": 34,
+      "target": 44,
+      "spc": 4,
+      "left_paths": 4,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2783048652",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 41,
+      "target": 44,
+      "spc": 4,
+      "left_paths": 4,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2980277331",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 6,
+      "target": 18,
+      "spc": 3,
+      "left_paths": 1,
+      "right_paths": 3,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2005206274",
+          "https://openalex.org/W2083566771"
+        ]
+      ]
+    },
+    {
+      "source": 24,
+      "target": 20,
+      "spc": 3,
+      "left_paths": 1,
+      "right_paths": 3,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2291288208",
+          "https://openalex.org/W2141682775"
+        ]
+      ]
+    },
+    {
+      "source": 30,
+      "target": 18,
+      "spc": 3,
+      "left_paths": 1,
+      "right_paths": 3,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2647500623",
+          "https://openalex.org/W2083566771"
+        ]
+      ]
+    },
+    {
+      "source": 32,
+      "target": 44,
+      "spc": 3,
+      "left_paths": 3,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2744735080",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 2,
+      "target": 34,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1589454789",
+          "https://openalex.org/W2783048652"
+        ]
+      ]
+    },
+    {
+      "source": 3,
+      "target": 7,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W178016035",
+          "https://openalex.org/W2009611417"
+        ]
+      ]
+    },
+    {
+      "source": 4,
+      "target": 34,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1889218672",
+          "https://openalex.org/W2783048652"
+        ]
+      ]
+    },
+    {
+      "source": 6,
+      "target": 9,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2005206274",
+          "https://openalex.org/W2019006480"
+        ]
+      ]
+    },
+    {
+      "source": 7,
+      "target": 35,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2009611417",
+          "https://openalex.org/W2800597722"
+        ]
+      ]
+    },
+    {
+      "source": 7,
+      "target": 44,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2009611417",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 8,
+      "target": 7,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2014806649",
+          "https://openalex.org/W2009611417"
+        ]
+      ]
+    },
+    {
+      "source": 8,
+      "target": 12,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2014806649",
+          "https://openalex.org/W2036050124"
+        ]
+      ]
+    },
+    {
+      "source": 8,
+      "target": 19,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2014806649",
+          "https://openalex.org/W2131764468"
+        ]
+      ]
+    },
+    {
+      "source": 9,
+      "target": 43,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2019006480",
+          "https://openalex.org/W3039787196"
+        ]
+      ]
+    },
+    {
+      "source": 9,
+      "target": 44,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2019006480",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 17,
+      "target": 9,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2083310192",
+          "https://openalex.org/W2019006480"
+        ]
+      ]
+    },
+    {
+      "source": 18,
+      "target": 32,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2083566771",
+          "https://openalex.org/W2744735080"
+        ]
+      ]
+    },
+    {
+      "source": 18,
+      "target": 43,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2083566771",
+          "https://openalex.org/W3039787196"
+        ]
+      ]
+    },
+    {
+      "source": 18,
+      "target": 44,
+      "spc": 2,
+      "left_paths": 2,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2083566771",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 20,
+      "target": 34,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2141682775",
+          "https://openalex.org/W2783048652"
+        ]
+      ]
+    },
+    {
+      "source": 24,
+      "target": 34,
+      "spc": 2,
+      "left_paths": 1,
+      "right_paths": 2,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2291288208",
+          "https://openalex.org/W2783048652"
+        ]
+      ]
+    },
+    {
+      "source": 0,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1546088626",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 1,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1579325548",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 2,
+      "target": 27,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1589454789",
+          "https://openalex.org/W2543519626"
+        ]
+      ]
+    },
+    {
+      "source": 2,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1589454789",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 3,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W178016035",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 4,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1889218672",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 5,
+      "target": 31,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1978641147",
+          "https://openalex.org/W2729497829"
+        ]
+      ]
+    },
+    {
+      "source": 5,
+      "target": 42,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1978641147",
+          "https://openalex.org/W3018979688"
+        ]
+      ]
+    },
+    {
+      "source": 5,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W1978641147",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 6,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2005206274",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 8,
+      "target": 35,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2014806649",
+          "https://openalex.org/W2800597722"
+        ]
+      ]
+    },
+    {
+      "source": 8,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2014806649",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 10,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2030874059",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 11,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2032826709",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 12,
+      "target": 35,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2036050124",
+          "https://openalex.org/W2800597722"
+        ]
+      ]
+    },
+    {
+      "source": 12,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2036050124",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 13,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2050562235",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 14,
+      "target": 40,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2076272996",
+          "https://openalex.org/W2951320737"
+        ]
+      ]
+    },
+    {
+      "source": 14,
+      "target": 43,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2076272996",
+          "https://openalex.org/W3039787196"
+        ]
+      ]
+    },
+    {
+      "source": 14,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2076272996",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 15,
+      "target": 35,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2079501173",
+          "https://openalex.org/W2800597722"
+        ]
+      ]
+    },
+    {
+      "source": 15,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2079501173",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 16,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2081001058",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 17,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2083310192",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 19,
+      "target": 35,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2131764468",
+          "https://openalex.org/W2800597722"
+        ]
+      ]
+    },
+    {
+      "source": 19,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2131764468",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 20,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2141682775",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 21,
+      "target": 26,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2153660944",
+          "https://openalex.org/W2538824855"
+        ]
+      ]
+    },
+    {
+      "source": 21,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2153660944",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 22,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2160660535",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 23,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2161411308",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 24,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2291288208",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 25,
+      "target": 43,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2317359737",
+          "https://openalex.org/W3039787196"
+        ]
+      ]
+    },
+    {
+      "source": 25,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2317359737",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 26,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2538824855",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 27,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2543519626",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 28,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2593002250",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 29,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2611317624",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 30,
+      "target": 28,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2647500623",
+          "https://openalex.org/W2593002250"
+        ]
+      ]
+    },
+    {
+      "source": 30,
+      "target": 32,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2647500623",
+          "https://openalex.org/W2744735080"
+        ]
+      ]
+    },
+    {
+      "source": 30,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2647500623",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 31,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2729497829",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 33,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2763761408",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 36,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2806770854",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 37,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2913935104",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 38,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2914066619",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 39,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2917390862",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 40,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W2951320737",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    },
+    {
+      "source": 42,
+      "target": 44,
+      "spc": 1,
+      "left_paths": 1,
+      "right_paths": 1,
+      "underlying_cited_to_citing_edges": [
+        [
+          "https://openalex.org/W3018979688",
+          "https://openalex.org/W3046787538"
+        ]
+      ]
+    }
+  ],
+  "raw_direction": "citing -> cited",
+  "path_direction": "cited -> citing",
+  "component_internal_order": "unresolved; no arbitrary edge deletion",
+  "distance_from_focal": {
+    "https://openalex.org/W3046787538": 0,
+    "https://openalex.org/W2081001058": 1,
+    "https://openalex.org/W2543519626": 1,
+    "https://openalex.org/W2729497829": 1,
+    "https://openalex.org/W2153660944": 1,
+    "https://openalex.org/W2005206274": 1,
+    "https://openalex.org/W3018979688": 1,
+    "https://openalex.org/W2317359737": 1,
+    "https://openalex.org/W2593002250": 1,
+    "https://openalex.org/W2914066619": 1,
+    "https://openalex.org/W2030874059": 1,
+    "https://openalex.org/W2744735080": 1,
+    "https://openalex.org/W2980277331": 1,
+    "https://openalex.org/W2647500623": 1,
+    "https://openalex.org/W2079501173": 1,
+    "https://openalex.org/W2083310192": 1,
+    "https://openalex.org/W2951320737": 1,
+    "https://openalex.org/W2763761408": 1,
+    "https://openalex.org/W2913935104": 1,
+    "https://openalex.org/W1589454789": 1,
+    "https://openalex.org/W3039787196": 1,
+    "https://openalex.org/W1889218672": 1,
+    "https://openalex.org/W2014806649": 1,
+    "https://openalex.org/W2032826709": 1,
+    "https://openalex.org/W2019006480": 1,
+    "https://openalex.org/W1546088626": 1,
+    "https://openalex.org/W2076272996": 1,
+    "https://openalex.org/W2050562235": 1,
+    "https://openalex.org/W2161411308": 1,
+    "https://openalex.org/W2538824855": 1,
+    "https://openalex.org/W2160660535": 1,
+    "https://openalex.org/W1579325548": 1,
+    "https://openalex.org/W2036050124": 1,
+    "https://openalex.org/W2806770854": 1,
+    "https://openalex.org/W2009611417": 1,
+    "https://openalex.org/W2131764468": 1,
+    "https://openalex.org/W2917390862": 1,
+    "https://openalex.org/W2083566771": 1,
+    "https://openalex.org/W2291288208": 1,
+    "https://openalex.org/W2800597722": 1,
+    "https://openalex.org/W2611317624": 1,
+    "https://openalex.org/W2141682775": 1,
+    "https://openalex.org/W1978641147": 1,
+    "https://openalex.org/W2783048652": 1,
+    "https://openalex.org/W178016035": 1
+  }
+}

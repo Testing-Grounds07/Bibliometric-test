@@ -1,0 +1,411 @@
+{
+  "schema_version": "eddington.lineage.candidate.v1",
+  "question": "What documented citation ancestry, cited intellectual contributions, and prominent citation routes underlie Eddington et al. (2020), Addressing Organizational Cultural Conflicts in Engineering with Design Thinking, DOI 10.1111/ncmr.12191?",
+  "primary_source": "Pinned local OpenAlex snapshot2026-10-14; no live record substitution",
+  "coverage": {
+    "generation_coverage": {
+      "0": {
+        "records": 1,
+        "nonempty_indexed_references": 1,
+        "empty_indexed_references": 0,
+        "missing_indexed_references": 0,
+        "abstract_available": 1
+      },
+      "1": {
+        "records": 50,
+        "nonempty_indexed_references": 41,
+        "empty_indexed_references": 9,
+        "missing_indexed_references": 0,
+        "abstract_available": 42
+      },
+      "2": {
+        "records": 1511,
+        "nonempty_indexed_references": 966,
+        "empty_indexed_references": 545,
+        "missing_indexed_references": 0,
+        "abstract_available": 1087
+      }
+    },
+    "all_acquired_records": 1562,
+    "raw_acquired_records": 1562,
+    "indexed_focal_reference_ids": 53,
+    "printed_bibliography_entries": 58,
+    "reviewed_focal_reference_ids": 44,
+    "unresolved_printed_entries": 14,
+    "unresolved_original_provider_ids": {
+      "1": [
+        "https://openalex.org/W3086323954",
+        "https://openalex.org/W6608229266",
+        "https://openalex.org/W6831071378"
+      ],
+      "2": [
+        "https://openalex.org/W155898691",
+        "https://openalex.org/W1588195558",
+        "https://openalex.org/W2091579301",
+        "https://openalex.org/W2507135256",
+        "https://openalex.org/W2625169618",
+        "https://openalex.org/W2904584927",
+        "https://openalex.org/W2916956219",
+        "https://openalex.org/W2971530978",
+        "https://openalex.org/W2992895476",
+        "https://openalex.org/W3214923421",
+        "https://openalex.org/W4285719527",
+        "https://openalex.org/W6603658136",
+        "https://openalex.org/W6608703299",
+        "https://openalex.org/W6611561070",
+        "https://openalex.org/W6613023151",
+        "https://openalex.org/W6630073862",
+        "https://openalex.org/W6631698277",
+        "https://openalex.org/W6635229830",
+        "https://openalex.org/W6642760057",
+        "https://openalex.org/W6643528259",
+        "https://openalex.org/W6655594331",
+        "https://openalex.org/W6658080079",
+        "https://openalex.org/W6667829096",
+        "https://openalex.org/W6667974742",
+        "https://openalex.org/W6676830278",
+        "https://openalex.org/W6679061324",
+        "https://openalex.org/W6681996096",
+        "https://openalex.org/W6682042444",
+        "https://openalex.org/W6696352422",
+        "https://openalex.org/W6715629800",
+        "https://openalex.org/W6721627225",
+        "https://openalex.org/W6724213354",
+        "https://openalex.org/W6725744162",
+        "https://openalex.org/W6728268872",
+        "https://openalex.org/W6738129029",
+        "https://openalex.org/W6740294945",
+        "https://openalex.org/W6811409675",
+        "https://openalex.org/W6831071378"
+      ]
+    },
+    "date_anomalies": 246,
+    "source_raw_sha256": "eafaf28052a6480d690b64366baa6690c7416af471085278e8639e35d7f5c106",
+    "reviewed_sha256": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+    "focal_pdf_sha256": "5256a3baaefcc0ddd63c31f7a39122d983aa257af8e8c34f7cb1287682324281"
+  },
+  "identity_summary": {
+    "printed_entries": 58,
+    "resolved_printed_entries": 44,
+    "unresolved_printed_entries": 14,
+    "original_indexed_focal_ids": 53,
+    "removed_focal_indexed_links": [
+      "https://openalex.org/W1615506555",
+      "https://openalex.org/W1681018598",
+      "https://openalex.org/W2012934426",
+      "https://openalex.org/W203088737",
+      "https://openalex.org/W2094550205",
+      "https://openalex.org/W3086323954",
+      "https://openalex.org/W4247039117",
+      "https://openalex.org/W50918791",
+      "https://openalex.org/W6608229266",
+      "https://openalex.org/W6831071378"
+    ],
+    "added_focal_printed_links": [
+      "https://openalex.org/W178016035"
+    ]
+  },
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "The focal article explicitly adopts communication as design and extends Aakhus and Rumsey’s2010 application to organizational-cultural conflicts.",
+      "evidence": [
+        "Focal pp264,266",
+        "Aakhus2007 pp112–115,117, scoped original passage inspection",
+        "Aakhus and Rumsey2010 p68 and references p82, scoped original passage inspection"
+      ],
+      "limit": "The documented branch is supported by citation passages; it is not asserted as the global algorithmic main path or a causal account of author motivation."
+    },
+    {
+      "id": "F02",
+      "claim": "A defensible textual branch connects Eddington et al.2020 to Aakhus and Rumsey2010, Aakhus2007 and Aakhus and Jackson2005. Both intermediate CAD papers also directly attribute concepts to the2005 chapter.",
+      "evidence": [
+        "Focal p266",
+        "Aakhus and Rumsey2010 p68 and p82",
+        "Aakhus2007 p112 and reference list"
+      ],
+      "limit": "The2005 chapter has not itself been read. Book/chapter identity is kept separate from an indexed handbook-level node. The chain is a passage-supported example, not an exhaustive history."
+    },
+    {
+      "id": "F03",
+      "claim": "Parker2000 supplies explicit conceptual borrowing for a locally produced and contested understanding of organizational culture.",
+      "evidence": [
+        "Focal p267"
+      ],
+      "limit": "This establishes reported use by the focal article; Parker’s full original was not appraised."
+    },
+    {
+      "id": "F04",
+      "claim": "The intervention and the research analysis have distinct methodological sources: Stanford d.school materials and practitioner consultation for the curriculum; Corbin and Strauss2015 for the reported constant-comparative interview analysis.",
+      "evidence": [
+        "Focal p268",
+        "Focal p269"
+      ],
+      "limit": "Historical d.school versions and the exact2015 book edition are unresolved; no claim of complete grounded-theory implementation."
+    },
+    {
+      "id": "F05",
+      "claim": "The focal article qualifies a claim attributed to Elsbach and Stigliani2018 by arguing that organizational culture must enable design for change. Gelfand2011 and Nicotera and Mahon2012 support its discussion of culture, agency and constraints.",
+      "evidence": [
+        "Focal p278"
+      ],
+      "limit": "This describes the focal authors’ argument. The original review and transferred frameworks have not been appraised sufficiently to judge novelty or validity of the qualification."
+    },
+    {
+      "id": "F06",
+      "claim": "A quoted Nicotera and Mahon passage contains a nested Sewell1992 attribution, providing a candidate instance of mediated intellectual ancestry.",
+      "evidence": [
+        "Focal p278",
+        "Focal bibliography pp280–283"
+      ],
+      "limit": "Sewell is absent from the focal bibliography; no direct Eddington-to-Sewell bibliographic edge was created. The original intermediary’s reference relationship remains to be verified."
+    },
+    {
+      "id": "F07",
+      "claim": "The observed network supports reproducible exploratory path calculations, while unresolved reference identities, date anomalies, cyclic blocks and sensitivity to network boundaries limit substantive path interpretation.",
+      "evidence": [
+        "Frozen snapshot receipts",
+        "Printed-reference crosswalk",
+        "Independent graph/SPC/key-route checker",
+        "Sensitivity comparison"
+      ],
+      "limit": "No definitive single lineage, historical origins, causal influence ranking, community themes or statistical significance is claimed."
+    }
+  ],
+  "sensitivity": [
+    {
+      "variant": "raw",
+      "inventory_nodes": 1562,
+      "inventory_edges": 5717,
+      "focal_reachable_nodes": 1562,
+      "focal_reachable_edges": 5717,
+      "cyclic_components": 12,
+      "source_to_focal_paths": 189256,
+      "global_path_work_set_jaccard_vs_reviewed": 1.0,
+      "global_path_components": [
+        99,
+        515,
+        111,
+        441,
+        775,
+        64,
+        407,
+        544,
+        1368,
+        1022,
+        941,
+        1124,
+        1123,
+        1417,
+        1122,
+        1253,
+        1313
+      ],
+      "global_path_work_ids": [
+        "https://openalex.org/W1546452275",
+        "https://openalex.org/W1576632330",
+        "https://openalex.org/W1585967407",
+        "https://openalex.org/W2014806649",
+        "https://openalex.org/W2024179187",
+        "https://openalex.org/W2041511673",
+        "https://openalex.org/W2048961138",
+        "https://openalex.org/W2104427906",
+        "https://openalex.org/W2137662236",
+        "https://openalex.org/W2143257045",
+        "https://openalex.org/W2166687839",
+        "https://openalex.org/W2338616935",
+        "https://openalex.org/W2341022915",
+        "https://openalex.org/W2370021070",
+        "https://openalex.org/W2800597722",
+        "https://openalex.org/W3046787538",
+        "https://openalex.org/W4231788326",
+        "https://openalex.org/W4247573850"
+      ],
+      "source_file_sha256": "56911e0b2ee25c2625caa9f3fa2479a815c3fdb6df357b9a7f68e54785952017"
+    },
+    {
+      "variant": "reviewed",
+      "inventory_nodes": 1562,
+      "inventory_edges": 5711,
+      "focal_reachable_nodes": 1561,
+      "focal_reachable_edges": 5711,
+      "cyclic_components": 12,
+      "source_to_focal_paths": 189242,
+      "global_path_work_set_jaccard_vs_reviewed": 1.0,
+      "global_path_components": [
+        99,
+        514,
+        111,
+        440,
+        774,
+        64,
+        406,
+        543,
+        1367,
+        1021,
+        940,
+        1123,
+        1122,
+        1416,
+        1121,
+        1252,
+        1312
+      ],
+      "global_path_work_ids": [
+        "https://openalex.org/W1546452275",
+        "https://openalex.org/W1576632330",
+        "https://openalex.org/W1585967407",
+        "https://openalex.org/W2014806649",
+        "https://openalex.org/W2024179187",
+        "https://openalex.org/W2041511673",
+        "https://openalex.org/W2048961138",
+        "https://openalex.org/W2104427906",
+        "https://openalex.org/W2137662236",
+        "https://openalex.org/W2143257045",
+        "https://openalex.org/W2166687839",
+        "https://openalex.org/W2338616935",
+        "https://openalex.org/W2341022915",
+        "https://openalex.org/W2370021070",
+        "https://openalex.org/W2800597722",
+        "https://openalex.org/W3046787538",
+        "https://openalex.org/W4231788326",
+        "https://openalex.org/W4247573850"
+      ],
+      "source_file_sha256": "03fec890e18446774ada76337e16dc07539a4f359369c06176aa7c853116fa43"
+    },
+    {
+      "variant": "depth_limited",
+      "inventory_nodes": 1562,
+      "inventory_edges": 1696,
+      "focal_reachable_nodes": 1550,
+      "focal_reachable_edges": 1696,
+      "cyclic_components": 0,
+      "source_to_focal_paths": 2735,
+      "global_path_work_set_jaccard_vs_reviewed": 0.045454545454545456,
+      "global_path_components": [
+        17,
+        687,
+        423,
+        1322,
+        1325
+      ],
+      "global_path_work_ids": [
+        "https://openalex.org/W144604961",
+        "https://openalex.org/W2019006480",
+        "https://openalex.org/W2083310192",
+        "https://openalex.org/W3039787196",
+        "https://openalex.org/W3046787538"
+      ],
+      "source_file_sha256": "e175f5a018f039453cabec1e05477c81c8e3f2eb2799cf9e1e122b55e8c3b6a8"
+    },
+    {
+      "variant": "no_future",
+      "inventory_nodes": 1562,
+      "inventory_edges": 5465,
+      "focal_reachable_nodes": 1503,
+      "focal_reachable_edges": 5298,
+      "cyclic_components": 3,
+      "source_to_focal_paths": 273866,
+      "global_path_work_set_jaccard_vs_reviewed": 0.02857142857142857,
+      "global_path_components": [
+        475,
+        217,
+        937,
+        275,
+        147,
+        463,
+        977,
+        1465,
+        1016,
+        825,
+        985,
+        967,
+        918,
+        55,
+        222,
+        316,
+        993,
+        1286
+      ],
+      "global_path_work_ids": [
+        "https://openalex.org/W1544543982",
+        "https://openalex.org/W1826786022",
+        "https://openalex.org/W1972394084",
+        "https://openalex.org/W1973485875",
+        "https://openalex.org/W1982821205",
+        "https://openalex.org/W1993950232",
+        "https://openalex.org/W2032228855",
+        "https://openalex.org/W2034328075",
+        "https://openalex.org/W2117919336",
+        "https://openalex.org/W2139095040",
+        "https://openalex.org/W2143897586",
+        "https://openalex.org/W2150690631",
+        "https://openalex.org/W2154380314",
+        "https://openalex.org/W2157506458",
+        "https://openalex.org/W2160660535",
+        "https://openalex.org/W2166730164",
+        "https://openalex.org/W3046787538",
+        "https://openalex.org/W62568274"
+      ],
+      "source_file_sha256": "44b1db4cac17c3d20748f3928b2d7cdf7e1ab4587cd94271afc2c27cf0b82e34"
+    },
+    {
+      "variant": "one_generation",
+      "inventory_nodes": 45,
+      "inventory_edges": 75,
+      "focal_reachable_nodes": 45,
+      "focal_reachable_edges": 75,
+      "cyclic_components": 0,
+      "source_to_focal_paths": 65,
+      "global_path_work_set_jaccard_vs_reviewed": 0.045454545454545456,
+      "global_path_components": [
+        24,
+        20,
+        34,
+        41,
+        44
+      ],
+      "global_path_work_ids": [
+        "https://openalex.org/W2141682775",
+        "https://openalex.org/W2291288208",
+        "https://openalex.org/W2783048652",
+        "https://openalex.org/W2980277331",
+        "https://openalex.org/W3046787538"
+      ],
+      "source_file_sha256": "a885e16c456e49a66ea91b92df84af4f0ded7a2fde06e762d59658e86711f7d5"
+    }
+  ],
+  "assurance": {
+    "focal_fulltext": "Parent inspected published text and bibliography;22-page PDF retained privately",
+    "predecessor_originals": "Two originals inspected in scoped passages; other originals not substantively appraised",
+    "literature_specialist": "Interpreted exact excerpts supplied by parent, not independent source retrieval",
+    "source_checks": "passed",
+    "independent_primary_graph_and_path_check": true,
+    "review_process": "Fresh scoped agent reviews pending or recorded separately; manually imported reports, not controlled-researcher runtime attestation",
+    "human_expert_approval": "not_assessed",
+    "clustering_co_citation": "deferred; not executed",
+    "inferential_statistics": "not_applicable: descriptive bounded corpus, no hypothesis tests",
+    "optimizer_seed_stability": "not_applicable: deterministic SCC/SPC calculations with declared ties",
+    "source_full_file_hashing": "not_assessed; manifest/stat identity and retained record hashes checked"
+  },
+  "input_sha256": {
+    "protocol-v3.json": "b80de5fe7de37aae2091fd4a88607d1d19fa91b5e805462a362482a0867c5ddf",
+    "works-raw.json": "eafaf28052a6480d690b64366baa6690c7416af471085278e8639e35d7f5c106",
+    "works-reviewed.json": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+    "coverage.json": "44da5d7ddb59fff0b5d5745ddb3a4a3d1970ed6af8decfac2bb2c49d52916a0e",
+    "identity-audit.json": "79b961a8c51b058808f8da21615021834eea564be96cccfe1a1077da7425f2a1",
+    "printed-reference-crosswalk.json": "893313c4392267680ea753362403154e632e781690bd57ded9cdf12f7bfe4e52",
+    "citation-context-appraisal.json": "93ba98a05ef6b89163613043c1b939f05e0b03f696775fbb8434dab4a0caa59c",
+    "mainpaths-reviewed.json": "03fec890e18446774ada76337e16dc07539a4f359369c06176aa7c853116fa43",
+    "sensitivity-comparison.json": "68bb395ee5e2d8caa2ec32ba049e2893d4b1f80764246c5b4473cb527b22707a",
+    "snapshot-source-check.json": "d68d67ad7d036b200fdc78f0856dbaa791085614ab03092add1fe8ffe1c41d82",
+    "independent-check-result.json": "a063f14cfe88ad8e6b7d1868183bf515da2dca7c6ef6fecd9db8a8c1a968d4f2",
+    "pass-0-receipt.json": "63b234632cfaeac7ce145550730575676eeaf7adc3b4fa22726e0d6fd409f063",
+    "pass-1-receipt.json": "76341399377bc7d4f6b6bbac21278c7d75054c525b1c7f4f30295aeddb503ba9",
+    "pass-2-receipt.json": "e0718b9beae7a2a4087ceb760359f12fb4a12b238166c2edbd749ce98bca8743",
+    "pass-0-exact-receipt.json": "b6d8fc5fa1430b455e4da11551a4d9ddd5b4fa3f3c645c1949ecfd6d27604e43",
+    "pass-1-exact-receipt.json": "cd0faf34a58a1de328751b55aa773c7b46d060ca47314e09c412bc6dec1f7fee",
+    "pass-2-exact-receipt.json": "eae380648f29792204645d7c3b56cb2b7785cfa647d9af125471b45a533a7cd4",
+    "source-representation-correction.json": "b2255d880da3ae3817785e6665f46c9c1c6369b00d2ca2ea6c51557463de8b2b"
+  }
+}

@@ -5,27 +5,48 @@
   <base href="/conservative-atlas/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafafa">
-  <title>BiblioMap · Hypergraph trials</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>BiblioMap</title>
+  <style id="workspaceStartupStyles">
+    /* This gate must work even when external stylesheets fail or arrive late. */
+    body[data-workspace-state="loading"],body[data-workspace-state="error"]{margin:0;overflow:hidden!important;background:#f6f8fc}
+    body[data-workspace-state="loading"]>:not(#workspaceStartup),body[data-workspace-state="error"]>:not(#workspaceStartup){visibility:hidden!important}
+    #workspaceStartup{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;box-sizing:border-box;padding:24px;background:#f6f8fc;color:#152844;font:14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    #workspaceStartup .workspace-startup-card{display:grid;justify-items:center;gap:18px;max-width:340px;text-align:center}
+    #workspaceStartup .workspace-startup-brand{font-size:26px;font-weight:750;letter-spacing:-.7px;line-height:1.3}
+    #workspaceStartup p,#workspaceStartup noscript{margin:0;font-size:13px;color:#60728c}
+    #workspaceStartup .workspace-startup-progress{display:block;position:relative;width:96px;height:3px;overflow:hidden;border-radius:3px;background:#dce5f1}
+    #workspaceStartup .workspace-startup-progress:after{content:"";position:absolute;inset:0;background:#2f64de;transform:translateX(-100%);animation:workspace-startup-progress 1.5s ease-in-out infinite}
+    #workspaceStartup button{min-height:44px;padding:10px 16px;border:1px solid #dce5f1;border-radius:8px;background:#fff;color:#152844;font:inherit;cursor:pointer}
+    #workspaceStartup button:focus-visible{outline:3px solid #2f64de;outline-offset:3px}
+    #workspaceStartup button[hidden],body[data-workspace-state="error"] #workspaceStartup .workspace-startup-progress{display:none}
+    @keyframes workspace-startup-progress{to{transform:translateX(100%)}}
+    @media(prefers-reduced-motion:reduce){#workspaceStartup .workspace-startup-progress:after{animation:none;transform:none;opacity:.35}}
+  </style>
+  <link rel="stylesheet" href="styles.css" data-workspace-required>
   <link rel="stylesheet" href="cluster-list.css?v=communities-1">
+  <link rel="stylesheet" href="cluster-tags-ui.css?v=tag-matches-1">
+  <link rel="stylesheet" href="highlights-ui.css?v=2">
   <link rel="stylesheet" href="exploded-view.css?v=1">
   <link rel="stylesheet" href="evidence-explorer.css?v=method-auto-2">
-  <link rel="stylesheet" href="workspace-shell.css?v=refinement-3">
+  <link rel="stylesheet" href="workspace-shell.css?v=refinement-3" data-workspace-required>
   <link rel="stylesheet" href="research-library.css?v=standalone-results-1">
   <link rel="stylesheet" href="science.css?v=collaboration-2">
-  <link rel="stylesheet" href="workspace-theme.css?v=validation-1"><link rel="stylesheet" href="project-menu.css?v=saved-maps-1"><link rel="stylesheet" href="historiography.css?v=1">
+  <link rel="stylesheet" href="workspace-theme.css?v=anchored-tools-1" data-workspace-required><link rel="stylesheet" href="project-menu.css?v=saved-maps-1"><link rel="stylesheet" href="historiography.css?v=1">
+  <link rel="stylesheet" href="study-workspace.css?v=1" data-workspace-required>
+  <link rel="stylesheet" href="workspace-usability.css?v=1">
+  <link rel="stylesheet" href="study-navigation.css?v=group-spacing-1" data-workspace-required>
 <link rel="stylesheet" href="trial-workspace.css?v=canvas-3"></head>
-<body class="workspace-shell trial-workspace" data-workspace-state="loading">
+<body class="workspace-shell trial-workspace" data-workspace-state="loading" data-workspace-interface="study">
   <div id="workspaceStartup" class="workspace-startup" role="status" aria-live="polite">
     <div class="workspace-startup-card">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>BiblioMap</h1></div>
+      <div class="workspace-startup-brand">BiblioMap</div>
       <p id="workspaceStartupMessage">Preparing your research map…</p>
       <span class="workspace-startup-progress" aria-hidden="true"></span>
       <button id="workspaceStartupRetry" type="button" hidden>Reload map</button>
       <noscript>Enable JavaScript to open the interactive map.</noscript>
     </div>
   </div>
-  <script>window.ATLAS_TRIAL_WORKSPACE=true;</script><script src="workspace-startup.js?v=1"></script>
+  <script>window.ATLAS_TRIAL_WORKSPACE=true;</script><script src="workspace-startup.js?v=first-paint-gate-2"></script>
   <a class="skip-link" href="#network">Skip to the network</a>
   <header class="masthead">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><p class="eyebrow">A research landscape, connected</p><h1>BiblioMap</h1></div></div>
@@ -106,8 +127,9 @@
     <p>Closed bundles represent supported subsets within the selected reference universe. Source topical relevance still requires researcher review. Previously saved findings retain their historical analysis; rebuild from the search to apply the current cleanup.</p>
     <a href="report.html">Parameters and audit</a>
   </dialog>
+  <script src="workspace-usability.js?v=1"></script>
   <script src="network-appearance.js?v=1"></script>
-  <script src="data.js?v=dedup-1"></script><script src="settings-data.js?v=dedup-1"></script><script src="atlas-settings.js?v=overview-3"></script><script src="cluster-themes.js?v=sibling-source-contrast-1"></script><script src="touch-controls.js?v=1"></script><script src="exploded-view.js?v=layer-filter-1"></script><script src="trial-evidence-explorer.js?v=grounded-clusters-14"></script><script src="trial-app.js?v=study-evidence-2"></script>
+  <script src="data.js?v=dedup-1"></script><script src="settings-data.js?v=dedup-1"></script><script src="atlas-settings.js?v=overview-3"></script><script src="cluster-themes.js?v=sibling-source-contrast-1"></script><script src="touch-controls.js?v=1"></script><script src="exploded-view.js?v=important-1"></script><script src="trial-evidence-explorer.js?v=grounded-clusters-14"></script><script src="display-metadata.js?v=display-labels-1"></script><script src="saved-cluster-layout.js?v=retained-layout-3"></script><script src="cluster-layout.js?v=group-spacing-1"></script><script src="trial-app.js?v=study-evidence-2"></script>
   <script src="network-keyboard.js?v=integration-1"></script>
   <script src="trial-workspace-shell.js?v=research-checks-1"></script>
   <script src="research-library.js?v=retained-checks-1"></script>
@@ -119,5 +141,10 @@
   <script src="research-versions.js?v=integration-local-1"></script>
   <script src="research-snapshots.js?v=integration-local-1"></script>
   
+  <script type="module" src="study-workspace.js?v=group-spacing-1"></script>
+  <script type="module" src="project-interpretation.js?v=cluster-summary-4"></script>
+  <script type="module" src="cluster-tags-ui.js?v=tag-matches-1"></script>
+  <script type="module" src="highlights-ui.js?v=1"></script>
 <script src="hypergraph-lab.js?v=coupling-errors-2"></script></body>
 </html>
+

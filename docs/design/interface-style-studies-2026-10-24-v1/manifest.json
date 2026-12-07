@@ -1,0 +1,28 @@
+{
+  "upscaled": false,
+  "assets": [
+    {
+      "sha256": "e9c4a6d54e8859e57ff9de9db96ecd27d2dda9d6704982cc81e12d356f2cb8d5",
+      "height": 941,
+      "width": 1672,
+      "bytes": 1634249,
+      "name": "01-warm-editorial.png"
+    },
+    {
+      "sha256": "2256cdba9c53ff7200d0c708943342e9410ff72dd6a57db8ab50b1a0668e6547",
+      "height": 941,
+      "width": 1672,
+      "bytes": 1532345,
+      "name": "02-crisp-blue.png"
+    },
+    {
+      "sha256": "e558d188c614ccdaa90223c8ef2f14b430090f14e60f5fab01a30ac6db18d44e",
+      "height": 941,
+      "width": 1672,
+      "bytes": 1770445,
+      "name": "03-deep-slate.png"
+    }
+  ],
+  "tool": "built-in image generation",
+  "status": "Visual concepts only"
+}

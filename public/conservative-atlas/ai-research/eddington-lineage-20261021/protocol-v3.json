@@ -1,0 +1,54 @@
+{
+  "schema_version": "bnr.study.v1",
+  "id": "eddington-lineage-20261021-v3",
+  "question": "What documented citation ancestry, cited intellectual contributions, and prominent citation routes underlie Eddington et al. (2020), Addressing Organizational Cultural Conflicts in Engineering with Design Thinking, DOI 10.1111/ncmr.12191?",
+  "population": "The focal article and its observed citation ancestry in the pinned 2026-10-14 OpenAlex snapshot",
+  "scope": "User amendment: primary acquisition passes use the local pinned OpenAlex snapshot, not live records. Three full exact-ID passes: focal, all its indexed references, then all observed references of generation-one records. Physical duplicates preserved; missing rows and empty lists are unknown coverage. Original live acquisition remains a separate historical comparison, never substituted into snapshot graph. Printed bibliography reconciliation uses snapshot-resident exact work records only.",
+  "construct": "Documented citation ancestry and textually supported use of predecessors",
+  "observable_proxy": "Binary citing-to-cited identifier edges, audited focal reference strings, citation-context passages, and focal-conditioned search-path counts",
+  "time_range": "Snapshot date2026-10-14; local acquisition2026-10-21. Publication years do not establish historical availability.",
+  "intended_claims": "Descriptive observed ancestry; provisional theory/method/empirical use grounded in inspected passages; prominent routes conditional on acquired graph and boundary",
+  "unsupported_claims": "Causal intellectual influence, comprehensive history, inferred uncited borrowing, definitive origins or article quality, human expert approval",
+  "alternatives": "Co-citation and clustering are explicitly deferred by the user. Coupling and semantic similarity answer relatedness rather than documented ancestry. No community analysis is required.",
+  "stopping_rule": "Per acquisition pass: 1898 configured works shards maximum, 465000000 inspected rows, 750000000000 logical compressed bytes, 25000000000 projected ID bytes, 1800 seconds, 10000 matched records, 100000000 retained record JSON bytes. Read-only manifest/stat checks; no full800GB index construction or source mutation. Subsequent analysis max10000 nodes/200000 edges/2M operations,1024MB/two threads. Stop explicitly on bound/integrity failure.",
+  "design": "exploratory",
+  "backend": "standalone",
+  "inclusion_rules": "Focal work plus every resolved OpenAlex reference at distance one or two. Keep all work types, years, languages and isolates. Separately retain unresolved printed references.",
+  "exclusion_rules": "Self-links and repeated identical edges excluded from binary graph with counts retained; no title-only merges or reference unions. Cycles retained in raw graph and contracted to labeled SCC blocks for path computation if necessary.",
+  "review_level": "exploratory",
+  "planned_validation": [
+    "focal bibliography versus indexed references",
+    "raw/eligible/analyzed counts and reference missingness",
+    "independent directed edge reconstruction",
+    "SPC exact tiny fixture and independent recurrence/path check",
+    "one-versus-two-generation sensitivity",
+    "all available cross-links versus depth-limited edge sensitivity",
+    "citation-context appraisal including alternatives",
+    "fresh methods and statistics/reproducibility reviewers on frozen final candidate"
+  ],
+  "budget": {
+    "max_files": 2,
+    "max_rows": 10000,
+    "max_pairs": 5000000,
+    "memory_mb": 1024,
+    "threads": 2
+  },
+  "method_order": [
+    "1 citation ancestry",
+    "3 citation-context analysis",
+    "2 main-path analysis"
+  ],
+  "main_path_specification": "Reverse citing-to-cited graph for chronological analysis. Restrict to nodes with an observed route to focal. On DAG or SCC condensation compute arbitrary-precision L(u) paths from observed sources to u and R(v) paths from v to focal; SPC(u,v)=L(u)*R(v). Global path maximizes sum SPC. Five top-weight edge seeds (all ties within declared reporting limit) produce maximum-total-SPC source-to-focal paths constrained through each seed; label as focal-conditioned constrained key-route variant, not exact equivalence to every published key-route algorithm. Preserve deterministic ID tie break and tie counts.",
+  "roles": [
+    "lead",
+    "literature_domain_specialist",
+    "methods_design_specialist",
+    "evidence_acquisition_and_computation",
+    "independent_methods_reviewer",
+    "independent_statistics_reproducibility_reviewer"
+  ],
+  "data_policy": "Public scholarly metadata and publicly accessible source documents only. Preserve raw source evidence locally. Publish report paraphrases, bounded evidence quotations if licensing permits, source URLs/hashes/locators, and reproducible metadata; do not copy restricted PDFs into public app assets. Save additive project records and study reports in the existing local BiblioMap workspace.",
+  "parent_protocol_sha256": "a3fbd739250a18a2508b1c2cb7884d5ae2d4b465257a68fdd01c45531d525941",
+  "amendment_reason": "Lossless physical-value record freezing after source readback found earlier reader map/timestamp representation differences; citation IDs and reference lists unchanged. Raise deterministic all-pairs verifier bound from2M to5M for1562-source universe.",
+  "engine_input_representation": "Up to two derived typed Parquet inputs, with all acquired raw records preserved separately and hash-bound; acquisition shard bounds are distinct from analysis-file bounds."
+}

@@ -1,0 +1,8 @@
+{
+  "method": "direct_citation",
+  "counting": "full",
+  "normalization": "raw",
+  "min_support": 1,
+  "min_occurrence": 1,
+  "min_weight": 0
+}

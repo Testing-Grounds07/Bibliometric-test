@@ -1,0 +1,114 @@
+{
+  "schema": "eddington.literature-interpretation-protocol.v1",
+  "date": "2026-10-21",
+  "actor": "literature specialist agent; separate context, not human expert",
+  "scope": "Interpret computed co-citation and coupling groups after receiving exact member/weight lists. Preparatory dimensions below are not discovered communities.",
+  "previous_appraisal": {
+    "path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\citation-context-appraisal.json",
+    "sha256": "93ba98a05ef6b89163613043c1b939f05e0b03f696775fbb8434dab4a0caa59c",
+    "scope": "Focal citation-role appraisal; does not establish originals read by this specialist."
+  },
+  "network_contract_received": {
+    "co_citation": "44 reviewed first-generation citing works, focal excluded; node universe all their reference IDs, min cited occurrence2 and min pair support2; unscaled association strength.",
+    "coupling": "45 focal plus reviewed first-generation works; cosine similarity over all their exact reference IDs.",
+    "broader_variants": "Separate populations and results, not silently pooled."
+  },
+  "required_appraisal": [
+    "Inspect exact membership, strongest within-group links, representative nodes, low-degree/contrary nodes, and any excluded isolates.",
+    "Name groups only after member-level content appraisal; document basis for each source (focal passage, indexed title/abstract, original full text).",
+    "Use neutral descriptors when content is mixed or sparse; do not force exclusive themes.",
+    "Retain source-level exceptions, mismatched abstracts, unresolved editions and shared project/data provenance.",
+    "Check whether same-author/project continuity, review bibliographies or general methods explain similarity instead of a substantive school.",
+    "Report graph relation as co-use or shared-reference similarity; do not infer directional transmission, author motivation, endorsement, causal influence or topic identity.",
+    "Cross-reference strongest similarities with actual shared references/co-citing source IDs.",
+    "Treat corpus as bounded ancestry selection, not complete contemporary field or peer/later reception corpus."
+  ],
+  "prepared_dimensions": [
+    {
+      "dimension": "Communication as design and designed interaction",
+      "ids": [
+        "https://openalex.org/W2014806649",
+        "https://openalex.org/W2131764468",
+        "https://openalex.org/W2079501173",
+        "https://openalex.org/W2036050124",
+        "https://openalex.org/W2009611417",
+        "https://openalex.org/W2800597722"
+      ],
+      "contrary_or_limit": "Direct focal adoption/extension supported for first two; other works have distinct applications and only illustrative/contextual use. CAD is not interchangeable with commercial design-thinking tools."
+    },
+    {
+      "dimension": "Design practice, wicked problems and organizational transformation",
+      "ids": [
+        "https://openalex.org/W178016035",
+        "https://openalex.org/W1589454789",
+        "https://openalex.org/W2291288208",
+        "https://openalex.org/W1889218672",
+        "https://openalex.org/W2032826709",
+        "https://openalex.org/W2543519626",
+        "https://openalex.org/W2783048652"
+      ],
+      "contrary_or_limit": "Books and articles distinct; focal intervention curriculum explicitly credits d.school and practitioner input, not every design publication. Some unresolved web/book identities absent from graph."
+    },
+    {
+      "dimension": "Engineering culture, identity and institutional exclusion",
+      "ids": [
+        "https://openalex.org/W2083566771",
+        "https://openalex.org/W2083310192",
+        "https://openalex.org/W2019006480",
+        "https://openalex.org/W2005206274",
+        "https://openalex.org/W2030874059",
+        "https://openalex.org/W2917390862",
+        "https://openalex.org/W2317359737"
+      ],
+      "contrary_or_limit": "Gender, race, professional identity, structural conditions and disciplinary subcultures are related but distinct. Faulkner abstract reports mixed/respectful as well as exclusionary interaction; do not reduce all engineering culture to uniform hostility."
+    },
+    {
+      "dimension": "Structure, agency and recurrent organizational conflict",
+      "ids": [
+        "https://openalex.org/W1978641147",
+        "https://openalex.org/W2729497829",
+        "https://openalex.org/W3018979688",
+        "https://openalex.org/W2161411308",
+        "https://openalex.org/W1579325548"
+      ],
+      "contrary_or_limit": "Nursing studies and national tightness-looseness do not directly validate transfer to departmental engineering cultures. Parker addresses contested unity and division rather than simple uniform consensus."
+    },
+    {
+      "dimension": "Methods and discourse",
+      "ids": [
+        "https://openalex.org/W2806770854"
+      ],
+      "contrary_or_limit": "Focal use of little-d/big-D vocabulary does not establish adoption of full integrated grounded-theory/discourse methodology; CorbinStrauss2015 exact edition remains unresolved."
+    },
+    {
+      "dimension": "Crosscutting/project continuity",
+      "ids": [
+        "https://openalex.org/W2763761408",
+        "https://openalex.org/W2744735080",
+        "https://openalex.org/W2980277331",
+        "https://openalex.org/W2951320737",
+        "https://openalex.org/W3039787196"
+      ],
+      "contrary_or_limit": "Buzzanell connects design/communication/D&I; related-team publications may share project/data and are not independent corroboration. Two abstracts unreliable fragments."
+    }
+  ],
+  "contrary_evidence_priorities": [
+    {
+      "work_id": "https://openalex.org/W2783048652",
+      "evidence_basis": "Snapshot indexed abstract, reconstructed and inspected",
+      "point": "Review already describes reciprocal support between tools and organizational culture; avoid claiming 2020 first discovered reciprocal culture-to-design conditions. Original full paper not inspected by specialist."
+    },
+    {
+      "work_id": "https://openalex.org/W2083310192",
+      "evidence_basis": "Snapshot indexed abstract, reconstructed and inspected",
+      "point": "Reported engineering interaction picture is mixed, including respectful relations as well as subtle exclusion and sexualised workplaces; avoid uniform culture claims."
+    },
+    {
+      "work_id": "https://openalex.org/W2917390862",
+      "evidence_basis": "Snapshot indexed abstract, reconstructed and inspected",
+      "point": "Structural/ruling-relations framing explicitly contrasts individual-level accounts; high similarity need not imply all group members share that explanatory level."
+    }
+  ],
+  "assessment_status": "prepared; computed groups pending; no community labels approved",
+  "original_fulltext_appraisal_by_this_specialist": "not performed"
+}

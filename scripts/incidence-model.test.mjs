@@ -11,7 +11,8 @@ import {runSettingsSearch, materializeSetting} from './method-settings.mjs';
 import {clusterDecks, deckCoordinates} from './hypergraph-overview-core.mjs';
 
 const graph = {networkModel: 'hypergraph', order: 3, minimumSupport: 1, resolution: .02, clustering: {algorithm: 'leiden', modelVersion: HYPERGRAPH_MODEL_VERSION}, nodes: ['a','b','c','d','e','f','z'].map((id, position) => ({id, cluster: id === 'z' ? 0 : position < 3 ? 1 : 2, articles: ['s1','s2','s3']})), links: [{source: 'a', target: 'b', strength: 999, articles: ['s1','s2','s3']}, {source: 'd', target: 'e', strength: 999, articles: ['s1','s2','s3']}], hyperedges: [{id: 'first', members: ['a','b','c'], weight: 6, articles: ['s1','s2','s3']}, {id: 'second', members: ['d','e','f'], weight: 6, articles: ['s1','s2','s3']}]};
-const python = '.trials/hypergraph-engine/Scripts/python.exe';
+// BNR_TRIALS_ROOT names a retained .trials folder outside this checkout (default: ./.trials).
+const python = (process.env.BNR_TRIALS_ROOT || '.trials') + '/hypergraph-engine/Scripts/python.exe';
 function fit(network, settings = {}) {
  const incidence = incidenceNetwork(network);
  return JSON.parse(execFileSync(python, ['scripts/incidence-service.py', '--fit'], {input: JSON.stringify({nodes: incidence.articleIds, groups: incidence.groups, resolution: settings.resolution || .02, trials: settings.trials || 2, seed: settings.seed || 42}), encoding: 'utf8'}));

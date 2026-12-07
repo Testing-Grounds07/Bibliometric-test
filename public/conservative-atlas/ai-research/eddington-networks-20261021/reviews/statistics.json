@@ -1,0 +1,49 @@
+{
+  "role": "statistics_reproducibility",
+  "candidate_sha256": "54b7553915976d30e066e2418a6462e9de72e92ac8c15b437b39e44ff6ec0aaa",
+  "decision": "accept_with_limits",
+  "major_objections": [],
+  "minor_objections": [
+    {
+      "id": "S01",
+      "issue": "comparisons.json reports each node total, common count and retention fractions, but not explicit unmatched-ID lists. Those lists are recoverable from the frozen graphs; adding them to a report supplement would improve R2 traceability.",
+      "required_for_current_descriptive_acceptance": false
+    }
+  ],
+  "scope": {
+    "reviewer": "Fresh separately delegated statistics/reproducibility agent; no methods review consulted.",
+    "instructions_read": ["SKILL.md", "core/workflow.md", "research/R1-core-methods.md", "research/R2-reliability.md", "research/R7-research-reasoning-and-governance.md", "docs/requests.md"],
+    "inspected": ["candidate.json and N01-N06", "protocol.json v2", "run-study.py", "runtime.json", "prepare-candidate.py", "check-independent.py", "check-manifest.json", "checker-readme.txt", "confirm-checker-v2.py", "independent-check-result-v2.json", "preflight.json", "source-inputs.json", "results-summary.json", "all nine variants' graph.json, analysis.json and seed-stability.json", "comparisons.json", "support-concentration.json", "literature/community-appraisal.json structural coverage"],
+    "executed": [
+      "Confirmed exact candidate SHA256 and all 72 candidate artifact bindings; confirmed retained raw-source, protocol, manifest, graph and analysis bindings and runtime production-script hash.",
+      "Reran the separately authored standard-library checker in memory against current v2 manifest and exact frozen source; all 5886 co-citation and 990 coupling potential pairs and all 10 weighted modularity scores reproduced. Fixture reproduced. Current rerun result equals the frozen v2 variants receipt.",
+      "Independently implemented contingency-table ARI with standard library; recalculated all 7 comparisons' common-node counts, retention fractions, linked intersections, edge Jaccards and both ARIs.",
+      "Recalculated all 90 seed-pair comparisons across 9 variants, including isolates in all-node comparisons and explicit linked-only comparison sets; confirmed counts and canonical linked-community numbers.",
+      "Verified every derived incidence row across all 9 source-input variants against exact raw records after reversible URL-prefix normalization and self-reference removal; independently reconstructed the primary 44-source boundary and 45-source coupling boundary.",
+      "Recomputed N02 support histogram and top exact supporter-set counts; recomputed N04 focal cosine ranking and maximum raw overlap.",
+      "Checked N06 structural appraisal coverage: 12 co-citation communities covering all 89 linked members and 6 coupling communities covering all 35 linked members, with no isolates included. This is not semantic validation."
+    ],
+    "execution_evidence": ["reviews/reproduce-statistics.py", "reviews/statistics-checks.json"],
+    "findings": {
+      "N01": "Numeric claims supported: 44 sources, 39 with observed references, 109 eligible nodes, 334 edges, 20 isolates, 12 canonical linked communities and 4 metadata-unavailable node IDs.",
+      "N02": "Numeric claims supported: 328 support-2 edges, 6 support-3 edges; largest exact supporter sets account for 88, 77 and 63 edges. Related-source interpretation remains outside statistical verification.",
+      "N03": "Numeric claims supported: 45 source nodes, 40 with observed references, 89 edges, 10 isolates, 6 linked communities; all 10 tested seed pairs have ARI 1.0.",
+      "N04": "Numeric ranking supported: culture/capital 4 shared references, cosine 0.12309149097933272; tensions 1 shared reference with denominator 2, cosine 0.10660035817780521; organizational communication design 5 shared references, cosine 0.09422229518055113. Semantic grouping/influence interpretation not validated here.",
+      "N05": "All stored comparisons independently reproduced on correctly aligned same-entity intersections. Adding focal yields ARI 1.0 on 89 commonly linked nodes, while all-common-node ARI is 0.9774692431819516. Threshold, weighting and broader-scope sensitivity claims are supported by the stored variants.",
+      "N06": "18-community appraisal coverage claim structurally supported; adequacy and truth of labels are outside this review.",
+      "optimization": "Primary co-citation linked-node minimum seed ARI is 0.8386303635349676, Q ranges 0.6997048675443461 to 0.7025349622278803. Canonical seed 11 is not the highest observed Q and was correctly selected by the declared first-seed rule. Primary coupling tested seeds agree at Q 0.6052990220067639. No convergence or global optimum is established."
+    },
+    "not_executed_or_not_assessed": ["No new source acquisition or source-identity adjudication", "No original-fulltext or semantic/theme appraisal", "No independent reconstruction of all sensitivity graphs", "No rerun of the production Leiden optimizer", "No stopping/convergence analysis beyond fixed 10 iterations", "No resolution scan", "No null-model or inferential significance testing", "No snapshot-wide source-file integrity claim"]
+  },
+  "required_limits": [
+    "Describe results as exploratory properties of the selected frozen ancestry inventory and observed indexed reference lists; no population or comprehensive-field inference.",
+    "Report 39/44 and 40/45 reference-bearing primary sources. Five empty observed reference lists in each primary scope remain unknown real bibliography coverage; 554/1562 whole-inventory empty lists likewise are not known absent bibliographies.",
+    "Keep raw counts, thresholds, denominators and isolates explicit: co-citation unscaled association strength with occurrence/support at least 2; coupling cosine uses all retained distinct observed references before edge thresholds.",
+    "Co-citation edge counts are dependent products of citing events, heavily concentrated in small exact supporter sets; do not treat 334 links as 334 independent scholarly judgments or infer significance from repeated support.",
+    "Five seeds at 10 fixed iterations test limited optimizer variability. Disclose co-citation seed variation, first-seed selection, fixed modularity gamma 1, unassessed convergence/resolution sensitivity and absence of global-optimum evidence.",
+    "Sensitivity ARIs are descriptive aligned intersections; retain changed node counts and common fractions. Whole-universe edge Jaccard becomes dominated by scope expansion. Neither metric establishes equivalent themes, corpus representativeness or inferential significance.",
+    "Primary all-pair construction and modularity checks do not imply independent reconstruction of all sensitivity variants, identity correctness, source completeness or semantic validation.",
+    "N04 labels and N06 thematic descriptors remain provisional. Small observed bibliography denominators can raise cosine proximity; shared references do not measure causal influence, conceptual importance or authors' intentions.",
+    "Preserve protocol v2's reversible syntax normalization, superseded attempt-1 artifacts and current hash bindings. Agent acceptance is scoped computational review; human expert approval remains not_assessed."
+  ]
+}

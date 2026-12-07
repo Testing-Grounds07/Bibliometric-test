@@ -1,0 +1,23 @@
+{
+  "root_protocol": {
+    "path": "protocol.json",
+    "sha256": "048d97689bedaef457c3506c93ccbbe746ad3a78349a44dbc583e690d97a68ba"
+  },
+  "appraisal_network_input_basename_resolution": [
+    {
+      "network": "co_primary",
+      "ambiguous_basename": "protocol.json",
+      "resolved_path": "results/co_primary/protocol.json",
+      "sha256": "0c979379ee21444a8c6a98ec96ca8a901e31ed1cffb16713c76fc6c7a6ce8c30",
+      "meaning": "BNR child-study protocol; same scientificdesign with distinctstudy ID"
+    },
+    {
+      "network": "coupling_primary",
+      "ambiguous_basename": "protocol.json",
+      "resolved_path": "results/coupling_primary/protocol.json",
+      "sha256": "97b7b3f16f1819b3ad650720142f3a8cdb3d0216da1a9b3e0db675db1c7e8af1",
+      "meaning": "BNR child-study protocol; same scientificdesign with distinctstudy ID"
+    }
+  ],
+  "frozen_candidate_unchanged": "54b7553915976d30e066e2418a6462e9de72e92ac8c15b437b39e44ff6ec0aaa"
+}

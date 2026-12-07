@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "input_sha256": {
+    "works-reviewed.json": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+    "mainpaths-reviewed.json": "03fec890e18446774ada76337e16dc07539a4f359369c06176aa7c853116fa43",
+    "edges-reviewed.json": "70fa087b5c1e1f0e9d1875d2d330b9c8292c3d95857dcead81f3df3544bc6a89",
+    "coverage.json": "44da5d7ddb59fff0b5d5745ddb3a4a3d1970ed6af8decfac2bb2c49d52916a0e"
+  },
+  "fixture": {
+    "passed": true,
+    "paths": 2,
+    "edges": 4,
+    "score": 2,
+    "ties": 2
+  },
+  "recomputed": {
+    "works": 1562,
+    "reachable": 1561,
+    "citation_edges": 5711,
+    "components": 1538,
+    "condensation_edges": 5403,
+    "sources": 782,
+    "path_count": 189242,
+    "global_score": 206288,
+    "optimal_ties": 2,
+    "key_routes": 3,
+    "key_route_seeds": 5,
+    "reference_list_states": {
+      "nonempty": 1008,
+      "duplicate_reference_entries": 0,
+      "self_links": 3,
+      "empty": 554
+    }
+  },
+  "raw_edge_scope": "ancestry",
+  "coverage_metadata_parsed": true,
+  "failures": []
+}

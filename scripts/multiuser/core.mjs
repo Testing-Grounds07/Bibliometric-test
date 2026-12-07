@@ -37,6 +37,12 @@ function number(value, fallback, minimum, maximum) {
 export function analysisSettings(input = {}) {
  const method = input.method || 'cocitation', algorithm = input.algorithm || 'leiden', model = input.networkModel || 'pairwise';
  if (!['cocitation', 'coupling', 'history'].includes(method) || !['leiden', 'infomap', 'hypergraph', 'sbm'].includes(algorithm) || !['pairwise', 'higher-order', 'hypergraph'].includes(model)) throw error('Unsupported analysis.');
+ const eligible=method==='cocitation'&&algorithm==='leiden'&&model==='pairwise';
+ const pairwiseBackend=input.pairwiseBackend===undefined?(eligible?'leidenalg':'ngraph'):input.pairwiseBackend;
+ if(!['ngraph','leidenalg'].includes(pairwiseBackend))throw error('Unsupported pairwise grouping implementation.');
+ const stoppingKeys=['cpmMaxIterations','cpmPatience','cpmTolerance'];
+ if(pairwiseBackend!=='leidenalg'&&stoppingKeys.some(key=>input[key]!==undefined))throw error('CPM stopping settings require the Python Leiden implementation.');
+ if(pairwiseBackend==='leidenalg'&&(method!=='cocitation'||algorithm!=='leiden'||model!=='pairwise'))throw error('Python Leiden requires co-citation, pairwise connections and Leiden/CPM. Choose a supported analysis profile.');
  if(input.members!=null&&!Array.isArray(input.members))throw error('Reference scope must be an array.');
  const members = input.members == null ? null : unique(input.members);
  if (members && (members.length > 1500 || members.some(id => typeof id !== 'string' || id.length > 300))) throw error('Invalid reference scope.');
@@ -51,7 +57,15 @@ export function analysisSettings(input = {}) {
  }
  else Object.assign(result, {threshold: integer(input.threshold, 10, 1, 1000), support: integer(input.support, 5, 1, 1000), members, order: model === 'pairwise' ? 2 : input.order === 'all' ? 'all' : integer(input.order, 3, 2, 1000), maximumOrder: integer(input.maximumOrder, 1000, 2, 1000)});
  if(method==='cocitation'&&result.order!=='all')result.maximumOrder=result.order;
- if (algorithm === 'leiden') result.resolution = input.resolution == null || input.resolution === '' || input.resolution === 'auto' ? 'auto' : number(input.resolution, null, .000001, 100);
+ if (algorithm === 'leiden') result.resolution = input.resolution == null || input.resolution === '' ? 'auto' : input.resolution === 'auto' ? 'auto' : number(input.resolution, null, .000001, 100);
+ if(eligible||input.pairwiseBackend!==undefined)result.pairwiseBackend=pairwiseBackend;
+ if(pairwiseBackend==='leidenalg'){
+  if(input.resolution===null||input.resolution==='')throw error('Choose Auto CPM or enter a numeric level of detail; null and empty values are invalid.');
+  if(result.resolution==='auto'&&(result.seed!==42||result.trials!==10))throw error('Python Auto CPM uses its fixed seed 42 and ten full-data search starts. Choose those settings or a numeric level of detail.');
+  for(const key of stoppingKeys)if(input[key]!==undefined&&(input[key]===null||!['number','string'].includes(typeof input[key])||input[key]===''))throw error('Invalid Python CPM stopping setting.');
+  Object.assign(result,{pairwiseBackend,cpmMaxIterations:integer(input.cpmMaxIterations,100,1,500),cpmPatience:integer(input.cpmPatience,6,1,20),cpmTolerance:number(input.cpmTolerance,1e-9,0,1e-4)});
+  if(result.cpmPatience>result.cpmMaxIterations)throw error('CPM patience cannot exceed the maximum number of iterations.');
+ }
  if (algorithm === 'infomap') result.markovTime = number(input.markovTime, 1, .01, 100);
  if (algorithm === 'hypergraph') {
   result.hypergraphObjective = input.hypergraphObjective || 'linear';
@@ -63,6 +77,18 @@ export function analysisSettings(input = {}) {
  }
  if (algorithm === 'sbm') result.selectedLevel = integer(input.selectedLevel, 0, 0, 100);
  return result;
+}
+export function updatedAnalysisSettings(saved,updates){
+ const next={...saved,...updates};
+ const changedProfile=['method','algorithm','networkModel'].some(key=>updates[key]!==undefined&&updates[key]!==saved[key]);
+ if(updates.pairwiseBackend==='ngraph'||updates.pairwiseBackend===undefined&&changedProfile){
+  for(const key of ['pairwiseBackend','cpmMaxIterations','cpmPatience','cpmTolerance'])if(!Object.hasOwn(updates,key))delete next[key];
+ }
+ // Field-free retained maps predate Python admission. An ordinary adjustment
+ // keeps that implementation; only an explicit implementation/profile change
+ // can create a new definition.
+ if(!changedProfile&&(next.method||'cocitation')==='cocitation'&&(next.algorithm||'leiden')==='leiden'&&(next.networkModel||'pairwise')==='pairwise'&&saved.pairwiseBackend===undefined&&updates.pairwiseBackend===undefined)next.pairwiseBackend='ngraph';
+ return analysisSettings(next);
 }
 export function workInputs(works) {
  return [...works].map(work => ({...work,...(Array.isArray(work.referenced_works)?{referenced_works:unique(work.referenced_works)}:{})})).sort((left, right) => left.id.localeCompare(right.id));

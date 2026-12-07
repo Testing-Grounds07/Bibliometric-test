@@ -1,0 +1,32 @@
+{
+  "reason": "Direct source readback detected DuckDB-vs-PyArrow representations in earlier passes0/1: map cells and timestamp precision/timezone. Complete matched rows have been rematerialized from exact snapshot locators with one lossless physical-value convention. Earlier records/receipts remain retained. Citation IDs, reference lists and source selection unchanged.",
+  "checks": [
+    {
+      "pass": 0,
+      "records": 1,
+      "changed_non_citation_metadata_rows": 1,
+      "fields": [
+        "created_date",
+        "ids",
+        "updated_date"
+      ]
+    },
+    {
+      "pass": 1,
+      "records": 50,
+      "changed_non_citation_metadata_rows": 50,
+      "fields": [
+        "created_date",
+        "ids",
+        "updated_date"
+      ]
+    },
+    {
+      "pass": 2,
+      "records": 1511,
+      "changed_non_citation_metadata_rows": 0,
+      "fields": []
+    }
+  ],
+  "full_source_hashing": "not_assessed"
+}

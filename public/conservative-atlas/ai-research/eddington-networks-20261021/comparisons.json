@@ -1,0 +1,128 @@
+[
+  {
+    "base": "co_primary",
+    "other": "co_focal_included",
+    "nodes": [
+      109,
+      121
+    ],
+    "common_nodes": 109,
+    "common_fraction": [
+      1.0,
+      0.9008264462809917
+    ],
+    "edge_jaccard_entire_declared_universes": 0.9277777777777778,
+    "partition_ari_common_nodes": 0.9774692431819516,
+    "common_linked_nodes": 89,
+    "partition_ari_common_linked_nodes": 1.0,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  },
+  {
+    "base": "co_primary",
+    "other": "co_support1",
+    "nodes": [
+      109,
+      109
+    ],
+    "common_nodes": 109,
+    "common_fraction": [
+      1.0,
+      1.0
+    ],
+    "edge_jaccard_entire_declared_universes": 0.33703329969727547,
+    "partition_ari_common_nodes": 0.4287605172760084,
+    "common_linked_nodes": 89,
+    "partition_ari_common_linked_nodes": 0.5455845175097483,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  },
+  {
+    "base": "co_primary",
+    "other": "co_cosine",
+    "nodes": [
+      109,
+      109
+    ],
+    "common_nodes": 109,
+    "common_fraction": [
+      1.0,
+      1.0
+    ],
+    "edge_jaccard_entire_declared_universes": 1.0,
+    "partition_ari_common_nodes": 0.8828748122280965,
+    "common_linked_nodes": 89,
+    "partition_ari_common_linked_nodes": 0.8775604791740745,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  },
+  {
+    "base": "co_primary",
+    "other": "co_broad",
+    "nodes": [
+      109,
+      7926
+    ],
+    "common_nodes": 109,
+    "common_fraction": [
+      1.0,
+      0.013752207923290436
+    ],
+    "edge_jaccard_entire_declared_universes": 0.0019641859507777354,
+    "partition_ari_common_nodes": 0.4678804867412984,
+    "common_linked_nodes": 89,
+    "partition_ari_common_linked_nodes": 0.5387228246320042,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  },
+  {
+    "base": "coupling_primary",
+    "other": "coupling_support2",
+    "nodes": [
+      45,
+      45
+    ],
+    "common_nodes": 45,
+    "common_fraction": [
+      1.0,
+      1.0
+    ],
+    "edge_jaccard_entire_declared_universes": 0.4044943820224719,
+    "partition_ari_common_nodes": 0.5852207177120651,
+    "common_linked_nodes": 26,
+    "partition_ari_common_linked_nodes": 0.7646239554317549,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  },
+  {
+    "base": "coupling_primary",
+    "other": "coupling_raw",
+    "nodes": [
+      45,
+      45
+    ],
+    "common_nodes": 45,
+    "common_fraction": [
+      1.0,
+      1.0
+    ],
+    "edge_jaccard_entire_declared_universes": 1.0,
+    "partition_ari_common_nodes": 0.8547197117671467,
+    "common_linked_nodes": 35,
+    "partition_ari_common_linked_nodes": 0.8413231196490809,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  },
+  {
+    "base": "coupling_primary",
+    "other": "coupling_broad",
+    "nodes": [
+      45,
+      1562
+    ],
+    "common_nodes": 45,
+    "common_fraction": [
+      1.0,
+      0.02880921895006402
+    ],
+    "edge_jaccard_entire_declared_universes": 0.002076382894337774,
+    "partition_ari_common_nodes": 0.2510063665172581,
+    "common_linked_nodes": 35,
+    "partition_ari_common_linked_nodes": 0.2813794480211608,
+    "limit": "Descriptive aligned intersection; changed universes/isolates reported. Not statistical significance or equivalent thematic meaning."
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "method": "co_citation",
+  "counting": "full",
+  "normalization": "cosine",
+  "min_support": 2,
+  "min_occurrence": 2,
+  "min_weight": 0
+}

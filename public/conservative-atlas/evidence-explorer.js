@@ -390,6 +390,10 @@
       job = workerTask(kind, structuredClone(current), options);
       let result = await job.promise;
       if (ticket !== generation) return;
+      if (result?._studyContinuation) {
+        record3.status = "Completed and saved: " + result._studyContinuation.title + ". The retained analytical network is unchanged.";
+        return;
+      }
       if (kind === "temporal") {
         const selected = algorithm(current);
         if (selected !== "leiden" || result.networkModel === "hypergraph") {
@@ -1485,7 +1489,7 @@
           return;
         }
         status.hidden = false;
-        const coupling2 = graph3.canvasKind === "coupling";
+        const coupling2 = graph3.canvasKind === "coupling" || graph3.studyDisplay?.hypergraphKind === "coupling";
         if (cachedGraph !== graph3) {
           cachedGraph = graph3;
           cachedError = null;
@@ -1955,6 +1959,10 @@
       job2 = kind === "sources" ? window.ATLAS_COMMUNITIES.startReliability(evidence, articleIds, 10, progress, { mode: "sources", seedOffset: 2e3 }) : window.ATLAS_COMMUNITIES.startSettings(evidence, articleIds, kind, progress);
       const result = await job2.promise;
       if (ticket !== generation2 || selected !== graph2) return;
+      if (result?._studyContinuation) {
+        record3.status = "Completed and saved: " + result._studyContinuation.title + ". Inspect the saved output; the original grouping is unchanged.";
+        return;
+      }
       if (kind === "sources") {
         record3.source = result;
         graph2.sourceReliability = result;
@@ -2063,7 +2071,7 @@
     controls.className = "reliability-controls";
     panel2.append(element2("p", "Compare settings; apply a result to update the map."));
     const readOnly = window.BIBLIOMAP?.active && window.BIBLIOMAP.canCompute === false;
-    action(controls, report ? "Rerun Auto settings" : "Find stable settings", () => run2("auto"), record3.running || !graph2.links.length || readOnly).id = "validationSettings";
+    action(controls, graph2.studyDisplay ? "Compare detail levels" : report ? "Rerun Auto settings" : "Find stable settings", () => run2("auto"), record3.running || !graph2.links.length || readOnly).id = "validationSettings";
     if (settingsAlgorithm(graph2) === "hypergraph") action(controls, "Compare experimental objectives", () => run2("objectives"), record3.running || !graph2.links.length || readOnly);
     action(controls, "Check evidence sensitivity", () => run2("sensitivity"), record3.running || !graph2.links.length || readOnly);
     if (isCouplingGraph(graph2)) action(controls, "Check source sampling \xB7 10", () => run2("sources"), record3.running || !graph2.links.length || readOnly);
@@ -2163,7 +2171,11 @@
   async function prepareScientificExport(graph3) {
     const record3 = recordsByGraph.get(graph3), sources = record3 ? await fullEvidence(record3) : Object.values(window.ATLAS_DATA?.articles || {});
     graph3.scientificManifest = await createScientificManifest(graph3, sources);
+    retainStudyIdentity(graph3, graph3.scientificManifest);
     return graph3.scientificManifest;
+  }
+  function retainStudyIdentity(graph3, manifest) {
+    if (graph3._studyView) manifest.retainedEngine = { ...structuredClone(graph3._studyView), projectId: graph3._projectId, checks: structuredClone(graph3._studyChecks || []), scope: "Canvas display export. Download the retained engine artifacts from Files & report for original analytical bytes and checksums." };
   }
   if (typeof window !== "undefined") window.ATLAS_SCIENCE = { prepareExport: prepareScientificExport, cancel: cancelScience };
   function stop(record3) {
@@ -2248,6 +2260,10 @@
         });
       } else result = await workerTask2(record3, kind, options);
       if (ticket !== record3.ticket) return;
+      if (result?._studyContinuation) {
+        record3.status.textContent = "Completed and saved: " + result._studyContinuation.title + ". Open the saved result for its exact scope and output.";
+        return;
+      }
       if (kind === "construction" && !window.BIBLIOMAP?.active) {
         await loadCommunities();
         if (ticket !== record3.ticket) return;
@@ -2272,6 +2288,7 @@
       }
       if (ticket !== record3.ticket) return;
       if (kind === "manifest") {
+        retainStudyIdentity(record3.graph, result);
         record3.graph.scientificManifest = result;
         const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" })), anchor = element3("a");
         anchor.href = url;
@@ -2457,6 +2474,7 @@
     return node2;
   };
   var percent3 = (value) => (value * 100).toFixed(1) + "%";
+  var isCoreSharedCanvas = (graph3) => Boolean(graph3?._studyView && graph3.studyDisplay);
   var algorithm2 = (graph3) => ["infomap", "hypergraph", "sbm", "trial"].includes(graph3.clustering?.algorithm) ? graph3.clustering.algorithm : "leiden";
   var method2 = (graph3) => (algorithm2(graph3) === "sbm" ? "Nested block model \xB7 level " + ((graph3.clustering.selectedLevel || 0) + 1) : algorithm2(graph3) === "infomap" ? "Infomap \xB7 Markov time " + (graph3.clustering.markovTime || 1) : algorithm2(graph3) === "hypergraph" ? "Hypergraph \xB7 " + (graph3.clustering.hypergraphObjective || "linear") : graph3.resolution == null ? "Preparing network" : "Leiden CPM \xB7 " + Number(graph3.resolution.toPrecision(4))) + (graph3.networkModel === "hypergraph" && algorithm2(graph3) !== "hypergraph" ? isIncidenceModel(graph3) ? " \xB7 incidence" : " \xB7 legacy projection" : "");
   var pendingMethod = () => document.getElementById("clusteringMethod")?.value !== algorithm2(activeGraph) || document.getElementById("networkModel")?.value === "hypergraph" !== (activeGraph?.networkModel === "hypergraph" || algorithm2(activeGraph) === "hypergraph") || algorithm2(activeGraph) === "hypergraph" && ["mixed", "leiden-seeded", "group-moves", "annealing"].includes(document.getElementById("clusteringSearch")?.value) && document.getElementById("clusteringSearch").value !== (activeGraph.clustering?.hypergraphSearch || "mixed");
@@ -2512,7 +2530,7 @@
     articleIds2 = ids;
     bundles2 = sourceBundles;
     if (!records3.has(graph3)) {
-      const restored = graph3.reliability?.algorithm === algorithm2(graph3) ? graph3.reliability : null;
+      const restored = !isCoreSharedCanvas(graph3) && graph3.reliability?.algorithm === algorithm2(graph3) ? graph3.reliability : null;
       records3.set(graph3, { result: restored, running: false, status: restored ? "Restored completed check: " + restored.samples + " resamples using " + restored.method + "." : "" });
     }
     draw4();
@@ -2522,7 +2540,7 @@
   function scheduleQuickCheck() {
     const graph3 = activeGraph, record3 = records3.get(graph3);
     if (!automaticNavigationAllowed(graph3)) return;
-    if (graph3.linkedBrowse || graph3.collaboration || graph3.semantic || graph3.temporalSelection || graph3.temporalSeries) return;
+    if (graph3._studyView || graph3.linkedBrowse || graph3.collaboration || graph3.semantic || graph3.temporalSelection || graph3.temporalSeries) return;
     if (window.ATLAS_TRIAL_WORKSPACE && !graph3.trial) return;
     if ((!window.BIBLIOMAP?.active || window.BIBLIOMAP.canCompute !== false) && settingsValidationState(graph3) === "idle" && algorithm2(graph3) !== "sbm" && !record3.result && !record3.running && !record3.autoAttempted && !pendingMethod() && graph3.nodes.some((node2) => node2.cluster > 0)) {
       clearTimeout(autoTimer2);
@@ -2545,8 +2563,9 @@
   }
   async function run4(samples) {
     if (!navigationReady(activeGraph)) return;
+    const core = Boolean(activeGraph?._studyView && activeGraph.studyDisplay);
     if (activeGraph?.collaboration || activeGraph?.semantic || activeGraph?.temporalSelection) return;
-    if (pendingMethod() || window.BIBLIOMAP?.active && window.BIBLIOMAP.canCompute === false) return;
+    if (!core && pendingMethod() || window.BIBLIOMAP?.active && window.BIBLIOMAP.canCompute === false) return;
     cancelCanvasSettings();
     clearTimeout(autoTimer2);
     records3.get(activeGraph).autoAttempted = true;
@@ -2557,7 +2576,7 @@
     record3.result = null;
     graph3.reliability = null;
     window.ATLAS_EVIDENCE?.recordCanvasReliability(graph3, null);
-    record3.status = "Preparing " + (graph3.trial?.result.definition.name || method2(graph3)) + " resampling\u2026";
+    record3.status = core ? "Preparing " + samples + " connection-incidence draws on the fixed saved nodes\u2026" : "Preparing " + (graph3.trial?.result.definition.name || method2(graph3)) + " resampling\u2026";
     draw4();
     try {
       if (!graph3.trial) await loadCommunities();
@@ -2571,6 +2590,10 @@
       job3 = graph3.trial ? startTrialReliability(structuredClone({ ...graph3, bundles: bundles2 }), samples, progress) : window.ATLAS_COMMUNITIES.startReliability(structuredClone({ ...graph3, bundles: bundles2 }), articleIds2, samples, progress);
       const result = await job3.promise;
       if (ticket !== generation3) return;
+      if (result?._studyContinuation) {
+        record3.status = "Completed and saved: " + result._studyContinuation.title + ". No per-cluster recovery rating was calculated.";
+        return;
+      }
       record3.result = result;
       graph3.reliability = result;
       window.ATLAS_EVIDENCE?.recordCanvasReliability(graph3, result);
@@ -2605,6 +2628,10 @@
       panel3.dataset.preliminary = "false";
       graph3.reliabilityState = "not-assessed";
       panel3.replaceChildren(element4("summary", "Temporal window validation"), element4("p", "Independent publication windows are descriptive, not a reliability or significance test. Per-window persisted audits are not implemented; no parent validation is inherited."));
+      return;
+    }
+    if (isCoreSharedCanvas(graph3)) {
+      drawCoreShared(graph3, record3);
       return;
     }
     if (graph3.collaboration) {
@@ -2684,6 +2711,34 @@
       details.append(element4("p", result.samples + " resamples \xB7 " + result.method + " \xB7 " + result.restarts + " starts each. Resampling unit: " + result.resamplingUnit + "."), element4("p", "Recovery is best Jaccard overlap: intersection divided by union. Lost members, splits and merges lower it. Retention measures members still clustered. Percentiles describe observed resampling spread, not confidence intervals."), element4("p", result.limitations), element4("p", RELIABILITY_RULES));
       panel3.append(details);
     }
+    mountScience(panel3, graph3, Object.values(window.ATLAS_DATA?.articles || {}), { selectNode: (id) => {
+      window.atlasSharedCanvas.selectSource(id);
+      revealSection(document.getElementById("details"), true);
+    } });
+  }
+  function drawCoreShared(graph3, record3) {
+    const construction = graph3.engineDefinition?.method, coupling2 = construction === "bibliographic_coupling", supported = ["co_citation", "bibliographic_coupling"].includes(construction) && graph3.networkModel !== "hypergraph";
+    panel3.dataset.validationMode = "core-shared";
+    panel3.dataset.validationState = "not-assessed";
+    panel3.dataset.validationOutcome = "";
+    panel3.dataset.validationStatus = "Cluster stability not assessed. " + (record3.status || "Connection sensitivity runs only when requested.");
+    panel3.dataset.preliminary = "false";
+    graph3.reliabilityState = "not-assessed";
+    graph3.reliability = null;
+    record3.result = null;
+    panel3.replaceChildren(element4("summary", "Connection sensitivity & saved-group positions"), element4("p", "Cluster stability: not assessed. These checks do not rerun the grouping algorithm or measure group recovery. No automatic resampling runs for this saved result."));
+    panel3.append(element4("p", supported ? (coupling2 ? "Resamples shared-reference incidence events: each observed reference is one event connecting papers that cite it." : "Resamples source-paper citation incidence events: each observed eligible source paper supplies its recorded references.") + " The saved node identities stay fixed; connection counts, weights and their denominators are reconstructed for each draw. This conditional event diagnostic is not a corpus bootstrap, a confidence interval or thematic validation." : "The quick connection-incidence diagnostic is available for saved pairwise co-citation and bibliographic-coupling networks. This construction needs its own explicit diagnostic plan; no pairwise substitute is used."));
+    const controls = element4("div");
+    controls.className = "reliability-controls";
+    const unavailable = !supported || window.BIBLIOMAP?.active && window.BIBLIOMAP.canCompute === false;
+    action2(controls, "Connection sensitivity \xB7 10 draws", () => run4(10), record3.running || unavailable).id = "validationQuick";
+    action2(controls, "Connection sensitivity \xB7 50 draws", () => run4(50), record3.running || unavailable).id = "validationFull";
+    action2(controls, "Cancel connection check", cancelCanvasReliability, !record3.running).hidden = !record3.running;
+    panel3.append(controls);
+    const status = element4("p", record3.status || (unavailable ? "An explicit method-specific plan or editor access is required." : "Not run. Choose an explicit number of draws above."));
+    status.className = "reliability-progress";
+    status.setAttribute("role", "status");
+    panel3.append(status, element4("p", "Even 10 draws can exceed the saved study\u2019s workload or memory budget. A resource-limit failure is retained without a completed result. Use Advanced steps to review a separate, explicitly bounded analysis; limits and evidence are never changed automatically."));
     mountScience(panel3, graph3, Object.values(window.ATLAS_DATA?.articles || {}), { selectNode: (id) => {
       window.atlasSharedCanvas.selectSource(id);
       revealSection(document.getElementById("details"), true);
@@ -3351,8 +3406,8 @@
         if (parent.temporalSelection) throw Error("Return to the full pinned map first. Completed windows are read-only analytical views.");
         let settings;
         if (stage === "temporal-series") {
-          temporalSupport(parent);
-          settings = temporalSettings({ from: +from.value, to: +to.value, width: +width.value, step: +step.value, universe: universe.value, resolution: +cpm.value, seed: +seed.value, algorithm: parent.clustering?.algorithm === "Leiden CPM" ? "leiden" : parent.clustering?.algorithm || "leiden" });
+          if (!parent.studyDisplay) temporalSupport(parent);
+          settings = temporalSettings({ from: +from.value, to: +to.value, width: +width.value, step: +step.value, universe: universe.value, resolution: +cpm.value, seed: +seed.value, algorithm: parent.studyDisplay ? "leiden" : parent.clustering?.algorithm === "Leiden CPM" ? "leiden" : parent.clustering?.algorithm || "leiden" });
         } else settings = burstSettings({ kind: burstKind.value, from: +from.value, to: +to.value, penalty: +penalty.value, scale: +scale.value, excludeLatest: exclude.checked });
         let result;
         if (window.BIBLIOMAP?.active) {
@@ -3366,6 +3421,10 @@
           result = await local(stage, parent, evidence.articles, settings, generation5);
         }
         if (generation5 !== ticket || canvas.graph() !== parent || window.ATLAS_DATA.summary.corpus_id !== corpus) return;
+        if (result?._studyContinuation) {
+          status.textContent = "Completed and saved: " + result._studyContinuation.title + ". Open the result to inspect each retained period.";
+          return;
+        }
         if (stage === "temporal-series") {
           parent.temporalSeries = result;
           window.ATLAS_DESCRIPTIONS?.sync(parent);
@@ -4354,7 +4413,12 @@
         if (progress2) progress2.textContent = message;
       });
       communityJob.promise.then((value) => {
-        if (ticket2 === generation4) onResult(request.action === "compare-coupling" ? { audit: value } : { stability: value });
+        if (ticket2 !== generation4) return;
+        if (value?._studyContinuation) {
+          if (progress2) progress2.textContent = "Completed and saved: " + value._studyContinuation.title + ". See the retained output for its scope.";
+          return;
+        }
+        onResult(request.action === "compare-coupling" ? { audit: value } : { stability: value });
       }).catch((problem) => {
         if (progress2) progress2.textContent = analysisErrorMessage(problem);
       });

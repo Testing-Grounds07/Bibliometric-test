@@ -48,12 +48,12 @@ export function articleConnectorStyle(highlighted, id){return highlighted===id?{
 if(typeof window!=='undefined'){
  window.coCitationCombinations=combinationsForEdge;
  window.openClusterCombinationLayers=options=>window.openCoCitationLayers({...options,bundles:[],order:'all',providedGroups:options.groups});
- window.openCoCitationLayers=({edge,bundles=[],nodes,order,maximumOrder,minimumSupport=5,nodeColor,sourceArticles,providedGroups,total,clusterLabel,clusterId,coupling=false,initialSize,initialCombination})=>{
+ window.openCoCitationLayers=({edge,bundles=[],nodes,order,maximumOrder,minimumSupport=5,nodeColor,sourceArticles,providedGroups,total,clusterLabel,clusterId,coupling=false,initialSize,initialCombination,graph=window.atlasSharedCanvas?.graph()})=>{
   const previousFocus=document.activeElement,index=new Map(nodes.map(node=>[node.id,node]));
   const make=(tag,content='',className='')=>{const element=document.createElement(tag);element.textContent=content;element.className=className;return element;};
   const svgElement=(tag,attributes,parent)=>{const element=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attributes))element.setAttribute(key,value);parent.append(element);return element;};
   const dialog=make('dialog','','exploded-dialog exploded-continuous');dialog.setAttribute('aria-label','Exploded co-citation combinations');
-  const header=make('header'),heading=make('div');heading.append(make('h2',providedGroups?'Inside '+clusterLabel:'Inside this connection'),make('p','Scroll to focus a layer and update its articles. Each layer is one exact '+(coupling?'shared-reference group':'combination')+'; dotted guides show article identity, not citation relationships.'));
+  const header=make('header'),heading=make('div'),clusterHighlight=make('div','','exploded-cluster-important');heading.append(make('h2',providedGroups?'Inside '+clusterLabel:'Inside this connection'),make('p','Scroll to focus a layer and update its articles. Each layer is one exact '+(coupling?'shared-reference group':'combination')+'; dotted guides show article identity, not citation relationships.'),clusterHighlight);if(clusterId)window.ATLAS_HIGHLIGHTS?.mountCluster(clusterHighlight,graph,clusterId);
   const close=make('button','Return to network','exploded-return');close.type='button';header.append(heading,close);dialog.append(header);
   const controls=make('div','','exploded-controls'),orderLabel=make('label','Combination size '),orderSelect=make('select'),counter=make('span','','exploded-counter');counter.setAttribute('role','status');
   const maximum=Math.min(maximumOrder||Infinity,Math.max(2,...bundles.map(bundle=>bundle.members.length)));
@@ -104,7 +104,17 @@ if(typeof window!=='undefined'){
    const point=points.get(id),node=index.get(id),marker=svgElement('g',{'data-layer-member':id,'data-included':String(included),'data-tracked-context':String(extra)},plane);
    svgElement('circle',{cx:point.x,cy:point.y,r:included?7:4,fill:included&&nodeColor?nodeColor(node):'var(--surface)',stroke:included?'var(--ink)':'var(--muted)','stroke-width':1.2,opacity:included?1:.25},marker);svgElement('title',{},marker).textContent=(included?'Member: ':'Context only: ')+(node?.label||id);
    if(included)svgElement('text',{x:point.x+9,y:point.y+3,fill:'var(--ink)','font-size':9},marker).textContent=memberLabel(id);
+   decorateLayerHighlight(marker,id,included?7:4);
    updateGuide(id,position);return marker;
+  }
+  function decorateLayerHighlight(marker,id,radius){const point=points.get(id);marker.querySelector('.exploded-importance')?.remove();if(!point)return;const wrapper=svgElement('g',{class:'exploded-importance',transform:`translate(${point.x} ${point.y})`,'pointer-events':'none'},marker);window.ATLAS_HIGHLIGHTS?.decorateNode(wrapper,graph,index.get(id),radius);}
+  function refreshHighlights(){
+   if(closing||window.atlasSharedCanvas?.graph()!==graph)return;
+   const focused=document.activeElement,article=details.contains(focused)?focused.closest('[data-highlight-article]')?.dataset.highlightArticle:null,clusterFocus=clusterHighlight.contains(focused);
+   for(const marker of stage.querySelectorAll('[data-layer-member]')){const included=marker.dataset.included==='true',tracked=marker.dataset.layerMember===trackedArticle;decorateLayerHighlight(marker,marker.dataset.layerMember,tracked?(included?9:6):included?7:4);}
+   for(const control of details.querySelectorAll('[data-highlight-article]')){const id=control.dataset.highlightArticle;control.replaceChildren();window.ATLAS_HIGHLIGHTS?.mountArticle(control,graph,id,{label:index.get(id)?.label||id});window.ATLAS_HIGHLIGHTS?.decorateRow?.(control.closest('li'),graph,index.get(id)||id);}
+   clusterHighlight.replaceChildren();if(clusterId)window.ATLAS_HIGHLIGHTS?.mountCluster(clusterHighlight,graph,clusterId);
+   if(article)details.querySelector(`[data-highlight-article="${CSS.escape(article)}"] button`)?.focus({preventScroll:true});else if(clusterFocus)clusterHighlight.querySelector('button')?.focus({preventScroll:true});scheduleConnectors();
   }
   function syncTrackedArticle(previousId){
    dialog.classList.toggle('has-tracked-article',!!trackedArticle);articleSelect.title=trackedArticle?(index.get(trackedArticle)?.label||trackedArticle):'Choose an article to highlight it across all layers.';
@@ -113,16 +123,17 @@ if(typeof window!=='undefined'){
    if(previousId&&previousId!==trackedArticle){const occurrences=[...stage.querySelectorAll('[data-layer-member]')].filter(marker=>marker.dataset.layerMember===previousId).map(marker=>Number(marker.closest('[data-layer]').dataset.layer)),guide=guideRanges.get(previousId);if(guide){if(!occurrences.length){guide.line.remove();guideRanges.delete(previousId);}else{guide.first=Infinity;guide.last=-Infinity;for(const position of occurrences)updateGuide(previousId,position);}}}
    for(const marker of stage.querySelectorAll('[data-layer-member]')){
     const tracked=marker.dataset.layerMember===trackedArticle,included=marker.dataset.included==='true',circle=marker.querySelector('circle');marker.classList.toggle('is-tracked-article',tracked);circle.setAttribute('r',tracked?(included?9:6):included?7:4);
+    decorateLayerHighlight(marker,marker.dataset.layerMember,tracked?(included?9:6):included?7:4);
     let label=marker.querySelector('text');if(tracked&&!label){const point=points.get(trackedArticle);label=svgElement('text',{x:point.x+9,y:point.y+3,fill:'var(--ink)','font-size':9},marker);label.textContent=memberLabel(trackedArticle);}else if(!tracked&&!included)label?.remove();
    }
    for(const [id,guide]of guideRanges)guide.line.classList.toggle('is-tracked-guide',id===trackedArticle);
    focusArticle(null);
   }
   function articleRow(id){
-   const item=make('li');item.dataset.articleRow=id;item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','Locate '+(index.get(id)?.label||id)+' on the layer');item.append(make('strong',memberLabel(id)+(!providedGroups&&[edge.source,edge.target].includes(id)?' · anchor':'')+' — '),document.createTextNode(index.get(id)?.label||id));
-   if(id===trackedArticle)item.append(make('span','Tracked','tracked-article-badge'));
-   const node=index.get(id);if(node?.deduplicationNote){const note=make('small','Combined records · '+node.yearLabel,'deduplication-note');note.title=node.deduplicationNote;item.append(note);}
-   item.onpointerenter=()=>focusArticle(id);item.onpointerleave=()=>focusArticle(null);item.onfocus=()=>focusArticle(id);item.onblur=()=>focusArticle(null);const locate=()=>{centerLayer(selected);focusArticle(id);};item.onclick=locate;item.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();locate();}};return item;
+   const item=make('li'),button=make('button','','exploded-article-row');item.dataset.articleRow=id;button.type='button';button.setAttribute('aria-label','Locate '+(index.get(id)?.label||id)+' on the layer');button.append(make('strong',memberLabel(id)+(!providedGroups&&[edge.source,edge.target].includes(id)?' · anchor':'')+' — '),document.createTextNode(index.get(id)?.label||id));
+   if(id===trackedArticle)button.append(make('span','Tracked','tracked-article-badge'));
+   const node=index.get(id);if(node?.deduplicationNote){const note=make('small','Combined records · '+node.yearLabel,'deduplication-note');note.title=node.deduplicationNote;button.append(note);}
+   item.onpointerenter=()=>focusArticle(id);item.onpointerleave=()=>focusArticle(null);button.onfocus=()=>focusArticle(id);button.onblur=()=>focusArticle(null);const locate=()=>{centerLayer(selected);focusArticle(id);};button.onclick=locate;button.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();locate();}};item.append(button);const highlight=make('span','','exploded-article-important');highlight.dataset.highlightArticle=id;window.ATLAS_HIGHLIGHTS?.mountArticle(highlight,graph,id,{label:node?.label||id});item.append(highlight);window.ATLAS_HIGHLIGHTS?.decorateRow?.(item,graph,node||id);return item;
   }
   function inspect(position){
    selected=position;focusArticle(null);spotlight(position);details.replaceChildren();details.scrollTop=0;focusStatus.textContent=(coupling?'Reference group ':'Combination ')+combinationNumber(position)+' in focus';const group=groups[position];if(announced)window.dispatchEvent(new CustomEvent('atlas:exploded-change',{detail:descriptor()}));
@@ -167,6 +178,6 @@ if(typeof window!=='undefined'){
   function finish(){observer?.disconnect();resizeObserver?.disconnect();cancelAnimationFrame(connectorFrame);cancelAnimationFrame(fillFrame);cancelAnimationFrame(scrollFocusFrame);window.removeEventListener('resize',followResize);document.body.classList.remove('exploded-open');dialog.remove();window.ATLAS_EXPLODED=null;window.dispatchEvent(new CustomEvent('atlas:exploded-close'));previousFocus?.focus({preventScroll:true});}
   function dismiss(){if(closing)return;closing=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('motion-paused')){dialog.close();return;}dialog.classList.add('is-closing');setTimeout(()=>dialog.close(),360);}
   close.onclick=dismiss;orderSelect.onchange=()=>reset();matchingOnly.onchange=()=>reset({preserve:true,animate:false});articleSelect.onchange=()=>{const previousId=trackedArticle;trackedArticle=articleSelect.value||null;if(matchingOnly.checked){reset({preserve:true,animate:false});return;}matchingOnly.disabled=!trackedArticle;syncTrackedArticle(previousId);if(groups.length)inspect(selected);};dialog.addEventListener('cancel',event=>{event.preventDefault();dismiss();});dialog.addEventListener('close',finish,{once:true});stage.addEventListener('scroll',followScroll,{passive:true});details.addEventListener('scroll',scheduleConnectors,{passive:true});dialog.addEventListener('scroll',scheduleConnectors,{passive:true});stage.addEventListener('animationend',followResize);window.addEventListener('resize',followResize);
-  document.body.append(dialog);document.body.classList.add('exploded-open');dialog.showModal();window.ATLAS_EXPLODED={descriptor,dialog,close:()=>new Promise(resolve=>{if(!dialog.open){resolve();return;}dialog.addEventListener('close',resolve,{once:true});dismiss();})};reset();resizeObserver=new ResizeObserver(followResize);resizeObserver.observe(body);resizeObserver.observe(stage);resizeObserver.observe(details);announced=true;window.dispatchEvent(new CustomEvent('atlas:exploded-open',{detail:descriptor()}));
+  document.body.append(dialog);document.body.classList.add('exploded-open');dialog.showModal();window.ATLAS_EXPLODED={descriptor,dialog,refreshHighlights,close:()=>new Promise(resolve=>{if(!dialog.open){resolve();return;}dialog.addEventListener('close',resolve,{once:true});dismiss();})};reset();resizeObserver=new ResizeObserver(followResize);resizeObserver.observe(body);resizeObserver.observe(stage);resizeObserver.observe(details);announced=true;window.dispatchEvent(new CustomEvent('atlas:exploded-open',{detail:descriptor()}));
  };
 }

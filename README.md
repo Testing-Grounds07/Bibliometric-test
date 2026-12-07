@@ -2,6 +2,10 @@
 
 OpenAlex-powered bibliometric analysis prototype.
 
+The [official BiblioMap and AI skill inventory](docs/OFFICIAL-CAPABILITY-INVENTORY.md) is the shared capability reference (version 1.1, approved October 23, 2026). It includes analysis families, network/score/search choices, time options, companion workflows, and separate BiblioMap/AI skill availability.
+
+The [backend unification plan](docs/UNIFIED-ANALYTICAL-ENGINE-UPGRADE-PLAN.md) and [coverage ledger](docs/UNIFIED-ENGINE-COVERAGE-LEDGER.md) track shared-engine implementation and verification. The [live activation receipt](docs/LIVE-ACTIVATION-2026-10-25.md) records the protected deployment on mx5.io, Google sign-in, preserved projects, interface review and an actual installed-skill analysis saved and reopened in the app. The subsequent [integration audit](docs/INTEGRATION-AUDIT-2026-10-25.md) records naming, exact canvas continuations, whole-group display, settings updates and live browser acceptance. Earlier release documents retain their historical pre-activation status; consult these receipts for the current deployment and access limits.
+
 All four retained standalone studies are in one saved **Project**, **AI project · Leadership research**. Open it to find the 13 saved maps and all four studies’ **Reports & supporting files**, including the source-only training evaluation and the provisional seminal-article reading guide. See the [standalone research library](docs/STANDALONE-RESEARCH-LIBRARY.md) for study scope, review limits and database deployment requirements.
 
 The guided search supports multiple work types and OpenAlex primary research

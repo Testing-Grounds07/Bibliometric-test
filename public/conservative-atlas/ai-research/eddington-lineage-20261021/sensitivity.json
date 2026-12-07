@@ -1,0 +1,184 @@
+{
+  "raw": {
+    "inventory_nodes": 1562,
+    "inventory_edges": 5717,
+    "focal_reachable_nodes": 1562,
+    "focal_reachable_edges": 5717,
+    "source_to_focal_path_count": 189256,
+    "global_path": {
+      "components": [
+        99,
+        515,
+        111,
+        441,
+        775,
+        64,
+        407,
+        544,
+        1368,
+        1022,
+        941,
+        1124,
+        1123,
+        1417,
+        1122,
+        1253,
+        1313
+      ],
+      "score": 206288,
+      "tied_optimal_paths": 2
+    },
+    "seed_policy": {
+      "top_edge_ranks": 5,
+      "include_cutoff_ties": true,
+      "eligible_seeds": 5,
+      "executed_seeds": 5,
+      "report_limit": 50,
+      "omitted_seeds": 0
+    },
+    "focal_component_members": [
+      "https://openalex.org/W3046787538"
+    ]
+  },
+  "reviewed": {
+    "inventory_nodes": 1562,
+    "inventory_edges": 5711,
+    "focal_reachable_nodes": 1561,
+    "focal_reachable_edges": 5711,
+    "source_to_focal_path_count": 189242,
+    "global_path": {
+      "components": [
+        99,
+        514,
+        111,
+        440,
+        774,
+        64,
+        406,
+        543,
+        1367,
+        1021,
+        940,
+        1123,
+        1122,
+        1416,
+        1121,
+        1252,
+        1312
+      ],
+      "score": 206288,
+      "tied_optimal_paths": 2
+    },
+    "seed_policy": {
+      "top_edge_ranks": 5,
+      "include_cutoff_ties": true,
+      "eligible_seeds": 5,
+      "executed_seeds": 5,
+      "report_limit": 50,
+      "omitted_seeds": 0
+    },
+    "focal_component_members": [
+      "https://openalex.org/W3046787538"
+    ]
+  },
+  "depth_limited": {
+    "inventory_nodes": 1562,
+    "inventory_edges": 1696,
+    "focal_reachable_nodes": 1550,
+    "focal_reachable_edges": 1696,
+    "source_to_focal_path_count": 2735,
+    "global_path": {
+      "components": [
+        17,
+        687,
+        423,
+        1322,
+        1325
+      ],
+      "score": 475,
+      "tied_optimal_paths": 43
+    },
+    "seed_policy": {
+      "top_edge_ranks": 5,
+      "include_cutoff_ties": true,
+      "eligible_seeds": 5,
+      "executed_seeds": 5,
+      "report_limit": 50,
+      "omitted_seeds": 0
+    },
+    "focal_component_members": [
+      "https://openalex.org/W3046787538"
+    ]
+  },
+  "no_future": {
+    "inventory_nodes": 1562,
+    "inventory_edges": 5465,
+    "focal_reachable_nodes": 1503,
+    "focal_reachable_edges": 5298,
+    "source_to_focal_path_count": 273866,
+    "global_path": {
+      "components": [
+        475,
+        217,
+        937,
+        275,
+        147,
+        463,
+        977,
+        1465,
+        1016,
+        825,
+        985,
+        967,
+        918,
+        55,
+        222,
+        316,
+        993,
+        1286
+      ],
+      "score": 487540,
+      "tied_optimal_paths": 1
+    },
+    "seed_policy": {
+      "top_edge_ranks": 5,
+      "include_cutoff_ties": true,
+      "eligible_seeds": 5,
+      "executed_seeds": 5,
+      "report_limit": 50,
+      "omitted_seeds": 0
+    },
+    "focal_component_members": [
+      "https://openalex.org/W3046787538"
+    ]
+  },
+  "one_generation": {
+    "inventory_nodes": 45,
+    "inventory_edges": 75,
+    "focal_reachable_nodes": 45,
+    "focal_reachable_edges": 75,
+    "source_to_focal_path_count": 65,
+    "global_path": {
+      "components": [
+        24,
+        20,
+        34,
+        41,
+        44
+      ],
+      "score": 13,
+      "tied_optimal_paths": 1
+    },
+    "seed_policy": {
+      "top_edge_ranks": 5,
+      "include_cutoff_ties": true,
+      "eligible_seeds": 5,
+      "executed_seeds": 5,
+      "report_limit": 50,
+      "omitted_seeds": 0
+    },
+    "focal_component_members": [
+      "https://openalex.org/W3046787538"
+    ]
+  }
+}

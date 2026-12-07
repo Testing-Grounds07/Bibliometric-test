@@ -1,0 +1,3682 @@
+{
+  "schema": "eddington.community-appraisal.v1",
+  "date": "2026-10-21",
+  "actor": "literature specialist agent; not human expert",
+  "status": "scoped provisional appraisal completed for18 linked primary communities",
+  "binding_contract": "Graph, analysis, groups and protocol hashes bind exact current protocolv2 results. Compact W IDs normalize exact OpenAlex URL prefixes only; no scholarly identity merges.",
+  "input_bindings": {
+    "works-reviewed.json": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+    "citation-context-appraisal.json": "93ba98a05ef6b89163613043c1b939f05e0b03f696775fbb8434dab4a0caa59c",
+    "abstract-qc.json": "0f26979055b2b8966ac2c5d9d1a8ea61fa09b90d8ced51108e940649f895ce24",
+    "interpretive-protocol.json": "aab27d2dfa48bdd761b046dc654b33b1788fe7ac818cfe119682afa4ba5b778e"
+  },
+  "networks": [
+    {
+      "network": "co_primary",
+      "input_bindings": {
+        "graph.json": "039327f75d02cd191b9fb013b4140d6eb85ce8d2428ffee612802bd5a99927a3",
+        "analysis.json": "f2f19ed6358e1101b29977310deee26e97702d84cc62ba91fc39cab87bc74baf",
+        "groups.json": "33038e34291061e9a4b4c0f34860b09d18a156d4a26392015b95959af27f9d8e",
+        "protocol.json": "0c979379ee21444a8c6a98ec96ca8a901e31ed1cffb16713c76fc6c7a6ce8c30"
+      },
+      "selected_partition_seed": 11,
+      "communities": [
+        {
+          "cluster": 0,
+          "size": 17,
+          "label": "Gender, identity and engineering practice",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2114887970",
+            "W2082475064",
+            "W2161778050"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2622591457",
+              "title": "Designing Engineers"
+            },
+            {
+              "work_id": "W2038600245",
+              "title": "Gender Trouble: Feminism and the Subversion of Identity"
+            }
+          ],
+          "interpretation_and_alternatives": "Broad gender/engineering-practice neighborhood. Designing Engineers is broader design-practice context; feminist theory/identity and organizational-equality approaches are not one explanatory model. Three duplicate/edition candidates remain unmerged.",
+          "coverage": {
+            "member_titles_inspected": 17,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 12,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2025661830",
+              "full_openalex_id": "https://openalex.org/W2025661830",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "“I’m No Athlete [but] I Can Make This Thing Dance!”—Men’s Pleasures in Technology",
+              "title_sha256": "bf9be7044e720f886431a30561af8f30ff2e5d0ed990e97398fe8f2c1136a5f1",
+              "abstract_field_sha256": "ca26af7c66616a17be84fcbd1a4d27fa3b3a545e20b7d42c2aecf9f447a843d3",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The pleasures experienced by boys and men who"
+            },
+            {
+              "work_id": "W2038600245",
+              "full_openalex_id": "https://openalex.org/W2038600245",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Gender Trouble: Feminism and the Subversion of Identity",
+              "title_sha256": "dc5b52f96692d63de8225eebe3143ee94e46c9613f1fe1c71084d9a4811b5857",
+              "abstract_field_sha256": "31c618e32d946746d914121d936d9fea26295a4705ae1a221b006799e5aeea75",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "table of contents, not substantive abstract",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W2082475064",
+              "full_openalex_id": "https://openalex.org/W2082475064",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Changing Equality Cultures to Move Beyond ‘Women’s Problems’",
+              "title_sha256": "9a47d64692686c408a6d1ca03fd65bf9abb46e384a4284118ea91f61420bda15",
+              "abstract_field_sha256": "12c3a0c867ea2267293050ee3d2d89b4c6ac45ed38e2333013b5d116dffe34f4",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Conventional equality measures have made a limited impact"
+            },
+            {
+              "work_id": "W2092702058",
+              "full_openalex_id": "https://openalex.org/W2092702058",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "‘Nuts and Bolts and People’ Gender Troubled Engineering Identities",
+              "title_sha256": "abb5bde1c8aa276125fdd59b9dcadfe3eff2717fe79db0bf29b2ee85b144c9ae",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2114887970",
+              "full_openalex_id": "https://openalex.org/W2114887970",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Dualisms, Hierarchies and Gender in Engineering",
+              "title_sha256": "a3ec8ea14f76f256732cb60b3fc801887c9ede8018e67d56c3c86da6df08eb6b",
+              "abstract_field_sha256": "01a6877b098ce128e33d15e150667b271b17699da46306ced968e4cd66d6fc70",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "There seems to be a general penchant for"
+            },
+            {
+              "work_id": "W2154077593",
+              "full_openalex_id": "https://openalex.org/W2154077593",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Strength of Numbers",
+              "title_sha256": "886c08ac075d18bd682d5ef455f86e3f901de5c10edd871a34e1d5f740ce2da0",
+              "abstract_field_sha256": "8d415b85f3be3231408bd92e94a46c188c2dd148590d638a1ce2e66cce0cb848",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This paper investigates four different inclusion strategies used"
+            },
+            {
+              "work_id": "W2161778050",
+              "full_openalex_id": "https://openalex.org/W2161778050",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Power and the Pleasure? A Research Agenda for “Making Gender Stick” to Engineers",
+              "title_sha256": "7575f34be010517c9a56a33c8096a82e532d37b15eac279c337e82d800db2108",
+              "abstract_field_sha256": "b52bbe335bc0dc8d733d0b319eb769c13008e96a8a0307f28e25211b50a04fb0",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article seeks to open up a new"
+            },
+            {
+              "work_id": "W3093374121",
+              "full_openalex_id": "https://openalex.org/W3093374121",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "`Nuts and Bolts and People'",
+              "title_sha256": "e296d3a5f3b4791c77262df0b13929679fb1913ebb93f9cfc70da11a99f88b8b",
+              "abstract_field_sha256": "91bfa86b921f770e1e2c72fb00074374ca086fdb497a5aed1f0ea760f62b272c",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Engineers have two types of stories about what"
+            },
+            {
+              "work_id": "W334706443",
+              "full_openalex_id": "https://openalex.org/W334706443",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Engineering lives : Technology, time and space in a male-centred world",
+              "title_sha256": "01a8a6e65733240f499a7ae0172bb13bcda319d9576b368074702373ebf56565",
+              "abstract_field_sha256": "ebb1c89afc91ae59b7385fb5e9089009f96bc0fca90664feab0e2857881758ec",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This thesis deals with engineers. It is an"
+            },
+            {
+              "work_id": "W4246654457",
+              "full_openalex_id": "https://openalex.org/W4246654457",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "On the Outskirts of Engineering",
+              "title_sha256": "29d06b67c6e592cd9d76f02d02329acf4b20c7e93bf90878689532b6d0020b47",
+              "abstract_field_sha256": "9d1c164dbcaae9a56168352421bd23bd8ec5f9da41d3b1492f3a005848404e20",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "On the Outskirts of Engineering: Learning Identity, Gender,"
+            },
+            {
+              "work_id": "W4241107592",
+              "full_openalex_id": "https://openalex.org/W4241107592",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Women in engineering: gender, power, and workplace culture",
+              "title_sha256": "0f9c6d571b40bc77a314222f1965bdec54af2e82070c396a072f5cc7bc6c41bf",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2061092664",
+              "full_openalex_id": "https://openalex.org/W2061092664",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Women in Engineering: Gender, Power, and Work Place Culture.",
+              "title_sha256": "b85300f2326bc43ab4884df75e286844b68d400e9bea04cd18d3ae75b2295a2e",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2976134025",
+              "full_openalex_id": "https://openalex.org/W2976134025",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "On the Outskirts of Engineering: Learning Identity, Gender, and Power via Engineering Practice",
+              "title_sha256": "ab908d15354e5b8a98e616f8c7d6d3c113da413db8b5a08dc92c0c8ab0c63ebe",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2034326212",
+              "full_openalex_id": "https://openalex.org/W2034326212",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Women's Science: Learning and Succeeding from the Margins",
+              "title_sha256": "a8793dfeb4cb6aa91f877e6f0603ae1c2c5274e1c844f4166e27611fb7f8c5d8",
+              "abstract_field_sha256": "0ae472c4cdee860db3443c32bd91f03a61a15f020cc5c42d29b39c4f7240561a",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Offering a dramatic counterpoint to the findings that"
+            },
+            {
+              "work_id": "W2074380036",
+              "full_openalex_id": "https://openalex.org/W2074380036",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "`In the Belly of the Beast'",
+              "title_sha256": "3eac7d818eec768e0f63928ae2670f514d9ff442a28331b84666a1805a78d3db",
+              "abstract_field_sha256": "c6b6f44dd595a8c40c0f71251a77f4586905c9ed2df00c1ace6b3c4f0673ae23",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article explores how female graduate engineers construct"
+            },
+            {
+              "work_id": "W2622591457",
+              "full_openalex_id": "https://openalex.org/W2622591457",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Designing Engineers",
+              "title_sha256": "76c108cb45be3fe273bf04de448a134a22f84f93b0cda088b168b327a2ccf188",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2037058640",
+              "full_openalex_id": "https://openalex.org/W2037058640",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Pleasure, Power and Technology: Some Tales of Gender, Engineering, and the Cooperative Workplace.",
+              "title_sha256": "662eb3401c7c06797af14250d0a124f5fac0a793025dc0047780d9e133699db5",
+              "abstract_field_sha256": "edafb14f1cc5e54ab06c9e1f6a108c78fb7b2e2cf2c4e2397e943d18e2597a25",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "How are the pleasures of making things work"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 89,
+            "top_evidence_ids": [
+              [
+                "W2019006480",
+                87
+              ],
+              [
+                "W2083310192",
+                80
+              ],
+              [
+                "W2030874059",
+                12
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2019006480",
+                  "W2083310192"
+                ],
+                "raw_support": 2,
+                "source": "W2025661830",
+                "target": "W2038600245",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2019006480",
+                  "W2083310192"
+                ],
+                "raw_support": 2,
+                "source": "W2025661830",
+                "target": "W2082475064",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2019006480",
+                  "W2083310192"
+                ],
+                "raw_support": 2,
+                "source": "W2025661830",
+                "target": "W2092702058",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 17,
+          "label": "Structurational divergence and nursing communication measures",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2033119634",
+            "W2312724354",
+            "W1978641147"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W1976358832",
+              "title": "A Conceptualization and Measure of Argumentativeness"
+            },
+            {
+              "work_id": "W2134049139",
+              "title": "Self-efficacy: Toward a unifying theory of behavioral change."
+            },
+            {
+              "work_id": "W2173850709",
+              "title": "The influence of culture on clinical nurses transitioning into the faculty role."
+            }
+          ],
+          "interpretation_and_alternatives": "Nursing SD studies co-use general psychological and communication instruments. Measurement references do not make every work an SD theory study; national/professional transition contexts differ.",
+          "coverage": {
+            "member_titles_inspected": 17,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 16,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W1515810707",
+              "full_openalex_id": "https://openalex.org/W1515810707",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Constitution of Society. Outline of the Theory of Structuration",
+              "title_sha256": "6ef2b4c656028bd57a4c3dab1ec449c23f03092a4156704c96700bf666b1b4ce",
+              "abstract_field_sha256": "bdbb4283ec689bde51fbffc3d5dcd791740a2022eeeb06fd9cdb24df90fc55a8",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Anthony Giddens has been in the forefront of"
+            },
+            {
+              "work_id": "W2033119634",
+              "full_openalex_id": "https://openalex.org/W2033119634",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Nurses at the Nexus: A Case Study in Structurational Divergence",
+              "title_sha256": "97ab2864be91b6792867adb29b79419ea90dc759b1cfb1d627cac93f8b7ee09e",
+              "abstract_field_sha256": "e15aedfe817c83b694100a2b6eb08ee15708fb375d08693bbf2ca12523fd52f5",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Hospital-based nurses are institutionally positioned at a nexus"
+            },
+            {
+              "work_id": "W2312724354",
+              "full_openalex_id": "https://openalex.org/W2312724354",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Conceptualization and Measurement of Structurational Divergence in the Healthcare Setting",
+              "title_sha256": "140e2bccf2be3a961efda2dc1152313352c9d2891e1a643194742340e57d2dc4",
+              "abstract_field_sha256": "a25b1358b86b7290ec96da4f8826f77cb6eb3b92f9c10e3e837fb023ff50dbe8",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Structurational divergence (SD) is a widespread organizational problem,"
+            },
+            {
+              "work_id": "W1976358832",
+              "full_openalex_id": "https://openalex.org/W1976358832",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "A Conceptualization and Measure of Argumentativeness",
+              "title_sha256": "8817b76f68c878ed585700160912d855a5abe7ae2c6511b59663201ab0be3643",
+              "abstract_field_sha256": "f50cd29b60f5f60e3291e056f50c8231c05327ec3ab02573976216f6e61e4422",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "A conceptualization and measure of argumentativeness is reported."
+            },
+            {
+              "work_id": "W1979868088",
+              "full_openalex_id": "https://openalex.org/W1979868088",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Measurement of Ambiguity Tolerance",
+              "title_sha256": "d7c5adbdf91db387dbbcd523a51aee05c9c53740d9579dbe4e2575fba9dc2d81",
+              "abstract_field_sha256": "3c93f8daf1cfad5fa9b8c07429f9244bd47b9b8187c6ba35f7ab570f98959b59",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Presented definitions for the construct of ambiguity tolerance."
+            },
+            {
+              "work_id": "W2065643263",
+              "full_openalex_id": "https://openalex.org/W2065643263",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Toward the development and validation of a measure of cognitive communication competence",
+              "title_sha256": "f85e3d0c3bb454678468f4a8f5422feb8f451d71fde6029a8a189fa0eec514ad",
+              "abstract_field_sha256": "d8e56611f9170ca3232cb6d6e96ed05360a610c00ec4393b5fb173e677cdf0c1",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The purpose of this study was to develop"
+            },
+            {
+              "work_id": "W2066317965",
+              "full_openalex_id": "https://openalex.org/W2066317965",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Verbal aggressiveness: An interpersonal model and measure",
+              "title_sha256": "800a1623b76ebe9d324515bf0a04c1194fdd06f20647a41eaad719a3964b61af",
+              "abstract_field_sha256": "5cb4918bdd5b0811522163b845c4d381a12161ed63dbd780c6af6be246159d7b",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Verbal agressiveness is conceptualized as a personality trait"
+            },
+            {
+              "work_id": "W2134049139",
+              "full_openalex_id": "https://openalex.org/W2134049139",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Self-efficacy: Toward a unifying theory of behavioral change.",
+              "title_sha256": "77f7365dea67d4440fab057e09ae1ce6cd09ace2fafff8ba695c3ec02008f79f",
+              "abstract_field_sha256": "cacb2ec1eaeacd0f47d17933258b85a2f24460fe14512427f9609a512f4b33f1",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The present article presents an integrative theoretical framework"
+            },
+            {
+              "work_id": "W2134130132",
+              "full_openalex_id": "https://openalex.org/W2134130132",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "A Lewinian perspective on taking conflict personally: Revision, refinement, and validation of the instrument",
+              "title_sha256": "4600022c9dcb0de1daf731b95d2cc7535a1bbe77168fee799488caed3cf49b02",
+              "abstract_field_sha256": "378219920f508b6270dec309963de77ec0c7208d6971b6634303b94356ca95c4",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Taking conflict personally (TCP) has been defined as"
+            },
+            {
+              "work_id": "W2173850709",
+              "full_openalex_id": "https://openalex.org/W2173850709",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The influence of culture on clinical nurses transitioning into the faculty role.",
+              "title_sha256": "1ca1bfad025611aa6eb53bda2982686390c544f36d2f4700478db0b82ff1cb6a",
+              "abstract_field_sha256": "d443d9b6ba321071e305eea386f5e937339921c366d16b6d3efe42e538103ec3",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The purpose of this qualitative study was to"
+            },
+            {
+              "work_id": "W2324789628",
+              "full_openalex_id": "https://openalex.org/W2324789628",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Nursing and Conflict Communication",
+              "title_sha256": "b1ccc9cd8892a5da4ad1c53ca93fa9d008d2e93382fd848e3600d5b80958429c",
+              "abstract_field_sha256": "d15724c5386832a5301bb87e75291c8962e0b371b1b35e110667b0f450e20c18",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "An exploratory study was conducted to examine nurses'"
+            },
+            {
+              "work_id": "W2489393468",
+              "full_openalex_id": "https://openalex.org/W2489393468",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communicative Strategies in Organizational Conflicts: Reliability and Validity of a Measurement Scale",
+              "title_sha256": "d9349e040801b47462f8c4c1964fa4ad5ac814adcab88ca9a04482790307fd71",
+              "abstract_field_sha256": "831a1879f27eeecfc60fd1705b8fcb3e94666511deeab5d02c4e14727120460d",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "bibliographic citation stub, not substantive abstract",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W2892343516",
+              "full_openalex_id": "https://openalex.org/W2892343516",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Proficiency with Technology and the Expression of Caring: Can We Reconcile these Polarized Views?",
+              "title_sha256": "5b4b2060d4a8975b2a357278a20d81d0968ec9fa6d5f74dabbd071cdbe46add9",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W366717096",
+              "full_openalex_id": "https://openalex.org/W366717096",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communication and personality : trait perspectives",
+              "title_sha256": "8a14a5c8198c22fdcd03c3f571e72ae63b2d9e5e5bb887c91876e5e9e1241973",
+              "abstract_field_sha256": "e443a66cd6f6012a1d8f8c12adc54ec03bad95b66deaca950b58494be579e001",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The contributors to this volume believe in the"
+            },
+            {
+              "work_id": "W1974135600",
+              "full_openalex_id": "https://openalex.org/W1974135600",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Structurational Divergence Theory as Explanation for Troublesome Outcomes in Nursing Communication",
+              "title_sha256": "b2c8b937c9da4110580c5cbbd26956caba080e89c7909d478694128087600336",
+              "abstract_field_sha256": "bd6c59e9443d9616a45132349b59bb28e81c2e9162058f1f787c6328ede09f7f",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Structurational divergence (SD) theory captures negative communication cycles"
+            },
+            {
+              "work_id": "W1978641147",
+              "full_openalex_id": "https://openalex.org/W1978641147",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Between Rocks and Hard Places",
+              "title_sha256": "7b1c9e339710612864cbaca579d56c696e6a822076168f678e368a47941bcc34",
+              "abstract_field_sha256": "04ec7786b7415b9e32e247a0491a2162a28743ed864aac1abb2534a462041caa",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Recurrent interpersonal conflict in organizational settings is common",
+              "focal_context_evidence": {
+                "key": "NicoteraMahon2012",
+                "role": "agency and structure interpretation",
+                "focal_printed_pages": [
+                  278
+                ],
+                "appraisal": "Agency/structure relation helps explain constraints on change.",
+                "alternative_or_limit": "Nested Sewell1992 attribution is indirect and absent from focal bibliography; no direct focal->Sewell edge."
+              }
+            },
+            {
+              "work_id": "W1985160856",
+              "full_openalex_id": "https://openalex.org/W1985160856",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communication That Builds Teams",
+              "title_sha256": "ef404fa792d4c20547e8a431e2b4faad3a610f79550322b6e5c9ea736960f0be",
+              "abstract_field_sha256": "827d8386e2b149b7e2a712be297bf47f0fc9e9e6b06ef898d66e21d327df8755",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Quality communication is essential for building strong nursing"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 103,
+            "top_evidence_ids": [
+              [
+                "W3018979688",
+                103
+              ],
+              [
+                "W1978641147",
+                91
+              ],
+              [
+                "W2729497829",
+                15
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2729497829",
+                  "W3018979688"
+                ],
+                "raw_support": 2,
+                "source": "W1974135600",
+                "target": "W1978641147",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2729497829",
+                  "W3018979688"
+                ],
+                "raw_support": 2,
+                "source": "W1974135600",
+                "target": "W1985160856",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W1978641147",
+                  "W3018979688"
+                ],
+                "raw_support": 2,
+                "source": "W1976358832",
+                "target": "W1979868088",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 9,
+          "label": "Organizational structure, agency and control",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2122407370",
+            "W2006770647",
+            "W4242641294"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W3214923421",
+              "title": "Metadata unavailable"
+            },
+            {
+              "work_id": "W3044291841",
+              "title": "Social Cognitive Theory: An Agentic Perspective"
+            }
+          ],
+          "interpretation_and_alternatives": "Mixed theoretical resources for agency/control, not a coherent single school. One of nine IDs lacks acquired metadata; social-cognitive agency differs from structurational and normative-control accounts.",
+          "coverage": {
+            "member_titles_inspected": 8,
+            "members_missing_metadata": [
+              "W3214923421"
+            ],
+            "indexed_abstract_openings_available": 7,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W1887003266",
+              "full_openalex_id": "https://openalex.org/W1887003266",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communication, action, and meaning: The creation of social realities",
+              "title_sha256": "bdf65ed99c42799d96d0354c06293b30738703e856d925e2eb010abbacafb7f9",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2001863909",
+              "full_openalex_id": "https://openalex.org/W2001863909",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Toward Healthier Hospitals",
+              "title_sha256": "1aa07950b8b49d94881dd60abda4f5d6607f22ba0c830de9cd71754828b87a78",
+              "abstract_field_sha256": "632f142241b5f76e9021798f634c3ef66ad7a10b6ed62679526a07618af2aabc",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article builds around a framework of cure,"
+            },
+            {
+              "work_id": "W2006155468",
+              "full_openalex_id": "https://openalex.org/W2006155468",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Participatory Processes/Paradoxical Practices",
+              "title_sha256": "cec179aee6cb0c57d6294e859b626a52ac0a760792470e55af41dc8b164e3706",
+              "abstract_field_sha256": "0229e11e0049c8aade98b971ef4d22005dfd5d1a07765dde17cc250412e90cc7",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article brings together previous research efforts by"
+            },
+            {
+              "work_id": "W2006770647",
+              "full_openalex_id": "https://openalex.org/W2006770647",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Tightening the Iron Cage: Concertive Control in Self-Managing Teams",
+              "title_sha256": "17482f9665e954eb6b0856dc7f47be4595ac4d8e2521b3cf7929aa1dad220c76",
+              "abstract_field_sha256": "24503c43e650d9453e3c829f556f4ffc477b67bcc675a20eddb5618a0c0a319d",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "In this paper, I provide an ethnographic account"
+            },
+            {
+              "work_id": "W2038303793",
+              "full_openalex_id": "https://openalex.org/W2038303793",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Uncertainty, Value, Communication, and Problematic Integration",
+              "title_sha256": "f6334084a22d870d8aa855d9ba2df258dfa2d42895f4675722121f3af6b4c716",
+              "abstract_field_sha256": "d465cc1d6a50a20cb2f4ce0656f89cfe5ab3468cdf33ae4d1c9b56d0bc1d39e6",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This essay discusses problematic integration (PI) theory, a"
+            },
+            {
+              "work_id": "W2122407370",
+              "full_openalex_id": "https://openalex.org/W2122407370",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "A Theory of Structure: Duality, Agency, and Transformation",
+              "title_sha256": "4bb842ba9e64977006e91022aa85fd9fb7ac6b08c9e01b3728b8ec003894cadb",
+              "abstract_field_sha256": "c08348056dae1aa7f5d0f175d006232bd291f221a2fc7f1ae554bee5ac35a8e8",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "\"Structure\" is one of the most important, elusive,"
+            },
+            {
+              "work_id": "W3044291841",
+              "full_openalex_id": "https://openalex.org/W3044291841",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Social Cognitive Theory: An Agentic Perspective",
+              "title_sha256": "cea5115c86a0c0702d552efd4808d6ddb1a7f14c0373fe960f75c683f5f217f4",
+              "abstract_field_sha256": "f42c8f3bd75c684ad356f3ea0a00b3aa946ffefd9bbee4ca236bfd0b967fc3ef",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "▪ Abstract The capacity to exercise control over"
+            },
+            {
+              "work_id": "W3214923421",
+              "full_openalex_id": "https://openalex.org/W3214923421",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Metadata unavailable",
+              "evidence_basis": "reference ID only; no content appraisal",
+              "abstract_status": "unavailable",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W4242641294",
+              "full_openalex_id": "https://openalex.org/W4242641294",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Understanding Organization Through Culture and Structure",
+              "title_sha256": "cb3dcef168042b574d2cfadf55b8637c591acf5d058bb74212749521006c5385",
+              "abstract_field_sha256": "967086a1d8efa6927059d1ea37297376f1124f28a594ce036621761efe71641f",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Understanding Organization Through Culture and Structure: Relational and"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 36,
+            "top_evidence_ids": [
+              [
+                "W1978641147",
+                36
+              ],
+              [
+                "W2729497829",
+                36
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W1978641147",
+                  "W2729497829"
+                ],
+                "raw_support": 2,
+                "source": "W1887003266",
+                "target": "W2001863909",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W1978641147",
+                  "W2729497829"
+                ],
+                "raw_support": 2,
+                "source": "W1887003266",
+                "target": "W2006155468",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W1978641147",
+                  "W2729497829"
+                ],
+                "raw_support": 2,
+                "source": "W1887003266",
+                "target": "W2006770647",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 8,
+          "label": "Design thinking, business and design performance",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W1969418791",
+            "W2170538679",
+            "W612651853"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2075587842",
+              "title": "Talking about team framing: using argumentation to analyse and support experiential learning in early design episodes"
+            },
+            {
+              "work_id": "W2291288208",
+              "title": "Wicked Problems in Design Thinking"
+            }
+          ],
+          "interpretation_and_alternatives": "Corporate performance, practitioner design thinking and learning/argumentation sources mix. Buchanan abstract is contaminated and excluded. Broad title/abstract descriptor, not evidence that all members share an innovation-performance theory.",
+          "coverage": {
+            "member_titles_inspected": 8,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 5,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W1494785284",
+              "full_openalex_id": "https://openalex.org/W1494785284",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "How Designers Think: The Design Process Demystified",
+              "title_sha256": "d60d275d64d32152fe69156e4b12f1dce0c634fd954b99eb4826f0b1f8943559",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W1969418791",
+              "full_openalex_id": "https://openalex.org/W1969418791",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "How integrating industrial design in the product development process impacts on company performance",
+              "title_sha256": "8ac507218b79d38f35b27061e32bb8ccafacbceaa68ac41b0ca4f7fc1f5d55cd",
+              "abstract_field_sha256": "6bc4b273f27df12a9013744b9540b9d83df33ed6d6b566791951b41053904ac8",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "There is a growing belief that investing in"
+            },
+            {
+              "work_id": "W2170538679",
+              "full_openalex_id": "https://openalex.org/W2170538679",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Impact of Industrial Design Effectiveness on Corporate Financial Performance *",
+              "title_sha256": "578e649785f8106ff70eaa08f9a41a594d502fbfe9bea17ee2ea89c5c837f3c2",
+              "abstract_field_sha256": "7e4489e4de84796aaee508fb86ce990cc797f141060a7ebf4fa90ce64568e629",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Despite the growing recognition of industrial design's value"
+            },
+            {
+              "work_id": "W2291288208",
+              "full_openalex_id": "https://openalex.org/W2291288208",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Wicked Problems in Design Thinking",
+              "title_sha256": "96671bc013e7b0e43feb9b90b0fc475a92c323d14a73dc34965f57313a94af13",
+              "abstract_field_sha256": "7633292a0f108e0ed075d3ebf623c957107f7d27d31f1b377ad00d75ea4cbbf9",
+              "abstract_status": "unreliable_subject_mismatch",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Godard / film / Ranciere content conflicts with DOI/title and focal citation role; no inference that citation identity itself is invalid.",
+              "focal_context_evidence": {
+                "key": "Buchanan1992",
+                "role": "problem definition",
+                "focal_printed_pages": [
+                  264
+                ],
+                "appraisal": "Supplies wicked-problem framing and relation to higher-level organizational problems.",
+                "alternative_or_limit": "Conceptual use in focal paper; original interpretation needs separate appraisal."
+              }
+            },
+            {
+              "work_id": "W2905316561",
+              "full_openalex_id": "https://openalex.org/W2905316561",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Design Thinking",
+              "title_sha256": "5245897859493acc9dc13c7a88e2c09911d061bbf6dbef8422c772372d0bed89",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W612651853",
+              "full_openalex_id": "https://openalex.org/W612651853",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Design of Business: Why Design Thinking is the Next Competitive Advantage",
+              "title_sha256": "e58e5ddea395c5c363245d98a84f4f407899945107dcd3c42fa6c3e3b62978b7",
+              "abstract_field_sha256": "d6510a105ec552057ae0b5af53026ddf25355020af8a900ac0f02a30b38fd517",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Most companies today have innovation envy. They yearn"
+            },
+            {
+              "work_id": "W1589454789",
+              "full_openalex_id": "https://openalex.org/W1589454789",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Change by Design",
+              "title_sha256": "a24d521ba562a36283e94a42ef67cfcc661f1d1d1e9f1d55f3d15a95865e00fc",
+              "abstract_field_sha256": "e6346b4f5adfd52748572eb51d416af2cfa8496b78ec4498efdd559b67d992c7",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Over the course of a century of professional",
+              "focal_context_evidence": {
+                "key": "BrownKatz2011",
+                "role": "discussion support",
+                "focal_printed_pages": [
+                  279
+                ],
+                "appraisal": "Supports empathic, human-centered framing of design and disruption.",
+                "alternative_or_limit": "Discussion use alone cannot establish initial study-design influence."
+              }
+            },
+            {
+              "work_id": "W2075587842",
+              "full_openalex_id": "https://openalex.org/W2075587842",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Talking about team framing: using argumentation to analyse and support experiential learning in early design episodes",
+              "title_sha256": "70fa911dcfe177ae40d3e35f9a8b3aba05bcdee171aadef254948ff03e73f73b",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 18,
+            "top_evidence_ids": [
+              [
+                "W2783048652",
+                18
+              ],
+              [
+                "W2141682775",
+                15
+              ],
+              [
+                "W2543519626",
+                3
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2141682775",
+                  "W2783048652"
+                ],
+                "raw_support": 2,
+                "source": "W1494785284",
+                "target": "W1969418791",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2141682775",
+                  "W2783048652"
+                ],
+                "raw_support": 2,
+                "source": "W1494785284",
+                "target": "W2170538679",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2141682775",
+                  "W2783048652"
+                ],
+                "raw_support": 2,
+                "source": "W1494785284",
+                "target": "W2291288208",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 8,
+          "label": "Communication design and its handbook context",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2014806649",
+            "W2104427906",
+            "W991652364"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W1513237367",
+              "title": "Handbook of Interpersonal Communication"
+            },
+            {
+              "work_id": "W4252590271",
+              "title": "Handbook of language and social interaction"
+            },
+            {
+              "work_id": "W4253718661",
+              "title": "The Design Way"
+            },
+            {
+              "work_id": "W87429994",
+              "title": "The design way: intentional change in an unpredictable world"
+            }
+          ],
+          "interpretation_and_alternatives": "Handbook-level indexing and possible duplicate/edition records complicate chapter-level attribution. The CAD chapter lineage must not be replaced by whole-handbook nodes. The Design Way is a broad design resource.",
+          "coverage": {
+            "member_titles_inspected": 8,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 7,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W1513237367",
+              "full_openalex_id": "https://openalex.org/W1513237367",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Handbook of Interpersonal Communication",
+              "title_sha256": "8c67e2210e5f851a66a8acd00d22c18789bed70d5924a98144e50aadb18cbf0d",
+              "abstract_field_sha256": "4067575ee118b89d4a35f5174253fea1903dd1ee80caae78d2b39177c5bb0022",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Interpersonal communication (IC) is a continuous game between"
+            },
+            {
+              "work_id": "W2014806649",
+              "full_openalex_id": "https://openalex.org/W2014806649",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communication as Design",
+              "title_sha256": "359aeceaa860dd4e4f0ae660627738c23b21362ecca8288f3dda0ecdde0ac01e",
+              "abstract_field_sha256": "953c91f951aefaaafde37b46366ba4d0e7e2fe80fa9dfe8629a24f4a27bbd9b9",
+              "abstract_status": "partial_truncated_text",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Ends with ellipsis inside a word.",
+              "focal_context_evidence": {
+                "key": "Aakhus2007",
+                "role": "analytical framework",
+                "focal_printed_pages": [
+                  264,
+                  266
+                ],
+                "appraisal": "Adopts communication as design; framing intervention as redesigning interactivity.",
+                "alternative_or_limit": "Adoption of an approach does not establish use of every proposition or procedure."
+              }
+            },
+            {
+              "work_id": "W991652364",
+              "full_openalex_id": "https://openalex.org/W991652364",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Routledge Handbook of Applied Communication Research",
+              "title_sha256": "1084d1940b33eb3a31966f29eee96638592f6bdc9da60f70e0c1b47118a5e2c0",
+              "abstract_field_sha256": "ac26bf94f52694d171251915c0a7ed440d7ea8f5c2d0012a933a86ddf7307457",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "table of contents, handbook-level scope only",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W2104427906",
+              "full_openalex_id": "https://openalex.org/W2104427906",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communication Theory as a Field",
+              "title_sha256": "50acaa85cecfba24273112e1994f65ba8ac652f09e4fc9098fe41271ef8929a5",
+              "abstract_field_sha256": "581ac37a92b4dabd400107a590f278440ade02ba9a514ff866515586b9390b28",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This essay reconstructs communication theory as a dialogical-dialectical"
+            },
+            {
+              "work_id": "W1504564440",
+              "full_openalex_id": "https://openalex.org/W1504564440",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Handbook of Language and Social Interaction",
+              "title_sha256": "f4065a98c55ec302f31c9a5570bd1fdaa52eba2a15a8f15aa3d8f45ee9e4a39a",
+              "abstract_field_sha256": "801517eeadcfa58f88c09534d5d98cb7d76ff6bf67863a1d325374798edab66b",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "table of contents, handbook-level scope only",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W4252590271",
+              "full_openalex_id": "https://openalex.org/W4252590271",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Handbook of language and social interaction",
+              "title_sha256": "38ea64e131187976f0b1ad7a37a2273e84d00dfe30cf73b569a93cae9b155f34",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W4253718661",
+              "full_openalex_id": "https://openalex.org/W4253718661",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Design Way",
+              "title_sha256": "d261f962057669b78caf5942957a84e12cbc59f4c1696780bbd5d14ef2429997",
+              "abstract_field_sha256": "0d0d11baf523f1a587a061fb6ae8dee355886acd07edeeef340e6739412eafea",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "A book that lays out the fundamental concepts"
+            },
+            {
+              "work_id": "W87429994",
+              "full_openalex_id": "https://openalex.org/W87429994",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The design way: intentional change in an unpredictable world",
+              "title_sha256": "3ee5bc7e645cdea67293d9c8be61a53dc15def1fb6494f76ab9e1baad34a40f6",
+              "abstract_field_sha256": "8c200fb80a50b2f23b371cb1ec87767edf2486e957129d4f9afe8a7ef81b84c9",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Humans did not discover fire--they designed it. Design"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 10,
+            "top_evidence_ids": [
+              [
+                "W2800597722",
+                9
+              ],
+              [
+                "W2131764468",
+                6
+              ],
+              [
+                "W2014806649",
+                2
+              ],
+              [
+                "W2079501173",
+                2
+              ],
+              [
+                "W2009611417",
+                1
+              ],
+              [
+                "W2036050124",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2131764468",
+                  "W2800597722"
+                ],
+                "raw_support": 2,
+                "source": "W1504564440",
+                "target": "W991652364",
+                "weight": 0.3333333333333333
+              },
+              {
+                "evidence": [
+                  "W2131764468",
+                  "W2800597722"
+                ],
+                "raw_support": 2,
+                "source": "W1513237367",
+                "target": "W991652364",
+                "weight": 0.3333333333333333
+              },
+              {
+                "evidence": [
+                  "W2014806649",
+                  "W2079501173"
+                ],
+                "raw_support": 2,
+                "source": "W2104427906",
+                "target": "W4252590271",
+                "weight": 0.3333333333333333
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 6,
+          "label": "Protracted and intractable social conflict",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2145759567",
+            "W2017472428",
+            "W2051733957"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2051733957",
+              "title": "Why men rebel"
+            },
+            {
+              "work_id": "W2017472428",
+              "title": "Enduring Rivalries: Theoretical Constructs and Empirical Patterns"
+            }
+          ],
+          "interpretation_and_alternatives": "Social/political conflict and interstate rivalries differ from local departmental conflict. Co-use by two conflict overviews does not validate cross-level transfer to engineering organizations.",
+          "coverage": {
+            "member_titles_inspected": 6,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 4,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W1564879206",
+              "full_openalex_id": "https://openalex.org/W1564879206",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Moral conflict: when social worlds collide",
+              "title_sha256": "f1e350390cfc6c1e09eaa36abfc6cd94a5e362d1855d7856cbaa3a813dd3d79b",
+              "abstract_field_sha256": "e900202b6e1189054c1ecd2264427b38e41eaa748d3d421936c7b6ce3277f102",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "table of contents, broad book scope only",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W1577229075",
+              "full_openalex_id": "https://openalex.org/W1577229075",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Management of Protracted Social Conflict: Theory and Cases",
+              "title_sha256": "a8407bea4572b155b46e15cbd46f8b1f748fd4add84dca9bb7531fc9da2529e2",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2017472428",
+              "full_openalex_id": "https://openalex.org/W2017472428",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Enduring Rivalries: Theoretical Constructs and Empirical Patterns",
+              "title_sha256": "aa06a4221b202e47f0ea3d3f4fb185b29653912bf3e01902247e77b532d71aab",
+              "abstract_field_sha256": "cb2be98df98f77bea7ec458ff10bc616e0a59821c80cbb099cdad9fc6203f091",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Historians commonly criticize studies in a more behavioral"
+            },
+            {
+              "work_id": "W2051733957",
+              "full_openalex_id": "https://openalex.org/W2051733957",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Why men rebel",
+              "title_sha256": "7a21b581dcdd5fe57abf75ccbedfd192bcbe4b85fa1f87a9e8acd252ac852796",
+              "abstract_field_sha256": "683907090b9b73878026366e41a8220f6c43cbaee4478a86e26b69ee05b04062",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Why Men Rebel was first published in 1970"
+            },
+            {
+              "work_id": "W2145759567",
+              "full_openalex_id": "https://openalex.org/W2145759567",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Characteristics of protracted, intractable conflict: Toward the development of a metaframework-I.",
+              "title_sha256": "d690cb3b70e22e8954e81ad2d076e33c32486158baf524b630cfcecb333d34d9",
+              "abstract_field_sha256": "66395e4555d3f13b8366b98d55196c05af29dd3d3975043ac436ceaeefcb4376",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Protracted, intractable conflicts mark a new research frontier"
+            },
+            {
+              "work_id": "W561920578",
+              "full_openalex_id": "https://openalex.org/W561920578",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Resolving deep-rooted conflict : a handbook",
+              "title_sha256": "fc62d3c9120ae847262b31d7d98c53c2f341520240c6b7da60b9b67059da5808",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 15,
+            "top_evidence_ids": [
+              [
+                "W2050562235",
+                15
+              ],
+              [
+                "W2153660944",
+                15
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2050562235",
+                  "W2153660944"
+                ],
+                "raw_support": 2,
+                "source": "W1564879206",
+                "target": "W1577229075",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2050562235",
+                  "W2153660944"
+                ],
+                "raw_support": 2,
+                "source": "W1564879206",
+                "target": "W2017472428",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2050562235",
+                  "W2153660944"
+                ],
+                "raw_support": 2,
+                "source": "W1564879206",
+                "target": "W2051733957",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 6,
+          "size": 6,
+          "label": "Gender, learning and engineering education culture",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2086617994",
+            "W1992514238",
+            "W2056495085"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2139113466",
+              "title": "Educational Ethnography Past, Present, and Future: Ideas to Think With"
+            },
+            {
+              "work_id": "W2514214475",
+              "title": "A Theoretical Model Of The Engineering Education Culture: A Tool For Change"
+            }
+          ],
+          "interpretation_and_alternatives": "Educational ethnography is a general methodological resource; first-page extraction for Godfrey is not an abstract. Gendered interaction, belonging and culture models are related but distinct.",
+          "coverage": {
+            "member_titles_inspected": 6,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 6,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2086617994",
+              "full_openalex_id": "https://openalex.org/W2086617994",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Impact of Cultural Norms on Women*",
+              "title_sha256": "9a0a5467f84083277d1e99eee6c816560b5f109e8871142a24842389f90d8b52",
+              "abstract_field_sha256": "7623814b1c3dbbcd685c978a6c0201b7eeb0a78d74c8e25b661415db03957f2b",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract Women student engineers' and professors' classroom experiences,"
+            },
+            {
+              "work_id": "W2067386609",
+              "full_openalex_id": "https://openalex.org/W2067386609",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Talking about Leaving: Why Undergraduates Leave the Sciences",
+              "title_sha256": "be678f77353b1a6eada0124cd774a10036e2e59a3860ba5171f8eb07731ffd34",
+              "abstract_field_sha256": "44cdb6e01934fd65cd20d92f8083b642b632f86838c1571648a4df7a21bc0330",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "table of contents, broad book scope only",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W2139113466",
+              "full_openalex_id": "https://openalex.org/W2139113466",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Educational Ethnography Past, Present, and Future: Ideas to Think With",
+              "title_sha256": "38c165631059e02f1e51ae5f86cc6d605801f11395c7063018001c9e7d25d4d3",
+              "abstract_field_sha256": "f2da11628612128ab662f44bfb9b16086e79b65fffea490df68e5dccf71b70fb",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This paper addresses an issue that constantly plagues"
+            },
+            {
+              "work_id": "W1992514238",
+              "full_openalex_id": "https://openalex.org/W1992514238",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "ENGINEERING GENDER-GENDERING ENGINEERING: A CULTURAL MODEL FOR BELONGING",
+              "title_sha256": "399770d876f548b8b9ce6bdfa29479a6f357c5797963e1c37cb9430f73e7be67",
+              "abstract_field_sha256": "28e8f959716d6d4fae36de258af4a10b9151124c439a403de461ce9fd5905fdb",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This study describes women's places in an engineering"
+            },
+            {
+              "work_id": "W2056495085",
+              "full_openalex_id": "https://openalex.org/W2056495085",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Student Learning and Gender",
+              "title_sha256": "25a3bd3a076acd47cfe24560a8b567c6fddcf40205429b95eff6670c0229b77e",
+              "abstract_field_sha256": "ae35b3a71b6db88fa1aafc534b135705e78364d47b3c968c9639e891d9bbe596",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract Using a qualitative research design and an"
+            },
+            {
+              "work_id": "W2514214475",
+              "full_openalex_id": "https://openalex.org/W2514214475",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "A Theoretical Model Of The Engineering Education Culture: A Tool For Change",
+              "title_sha256": "d62a8b46f947db3d26236ec16071ca732660099b0d9a6980dac5e9f565e5c382",
+              "abstract_field_sha256": "be0c497b38d30f243b2cab43b5d0d7b633a07a93d8b38583251ba13ac2c7853f",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "field says first page automatically extracted in lieu of abstract",
+              "excerpt": ""
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 6,
+            "top_evidence_ids": [
+              [
+                "W2083566771",
+                5
+              ],
+              [
+                "W2030874059",
+                4
+              ],
+              [
+                "W2647500623",
+                2
+              ],
+              [
+                "W2083310192",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2030874059",
+                  "W2083566771"
+                ],
+                "raw_support": 2,
+                "source": "W2067386609",
+                "target": "W2139113466",
+                "weight": 0.3333333333333333
+              },
+              {
+                "evidence": [
+                  "W2083310192",
+                  "W2083566771"
+                ],
+                "raw_support": 2,
+                "source": "W2056495085",
+                "target": "W2086617994",
+                "weight": 0.25
+              },
+              {
+                "evidence": [
+                  "W2030874059",
+                  "W2083566771"
+                ],
+                "raw_support": 2,
+                "source": "W2086617994",
+                "target": "W2139113466",
+                "weight": 0.25
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 7,
+          "size": 5,
+          "label": "Organizational tensions, paradox and framing",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2341022915",
+            "W2167965466"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W615256537",
+              "title": "The Power of Framing: Creating the Language of Leadership"
+            },
+            {
+              "work_id": "W4230341080",
+              "title": "Contradictions, Dialectics, and Paradoxes in Organizations: A Constitutive Approach"
+            }
+          ],
+          "interpretation_and_alternatives": "Leadership/framing is broader than paradox theory. Two nearly identical Contradictions/Dialectics titles are unmerged identity candidates, so five nodes are not established as five distinct contributions.",
+          "coverage": {
+            "member_titles_inspected": 5,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 4,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2167965466",
+              "full_openalex_id": "https://openalex.org/W2167965466",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Dialectic, contradiction, or double bind? Analyzing and theorizing employee reactions to organizational tension",
+              "title_sha256": "d5642c8e43ac3c1a46ad639a0690f39688a986048d85c0426e0e840d64dc7fec",
+              "abstract_field_sha256": "66df6cd24ded1a622a5e9fb33ecb599403f0f024a3bff0c6199e824d161fa062",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Drawing from qualitative data gathered at two correctional"
+            },
+            {
+              "work_id": "W2341022915",
+              "full_openalex_id": "https://openalex.org/W2341022915",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Contradictions, Dialectics, and Paradoxes in Organizations: A Constitutive Approach†",
+              "title_sha256": "1383f49c8b413e2661afa39813cba9008193179a068f02d833e44756dc6b0695",
+              "abstract_field_sha256": "19adbab9274e3e5bd536cfee39194da5802049a07beb10f576fbdb74156733ba",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article presents a constitutive approach to the"
+            },
+            {
+              "work_id": "W4230341080",
+              "full_openalex_id": "https://openalex.org/W4230341080",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Contradictions, Dialectics, and Paradoxes in Organizations: A Constitutive Approach",
+              "title_sha256": "53f7514fcaf91ff01f68d74d54d99d32793e3766f77ea865d0e01299cc58f3ea",
+              "abstract_field_sha256": "19adbab9274e3e5bd536cfee39194da5802049a07beb10f576fbdb74156733ba",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article presents a constitutive approach to the"
+            },
+            {
+              "work_id": "W4231826647",
+              "full_openalex_id": "https://openalex.org/W4231826647",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Using Paradox to Build Management and Organization Theories",
+              "title_sha256": "deb50802f1b6595d45259c9710340612c61a96ba51ca9a3fba2fdaf83e84dbf2",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W615256537",
+              "full_openalex_id": "https://openalex.org/W615256537",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Power of Framing: Creating the Language of Leadership",
+              "title_sha256": "fcecd67bd745a32f3fb6e2f471cdfb39e1ceb862c4e8aa9888b0d40f21ad8d37",
+              "abstract_field_sha256": "ff4e5ba075877a274690bd8d586df9f891f4d7054518d0c8606fe292bfd92d1c",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "table of contents, broad book scope only",
+              "excerpt": ""
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 10,
+            "top_evidence_ids": [
+              [
+                "W2800597722",
+                10
+              ],
+              [
+                "W2806770854",
+                10
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2800597722",
+                  "W2806770854"
+                ],
+                "raw_support": 2,
+                "source": "W2167965466",
+                "target": "W2341022915",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2800597722",
+                  "W2806770854"
+                ],
+                "raw_support": 2,
+                "source": "W2167965466",
+                "target": "W4230341080",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2800597722",
+                  "W2806770854"
+                ],
+                "raw_support": 2,
+                "source": "W2167965466",
+                "target": "W4231826647",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 8,
+          "size": 5,
+          "label": "Engineering identity and organizational culture sources",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2647500623",
+            "W4229896038"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2027320617",
+              "title": "Organizational Culture and Leadership"
+            },
+            {
+              "work_id": "W3124872368",
+              "title": "Organizational culture and leadership"
+            }
+          ],
+          "interpretation_and_alternatives": "Includes an explicitly indexed Schein book review and an unverified book/edition record. Do not attribute review bibliography/content directly to Schein. This is a source neighborhood, not a clean culture-theory lineage.",
+          "coverage": {
+            "member_titles_inspected": 5,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 3,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2148535699",
+              "full_openalex_id": "https://openalex.org/W2148535699",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Shaping the Discipline of Engineering Education",
+              "title_sha256": "c0397dd7181635ebe3432f8822d1c2406a39b8888a1545ad306456bc5dec1453",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W3124872368",
+              "full_openalex_id": "https://openalex.org/W3124872368",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Organizational culture and leadership",
+              "title_sha256": "c7e698ce4018a5958cb6f47553e2b6132908fced2e45214c2c7efe73c5fad57a",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W4229896038",
+              "full_openalex_id": "https://openalex.org/W4229896038",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Engineering Identities",
+              "title_sha256": "202687a7b07e42adea45a34b0dd47545808277c14949f9cab7b6a5ecb0e073fb",
+              "abstract_field_sha256": "51b545e0ddc1624e8dfe081ff1b3f5380dd46537859b91142e5c7f3fdb2a7b7f",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This paper considers the construction by students of"
+            },
+            {
+              "work_id": "W2027320617",
+              "full_openalex_id": "https://openalex.org/W2027320617",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Organizational Culture and Leadership",
+              "title_sha256": "3e7021bc8885b50897ad3d186890ae2babf241b793527e846197aa52443df6ad",
+              "abstract_field_sha256": "d60f32b97f33baf205fd35a5c3c002ba5f2d5024d0debd10119487a1a691260c",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus nonabstract metadata description",
+              "abstract_limit": "indexed text explicitly identifies a book review; not the Schein original",
+              "excerpt": ""
+            },
+            {
+              "work_id": "W2647500623",
+              "full_openalex_id": "https://openalex.org/W2647500623",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Cultures Within Cultures: Welcoming Or Unwelcoming For Women?",
+              "title_sha256": "e7a0288424441493922e11c28f36e9b2e315a6bd4b072d26872dc17207f0664b",
+              "abstract_field_sha256": "9eb2dcca7d206eaf8f7da794141812d064716961c64b4105f137442bb6f70fe4",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "A cultural analysis of engineering education, using an",
+              "focal_context_evidence": {
+                "key": "Godfrey2007",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Engineering cultures and gendered experience.",
+                "alternative_or_limit": "Provider year2020 differs from printed2007; identity verified by title/author and conference context, no metadata year overwrite."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 10,
+            "top_evidence_ids": [
+              [
+                "W2083566771",
+                10
+              ],
+              [
+                "W2744735080",
+                10
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2083566771",
+                  "W2744735080"
+                ],
+                "raw_support": 2,
+                "source": "W2148535699",
+                "target": "W3124872368",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2083566771",
+                  "W2744735080"
+                ],
+                "raw_support": 2,
+                "source": "W2148535699",
+                "target": "W4229896038",
+                "weight": 0.5
+              },
+              {
+                "evidence": [
+                  "W2083566771",
+                  "W2744735080"
+                ],
+                "raw_support": 2,
+                "source": "W3124872368",
+                "target": "W4229896038",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 9,
+          "size": 4,
+          "label": "Reflective design practice sources",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W1781458262",
+            "W1963596419"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2568476927",
+              "title": "The Reflective Practitioner: How Professionals Think in Action"
+            },
+            {
+              "work_id": "W4233303140",
+              "title": "Design Management Journal"
+            }
+          ],
+          "interpretation_and_alternatives": "Two Reflective Practitioner records may represent duplicate/edition identities; Design Management Journal has source-level title and unclear article identity. Small mixed group: low confidence in a substantive theme beyond title-level reflective design context.",
+          "coverage": {
+            "member_titles_inspected": 4,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 0,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W1781458262",
+              "full_openalex_id": "https://openalex.org/W1781458262",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The reflective practitioner: How professionals think in action",
+              "title_sha256": "cc6b1e9da315e01ed75d87676c8a0fb35ca2936b1883ffc0d5bcc439f466da4d",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W1963596419",
+              "full_openalex_id": "https://openalex.org/W1963596419",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Designerly Ways of Knowing",
+              "title_sha256": "89a24c3cc822ffb68c1a4b1b124798977cedb983f2025dcf1e13f2be196191bb",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W2568476927",
+              "full_openalex_id": "https://openalex.org/W2568476927",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Reflective Practitioner: How Professionals Think in Action",
+              "title_sha256": "c4c7b2fb1e73dcc47f454f61e8b14a70d0f3ba6d9ce41d22b8a984e07ebcd043",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            },
+            {
+              "work_id": "W4233303140",
+              "full_openalex_id": "https://openalex.org/W4233303140",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Design Management Journal",
+              "title_sha256": "e77ae71e38f79102f6351591d4f904c5faa0f4efa91db5329b2f887bc938621f",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 3,
+            "top_evidence_ids": [
+              [
+                "W2079501173",
+                2
+              ],
+              [
+                "W2783048652",
+                2
+              ],
+              [
+                "W2009611417",
+                2
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2079501173",
+                  "W2783048652"
+                ],
+                "raw_support": 2,
+                "source": "W1781458262",
+                "target": "W1963596419",
+                "weight": 0.3333333333333333
+              },
+              {
+                "evidence": [
+                  "W2009611417",
+                  "W2079501173"
+                ],
+                "raw_support": 2,
+                "source": "W1781458262",
+                "target": "W2568476927",
+                "weight": 0.3333333333333333
+              },
+              {
+                "evidence": [
+                  "W2009611417",
+                  "W2783048652"
+                ],
+                "raw_support": 2,
+                "source": "W1781458262",
+                "target": "W4233303140",
+                "weight": 0.3333333333333333
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 10,
+          "size": 2,
+          "label": "Organizational discourse and resistance pair",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2127211117",
+            "W2486368925"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2486368925",
+              "title": "Organizational Discourse Studies"
+            }
+          ],
+          "interpretation_and_alternatives": "Only a pair joined by two citing sources; discourse reference lacks abstract. Do not call this an independently established research tradition or stable thematic community.",
+          "coverage": {
+            "member_titles_inspected": 2,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 1,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2127211117",
+              "full_openalex_id": "https://openalex.org/W2127211117",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Ironies in the Discursive Struggle of Pilots Defending the Profession",
+              "title_sha256": "02006e7c99d51110078d3b7ec8409c009aa6bb0fc576621664e99a8f3f542f3f",
+              "abstract_field_sha256": "70b88f852764dd5d9dea2733951bf4c0a2f6a56c51b15b9e6e017bddc5aadcdf",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This article examines discursive forms of resistance used"
+            },
+            {
+              "work_id": "W2486368925",
+              "full_openalex_id": "https://openalex.org/W2486368925",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Organizational Discourse Studies",
+              "title_sha256": "83f015228eafc45cea97cec6412bbd6851b8252bfcc9ec27756796f9f8619cc4",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "No substantive abstract evidence"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 1,
+            "top_evidence_ids": [
+              [
+                "W2538824855",
+                1
+              ],
+              [
+                "W2806770854",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2538824855",
+                  "W2806770854"
+                ],
+                "raw_support": 2,
+                "source": "W2127211117",
+                "target": "W2486368925",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 11,
+          "size": 2,
+          "label": "Engineering design thinking and process pair",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2013513928",
+            "W2489106173"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2489106173",
+              "title": "Conceptions Of The Engineering Design Process: An Expert Study Of Advanced Practicing Professionals"
+            }
+          ],
+          "interpretation_and_alternatives": "Only two works; teaching/learning overview and expert-process conceptions differ in scope. Pair-level descriptor, not a field partition.",
+          "coverage": {
+            "member_titles_inspected": 2,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 2,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2013513928",
+              "full_openalex_id": "https://openalex.org/W2013513928",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Engineering Design Thinking, Teaching, and Learning",
+              "title_sha256": "f321c156135eff21dd258cb06bcf0d0ba94e2349a75a8a00e229fcaf3d62574a",
+              "abstract_field_sha256": "b34d7512d4fc8186dbaad6d829efc9746f6c774d26a559b5ad4bdf0102e7c38e",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This paper is based on the premises that"
+            },
+            {
+              "work_id": "W2489106173",
+              "full_openalex_id": "https://openalex.org/W2489106173",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Conceptions Of The Engineering Design Process: An Expert Study Of Advanced Practicing Professionals",
+              "title_sha256": "a0b19848a2d371d411aae6481acd03f0ba174e98a9b5382de08d07a8cf81c7c3",
+              "abstract_field_sha256": "f1ac59c22e0d3c3a42329e5b68db14cabd43272a3ea80f70ac2db6d050121ac0",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "models of the engineering design process are widely"
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 1,
+            "top_evidence_ids": [
+              [
+                "W1546088626",
+                1
+              ],
+              [
+                "W2083566771",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "co-citing sources supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W1546088626",
+                  "W2083566771"
+                ],
+                "raw_support": 2,
+                "source": "W2013513928",
+                "target": "W2489106173",
+                "weight": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "isolates": [
+        "W117289285",
+        "W1545278396",
+        "W1864274370",
+        "W2005206274",
+        "W2024179187",
+        "W2039914944",
+        "W2076272996",
+        "W2083566771",
+        "W2091579301",
+        "W2093215543",
+        "W2094936449",
+        "W2104768477",
+        "W2111647798",
+        "W2135369082",
+        "W2173094353",
+        "W2528921060",
+        "W2797504378",
+        "W4242982667",
+        "W4285719527",
+        "W6831071378"
+      ],
+      "isolates_theme_assignment": "none; degree-zero status is a graph/coverage observation"
+    },
+    {
+      "network": "coupling_primary",
+      "input_bindings": {
+        "graph.json": "70f6568d69de29aa8218ad16922cd104d3f4e7ec9e1025e7d520e02a456507f6",
+        "analysis.json": "51d2f242ad0cd7f1ad3f6d7a488e775263342bac11adbcc8bdb428187b4853a2",
+        "groups.json": "ed1dfd9e16696ddd3365d40a3218f478197b373335f9490d9659bc804c26d56b",
+        "protocol.json": "97b7b3f16f1819b3ad650720142f3a8cdb3d0216da1a9b3e0db675db1c7e8af1"
+      },
+      "selected_partition_seed": 11,
+      "communities": [
+        {
+          "cluster": 0,
+          "size": 10,
+          "label": "Engineering culture, gender and identity",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2019006480",
+            "W2083310192",
+            "W2083566771"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2032826709",
+              "title": "Wicked problems revisited"
+            },
+            {
+              "work_id": "W2081001058",
+              "title": "Learning Engineering: Design, Languages, and Experiences*"
+            },
+            {
+              "work_id": "W2593002250",
+              "title": "The Expansive (Dis)Integration of Electrical Engineering Education"
+            },
+            {
+              "work_id": "W2744735080",
+              "title": "Board # 159 : Understanding the Professional Formation of Engineers through the Lens of Design Thinking: Unpacking the Wicked Problem of Diversity and Inclusion"
+            }
+          ],
+          "interpretation_and_alternatives": "Coyne wicked-problems, Dym design curriculum and Jesiek electrical-engineering history extend beyond gender/identity. Related project source has biography fragment; Faulkner papers are companion articles and not independent corroboration. Several shared-reference identities need audit.",
+          "coverage": {
+            "member_titles_inspected": 10,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 8,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2019006480",
+              "full_openalex_id": "https://openalex.org/W2019006480",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Doing gender in engineering workplace cultures. II. Gender in/authenticity and the in/visibility paradox",
+              "title_sha256": "92cc754723d83e5e062768b9ec15622085151def1c1d7bb0a9b04f5bf408e32d",
+              "abstract_field_sha256": "0139cd68d523cebca677b52fa1aa5eb36309766bad6ba41fe207337ba65b6a1e",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Part I of this paper (in Volume 1,",
+              "focal_context_evidence": {
+                "key": "Faulkner2009b",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Gender authenticity and visibility/invisibility dynamics.",
+                "alternative_or_limit": "Two Faulkner papers remain distinct; context is not direct intervention design."
+              }
+            },
+            {
+              "work_id": "W2083310192",
+              "full_openalex_id": "https://openalex.org/W2083310192",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Doing gender in engineering workplace cultures. I. Observations from the field",
+              "title_sha256": "3dbb746e83e847c8bbb96bd159dfc7599a26a52d79bda60dbd0f31f01989ba17",
+              "abstract_field_sha256": "2475d742956004e7364229dca41ce3e1c10d99c58a9b75da68ccd2df99c58fb7",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "It is frequently claimed that women who enter",
+              "focal_context_evidence": {
+                "key": "Faulkner2009a",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Gendered engineering workplace norms.",
+                "alternative_or_limit": "Two Faulkner papers remain distinct; grouped passage attribution."
+              }
+            },
+            {
+              "work_id": "W2030874059",
+              "full_openalex_id": "https://openalex.org/W2030874059",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Student Engineers and Engineer Identity: Campus Engineer Identities as Figured World",
+              "title_sha256": "b6b4c2b7079af3638577eff124e0858c44b0a57fa699007e20226265966d07c1",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Snapshot field null or empty.",
+              "focal_context_evidence": {
+                "key": "Tonso2006",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Engineer identity and visibility/invisibility of women.",
+                "alternative_or_limit": "Original setting and distinct mechanisms remain to be appraised."
+              }
+            },
+            {
+              "work_id": "W2647500623",
+              "full_openalex_id": "https://openalex.org/W2647500623",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Cultures Within Cultures: Welcoming Or Unwelcoming For Women?",
+              "title_sha256": "e7a0288424441493922e11c28f36e9b2e315a6bd4b072d26872dc17207f0664b",
+              "abstract_field_sha256": "9eb2dcca7d206eaf8f7da794141812d064716961c64b4105f137442bb6f70fe4",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "A cultural analysis of engineering education, using an",
+              "focal_context_evidence": {
+                "key": "Godfrey2007",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Engineering cultures and gendered experience.",
+                "alternative_or_limit": "Provider year2020 differs from printed2007; identity verified by title/author and conference context, no metadata year overwrite."
+              }
+            },
+            {
+              "work_id": "W2083566771",
+              "full_openalex_id": "https://openalex.org/W2083566771",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Mapping the Cultural Landscape in Engineering Education",
+              "title_sha256": "f80be3bfc8710679b42271701cfbbb13cb367724aea129ea8bfb17f081a2587c",
+              "abstract_field_sha256": "2da1ba88ef45493ab5772f36a8ec6742756ba0e2a37762ca9f50c518880bbb3d",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "B ackground Calls for culture change as key",
+              "focal_context_evidence": {
+                "key": "GodfreyParker2010",
+                "role": "domain conceptual foundation",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Engineering cultural landscape, hierarchy, epistemologies, technical versus social skills.",
+                "alternative_or_limit": "Contextual explanatory framework; not proven cause of this study’s findings."
+              }
+            },
+            {
+              "work_id": "W2744735080",
+              "full_openalex_id": "https://openalex.org/W2744735080",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Board # 159 : Understanding the Professional Formation of Engineers through the Lens of Design Thinking: Unpacking the Wicked Problem of Diversity and Inclusion",
+              "title_sha256": "228a2d81c5d877136573b425cc7f5405b7a5441a8e3eddda807e86a1f4e29372",
+              "abstract_field_sha256": "fb26b261d96eb8874ba343cd3b5214b3cf4af5e7b8cdccd3bfc19af5adfd1c01",
+              "abstract_status": "unreliable_biography_fragment",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Field begins with author biography and ends abruptly.",
+              "focal_context_evidence": {
+                "key": "Zoltowski2017",
+                "role": "project and conceptual continuity",
+                "focal_printed_pages": [
+                  264,
+                  267
+                ],
+                "appraisal": "Professional formation, D&I and design-thinking rationale.",
+                "alternative_or_limit": "Same-project provenance and indexed/printed year discrepancy; no independent corroboration claimed."
+              }
+            },
+            {
+              "work_id": "W2005206274",
+              "full_openalex_id": "https://openalex.org/W2005206274",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "WORK HARD, PLAY HARD",
+              "title_sha256": "841bb66ca0fb86444ed23a35363a9de174614f7577023011b04683a5b1cefaf3",
+              "abstract_field_sha256": "d5970ab1d1fd21bfdef276d38cea81dffca82985efa510bd58a4f5f898b534e0",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Participant observation, focus groups, and in-depth interviews were",
+              "focal_context_evidence": {
+                "key": "Dryburgh1999",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Gendered professionalization in engineering.",
+                "alternative_or_limit": "Grouped citation; do not distribute every claim in the paragraph to every cited work."
+              }
+            },
+            {
+              "work_id": "W2032826709",
+              "full_openalex_id": "https://openalex.org/W2032826709",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Wicked problems revisited",
+              "title_sha256": "94e93f25e3c9746e4827022eb634598ee78f7d2f316f423613fa02c78677c523",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Snapshot field null or empty.",
+              "focal_context_evidence": {
+                "key": "Coyne2005",
+                "role": "problem definition and interpretation",
+                "focal_printed_pages": [
+                  267,
+                  279
+                ],
+                "appraisal": "Wicked problems as reformulable, without a simple stopping rule; helps interpret underlying organizational issues.",
+                "alternative_or_limit": "Preserve publisher-year discrepancy; not proof that each focal problem meets all theoretical criteria."
+              }
+            },
+            {
+              "work_id": "W2593002250",
+              "full_openalex_id": "https://openalex.org/W2593002250",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "The Expansive (Dis)Integration of Electrical Engineering Education",
+              "title_sha256": "5e445dd2eb6299a4fc956032e8742a3ec98a3ec0e3837fe0aa4172fe292ad87f",
+              "abstract_field_sha256": "cbe6188b6e5d0dbeab14695cb46e9bb2fb064abe1e086d1f2031f3d3f0123427",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This paper examines the history of electrical engineering",
+              "focal_context_evidence": {
+                "key": "JesiekJamieson2017",
+                "role": "historical domain background",
+                "focal_printed_pages": [
+                  265,
+                  272
+                ],
+                "appraisal": "ECE disciplinary fragmentation and specialization help situate cultural norms.",
+                "alternative_or_limit": "Contextual account; no causal attribution of observed group differences."
+              }
+            },
+            {
+              "work_id": "W2081001058",
+              "full_openalex_id": "https://openalex.org/W2081001058",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Learning Engineering: Design, Languages, and Experiences*",
+              "title_sha256": "689dff4dc5d009186b3d48717e060adca9442d26b612356341a6775c5d864606",
+              "abstract_field_sha256": "4e41d0b2941294d532f194ddc6189417459e7c3e0808406d1a79e1f8baf81345",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract This paper reviews current concerns about engineering",
+              "focal_context_evidence": {
+                "key": "Dym1999",
+                "role": "domain practice background",
+                "focal_printed_pages": [
+                  267
+                ],
+                "appraisal": "Design already appears in engineering teaching and curricula.",
+                "alternative_or_limit": "Establishes contextual suitability, not intervention effectiveness."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 25,
+            "top_evidence_ids": [
+              [
+                "W2061092664",
+                6
+              ],
+              [
+                "W4241107592",
+                6
+              ],
+              [
+                "W2086617994",
+                6
+              ],
+              [
+                "W2067386609",
+                3
+              ],
+              [
+                "W2622591457",
+                3
+              ],
+              [
+                "W2976134025",
+                3
+              ],
+              [
+                "W1992514238",
+                3
+              ],
+              [
+                "W2647500623",
+                3
+              ]
+            ],
+            "top_evidence_meaning": "shared reference IDs supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2025661830",
+                  "W2038600245",
+                  "W2061092664",
+                  "W2082475064",
+                  "W2092702058",
+                  "W2114887970",
+                  "W2154077593",
+                  "W2161778050",
+                  "W2976134025",
+                  "W3093374121",
+                  "W334706443",
+                  "W4241107592",
+                  "W4246654457"
+                ],
+                "raw_support": 13,
+                "source": "W2019006480",
+                "target": "W2083310192",
+                "weight": 0.29887031841660683
+              },
+              {
+                "evidence": [
+                  "W1992514238",
+                  "W2086617994",
+                  "W4241107592"
+                ],
+                "raw_support": 3,
+                "source": "W2030874059",
+                "target": "W2647500623",
+                "weight": 0.15990053726670783
+              },
+              {
+                "evidence": [
+                  "W2034326212",
+                  "W2061092664",
+                  "W2074380036",
+                  "W2622591457",
+                  "W4241107592"
+                ],
+                "raw_support": 5,
+                "source": "W2019006480",
+                "target": "W2030874059",
+                "weight": 0.11363636363636363
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 1,
+          "size": 8,
+          "label": "Communication design and organizational discourse",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2014806649",
+            "W2131764468",
+            "W2800597722"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2806770854",
+              "title": "An Integrative Methodology for Organizational Oppositions: Aligning Grounded Theory and Discourse Analysis"
+            },
+            {
+              "work_id": "W2538824855",
+              "title": "Revitalizing Conflict Research with a Communication Perspective: Celebrating and Learning from Linda Putnam's Contributions to the Study of Conflict"
+            }
+          ],
+          "interpretation_and_alternatives": "CAD works are central representatives; integrative-methodology and conflict-scholarship tribute works supply broader discourse/conflict connections. Focal citation to little-d/big-D does not establish full methodology adoption.",
+          "coverage": {
+            "member_titles_inspected": 8,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 8,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2800597722",
+              "full_openalex_id": "https://openalex.org/W2800597722",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Organizational Communication Design Logics: A Theory of Communicative Intervention and Collective Communication Design",
+              "title_sha256": "fe9372144ed35738e8c865cb82930f1a29e2967b04bba2b4145e37cd22fa6c99",
+              "abstract_field_sha256": "1bf20b3ae69ee13ae4e95db20687d8bb9de6c7488fbc730fd3f4fc24285fa801",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Theorizing communication as design can support the development",
+              "focal_context_evidence": {
+                "key": "Barbour2018",
+                "role": "conceptual elaboration",
+                "focal_printed_pages": [
+                  266
+                ],
+                "appraisal": "Explains design of communication and collective organizational interactivity.",
+                "alternative_or_limit": "Clarifying framework; not established as origin of CAD."
+              }
+            },
+            {
+              "work_id": "W2079501173",
+              "full_openalex_id": "https://openalex.org/W2079501173",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Becoming More Reflective about the Role of Design in Communication",
+              "title_sha256": "8e1bb29e51525b6aa65910aef1f6bfd91b9ef474e1c9af051fabf154a3755a91",
+              "abstract_field_sha256": "e8c0f9d906e9ad5472958dd0d25f529caf591fb5bc9fc26068e5609498b79580",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Robert Craig's constitutive meta-model of communication reminds us",
+              "focal_context_evidence": {
+                "key": "JacksonAakhus2014",
+                "role": "CAD background",
+                "focal_printed_pages": [
+                  266
+                ],
+                "appraisal": "Reflective design in communication and complex problems.",
+                "alternative_or_limit": "Supports rationale; focal paper explicitly identifies other CAD works for adoption and extension."
+              }
+            },
+            {
+              "work_id": "W2009611417",
+              "full_openalex_id": "https://openalex.org/W2009611417",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Designing Communication Process for the Design of an Idea Zone at a Science Center",
+              "title_sha256": "d4bf5e3cbdd08281c959da5d8ded1e2d2528ffc3f5f2bbe9081ea3f571ac12e8",
+              "abstract_field_sha256": "7c13e272801ce139fe09646eaf9961ede646db0e3fb2f57d1f023ad42102c0c6",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "In this paper, we use the occasion of",
+              "focal_context_evidence": {
+                "key": "Thompson2014",
+                "role": "prior CAD application and implications",
+                "focal_printed_pages": [
+                  266,
+                  280
+                ],
+                "appraisal": "Participatory learning-space design, co-created language and joint needs.",
+                "alternative_or_limit": "Analogy/interpretation rather than verified procedural replication."
+              }
+            },
+            {
+              "work_id": "W2014806649",
+              "full_openalex_id": "https://openalex.org/W2014806649",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Communication as Design",
+              "title_sha256": "359aeceaa860dd4e4f0ae660627738c23b21362ecca8288f3dda0ecdde0ac01e",
+              "abstract_field_sha256": "953c91f951aefaaafde37b46366ba4d0e7e2fe80fa9dfe8629a24f4a27bbd9b9",
+              "abstract_status": "partial_truncated_text",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Ends with ellipsis inside a word.",
+              "focal_context_evidence": {
+                "key": "Aakhus2007",
+                "role": "analytical framework",
+                "focal_printed_pages": [
+                  264,
+                  266
+                ],
+                "appraisal": "Adopts communication as design; framing intervention as redesigning interactivity.",
+                "alternative_or_limit": "Adoption of an approach does not establish use of every proposition or procedure."
+              }
+            },
+            {
+              "work_id": "W2131764468",
+              "full_openalex_id": "https://openalex.org/W2131764468",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Crafting Supportive Communication Online: A Communication Design Analysis of Conflict in an Online Support Group",
+              "title_sha256": "069ba93505e34a7e67be16d77ed668912cafae040a8b5ac60b3742172de20c88",
+              "abstract_field_sha256": "5e892ff71e5bec775cb4d3ca95556e66893a34322b0c413b19dbad7517a11425",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "This manuscript is one of many in a",
+              "focal_context_evidence": {
+                "key": "AakhusRumsey2010",
+                "role": "explicit extension",
+                "focal_printed_pages": [
+                  266
+                ],
+                "appraisal": "Explicitly extends an application of CAD from an online cancer support community to organizational cultural conflict.",
+                "alternative_or_limit": "Extension of perspective; no claim of identical data-analysis procedure."
+              }
+            },
+            {
+              "work_id": "W2036050124",
+              "full_openalex_id": "https://openalex.org/W2036050124",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Enhancing Communication Interventions and Evaluations through Communication Design",
+              "title_sha256": "716280307468fbb9c976460d70614bc2a953a66ce0275056505323ca8ea47f0c",
+              "abstract_field_sha256": "748837924b0e11e5c2b18f9351ae8eadeaae87ab0c549d35a9d2d7b88bfb54ab",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Communication design is first and foremost about creating,",
+              "focal_context_evidence": {
+                "key": "Harrison2014",
+                "role": "prior CAD application",
+                "focal_printed_pages": [
+                  266
+                ],
+                "appraisal": "Micro-level organ-donation intervention illustrates reflective design and theory/practice relations.",
+                "alternative_or_limit": "Illustrative comparator; no demonstrated replication of its research procedure."
+              }
+            },
+            {
+              "work_id": "W2806770854",
+              "full_openalex_id": "https://openalex.org/W2806770854",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "An Integrative Methodology for Organizational Oppositions: Aligning Grounded Theory and Discourse Analysis",
+              "title_sha256": "4e2e2ec5a137afe81b4d293e2b3b86182a735df5797d962cb6a1a8a3bd3dd59a",
+              "abstract_field_sha256": "52256139008ace88062529a87aec40817031ee86c6d139a5470c4e61349e32f1",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The study of organizational tensions, contradictions, dialectics, and",
+              "focal_context_evidence": {
+                "key": "FairhurstPutnam2019",
+                "role": "conceptual vocabulary",
+                "focal_printed_pages": [
+                  264,
+                  267
+                ],
+                "appraisal": "Distinguishes everyday discourses from larger institutional Discourses.",
+                "alternative_or_limit": "Does not establish adoption of the cited work’s whole integrative methodology."
+              }
+            },
+            {
+              "work_id": "W2538824855",
+              "full_openalex_id": "https://openalex.org/W2538824855",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Revitalizing Conflict Research with a Communication Perspective: Celebrating and Learning from Linda Putnam's Contributions to the Study of Conflict",
+              "title_sha256": "854b26f6e0b944d69576c7b44f4f54c27fb52146e7e6984fa42e5b9a09bacc71",
+              "abstract_field_sha256": "97c747ebe44bec08f80410d922576c48caa23bec2d23c5ebc6f3be50ab2eeaf8",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract In this tribute to the 2010 recipient",
+              "focal_context_evidence": {
+                "key": "Paul2016",
+                "role": "conflict framing",
+                "focal_printed_pages": [
+                  267
+                ],
+                "appraisal": "Perspective-dependence of organizational cultural conflict.",
+                "alternative_or_limit": "Background framing; breadth of cited contribution not appraised."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 16,
+            "top_evidence_ids": [
+              [
+                "W2014806649",
+                6
+              ],
+              [
+                "W1504564440",
+                3
+              ],
+              [
+                "W2104427906",
+                3
+              ],
+              [
+                "W1513237367",
+                3
+              ],
+              [
+                "W1781458262",
+                1
+              ],
+              [
+                "W2568476927",
+                1
+              ],
+              [
+                "W1864274370",
+                1
+              ],
+              [
+                "W4252590271",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "shared reference IDs supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2104427906",
+                  "W4252590271"
+                ],
+                "raw_support": 2,
+                "source": "W2014806649",
+                "target": "W2079501173",
+                "weight": 0.12964074471043288
+              },
+              {
+                "evidence": [
+                  "W1504564440",
+                  "W1513237367",
+                  "W2014806649",
+                  "W991652364"
+                ],
+                "raw_support": 4,
+                "source": "W2131764468",
+                "target": "W2800597722",
+                "weight": 0.08333333333333333
+              },
+              {
+                "evidence": [
+                  "W1781458262",
+                  "W2568476927"
+                ],
+                "raw_support": 2,
+                "source": "W2009611417",
+                "target": "W2079501173",
+                "weight": 0.0692958928675237
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 2,
+          "size": 6,
+          "label": "Engineering inclusion, institutional barriers and related projects",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W3046787538",
+            "W3039787196",
+            "W2951320737"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2917390862",
+              "title": "Learning from small numbers: Studying ruling relations that gender and race the structure of U.S. engineering education"
+            },
+            {
+              "work_id": "W2317359737",
+              "title": "Conversations about Diversity: Institutional Barriers for Underrepresented Engineering Students"
+            },
+            {
+              "work_id": "W2980277331",
+              "title": "Tensions in Applying a Design-Thinking Approach to Address Barriers to Increasing Diversity and Inclusion in a Large, Legacy Engineering Program"
+            }
+          ],
+          "interpretation_and_alternatives": "Focal group combines related-team/project publications with broader institutional-barrier and ruling-relations works. Shared project/data can explain proximity. Eddington2019 abstract fragment excluded; its high cosine rests on one shared reference among only two indexed references.",
+          "coverage": {
+            "member_titles_inspected": 6,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 6,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W3046787538",
+              "full_openalex_id": "https://openalex.org/W3046787538",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Addressing Organizational Cultural Conflicts in Engineering with Design Thinking",
+              "title_sha256": "6e1af38abee964aa87443ed5b586ed20363c64b4a69085a4cd7ca1ce4b6b2c40",
+              "abstract_field_sha256": "d10df82feb9d2e59f25cd77d720ea797ccc9ec32b7ed9b5d7c4e25a231cc0e6c",
+              "abstract_status": "not_flagged_in_scoped_opening_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract The present study examined how design thinking"
+            },
+            {
+              "work_id": "W2951320737",
+              "full_openalex_id": "https://openalex.org/W2951320737",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Diversity and Inclusion in Engineering: Students’ Perceptions of Learning and Engaging with Difference",
+              "title_sha256": "0515ced94f20a0ac7deadbf3844708d52f0b7fb4075c0fb8706c0f46b0a5507a",
+              "abstract_field_sha256": "56ad4dc526bd63b9a928dd1053e010112b3f9ec1b255dd1e7b4fc121436b4af8",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract This project explores how engineering students understand",
+              "focal_context_evidence": {
+                "key": "Eddington2018",
+                "role": "empirical domain context",
+                "focal_printed_pages": [
+                  272
+                ],
+                "appraisal": "Cited in description of ECE international representation and low representation of women.",
+                "alternative_or_limit": "Direct body occurrence located; possible project overlap not evaluated."
+              }
+            },
+            {
+              "work_id": "W3039787196",
+              "full_openalex_id": "https://openalex.org/W3039787196",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "What You Need to Succeed: Examining Culture and Capital in Biomedical Engineering Undergraduate Education",
+              "title_sha256": "89ca4507e77367b3b6368956adf5f34baf96c4aa12424bca72a278b3fd6747bc",
+              "abstract_field_sha256": "5919d2149aa7eaeaf1e38e4eff3bcefd75031d90643fb8e164b8e38a0a3a9f0b",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract Despite increased efforts to diversify the field",
+              "focal_context_evidence": {
+                "key": "Corple2019",
+                "role": "domain and project continuity",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "BME culture/capital context and a related team study.",
+                "alternative_or_limit": "Potential shared project/data; not independent corroboration without overlap appraisal."
+              }
+            },
+            {
+              "work_id": "W2317359737",
+              "full_openalex_id": "https://openalex.org/W2317359737",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Conversations about Diversity: Institutional Barriers for Underrepresented Engineering Students",
+              "title_sha256": "4d98ef4a9b9a853215f418926051ee91613f993ae50942d6bd1e7c46d674fe5d",
+              "abstract_field_sha256": "baa9c0d79d8fb76281ce24648b87a481eefe784e33b3a7071bd859cb6baf8bda",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The United States is becoming increasingly more diverse.",
+              "focal_context_evidence": {
+                "key": "LongMejia2016",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Institutional barriers and racialization in engineering.",
+                "alternative_or_limit": "Grouped contextual citation, not causal attribution."
+              }
+            },
+            {
+              "work_id": "W2980277331",
+              "full_openalex_id": "https://openalex.org/W2980277331",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Tensions in Applying a Design-Thinking Approach to Address Barriers to Increasing Diversity and Inclusion in a Large, Legacy Engineering Program",
+              "title_sha256": "bdbcd9c2f977e56a4194a07d44a351ea72aed23200c474ccbd32ff621366eaad",
+              "abstract_field_sha256": "233d963a9bd1eb7f615475a0a87bf046c79191dad82aa5cdd071786d3a70e4e7",
+              "abstract_status": "unreliable_sentence_fragment",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Only an incomplete 11-word fragment; inadequate account of work.",
+              "focal_context_evidence": {
+                "key": "Eddington2019",
+                "role": "prior project",
+                "focal_printed_pages": [
+                  267
+                ],
+                "appraisal": "Earlier design-thinking work addressing D&I barriers in a legacy engineering program.",
+                "alternative_or_limit": "Project overlap and indexed-versus-printed year discrepancy remain explicit."
+              }
+            },
+            {
+              "work_id": "W2917390862",
+              "full_openalex_id": "https://openalex.org/W2917390862",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Learning from small numbers: Studying ruling relations that gender and race the structure of U.S. engineering education",
+              "title_sha256": "27dc53ac252e85aee8cf09a61b36a12671cb14731318cc4e6ed873fa352a0e64",
+              "abstract_field_sha256": "2b84ec4084bb6e707c169800ec93e59d684f0cd4c98acad17cd027c8ef580dc8",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Abstract Background Women and men of color and",
+              "focal_context_evidence": {
+                "key": "Pawley2019",
+                "role": "empirical domain background",
+                "focal_printed_pages": [
+                  265
+                ],
+                "appraisal": "Gendered and racialized engineering structures.",
+                "alternative_or_limit": "Original empirical scope must be preserved when interpreting generalization."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 6,
+            "top_evidence_ids": [
+              [
+                "W2076272996",
+                3
+              ],
+              [
+                "W2528921060",
+                1
+              ],
+              [
+                "W2111647798",
+                1
+              ],
+              [
+                "W2783048652",
+                1
+              ],
+              [
+                "W2019006480",
+                1
+              ],
+              [
+                "W2083566771",
+                1
+              ],
+              [
+                "W2317359737",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "shared reference IDs supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W2019006480",
+                  "W2076272996",
+                  "W2083566771",
+                  "W2317359737"
+                ],
+                "raw_support": 4,
+                "source": "W3039787196",
+                "target": "W3046787538",
+                "weight": 0.12309149097933272
+              },
+              {
+                "evidence": [
+                  "W2076272996"
+                ],
+                "raw_support": 1,
+                "source": "W2951320737",
+                "target": "W3039787196",
+                "weight": 0.11785113019775793
+              },
+              {
+                "evidence": [
+                  "W2528921060"
+                ],
+                "raw_support": 1,
+                "source": "W2317359737",
+                "target": "W2951320737",
+                "weight": 0.11322770341445956
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 3,
+          "size": 4,
+          "label": "Design-thinking applications and organizational culture",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2783048652",
+            "W2543519626",
+            "W1546088626"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2141682775",
+              "title": "An Exploratory Study on the Evolution of Design Thinking: Comparison of Apple and Samsung"
+            }
+          ],
+          "interpretation_and_alternatives": "Applications span organizational culture, multidisciplinary conflict, human-centered engineering design and company comparison. The Elsbach review already states reciprocity of tools/culture; no focal novelty claim. Several edges have only one shared reference including unavailable metadata.",
+          "coverage": {
+            "member_titles_inspected": 4,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 3,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2783048652",
+              "full_openalex_id": "https://openalex.org/W2783048652",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Design Thinking and Organizational Culture: A Review and Framework for Future Research",
+              "title_sha256": "2c8c61bafdf902f8d278e9acb8bbbf3388ba61854d001c6c5c84f35dbf331961",
+              "abstract_field_sha256": "1c7b82eee9cf9425e090a262aef7c425abecc2ee133696f7058ee5f677774413",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Design thinking comprises an approach to problem solving",
+              "focal_context_evidence": {
+                "key": "ElsbachStigliani2018",
+                "role": "background and critical qualification",
+                "focal_printed_pages": [
+                  266,
+                  278
+                ],
+                "appraisal": "Uses design/culture review, then qualifies its stated effect of design tools: culture must enable design for change.",
+                "alternative_or_limit": "Claim is a boundary-condition argument; novelty and fairness to the original review not independently established."
+              }
+            },
+            {
+              "work_id": "W2141682775",
+              "full_openalex_id": "https://openalex.org/W2141682775",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "An Exploratory Study on the Evolution of Design Thinking: Comparison of Apple and Samsung",
+              "title_sha256": "bc886379c89c3d9be4f8ad6225dd5b8e48259cae68ef11d3b0ea04b944235f5f",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Snapshot field null or empty.",
+              "focal_context_evidence": {
+                "key": "Chang2013",
+                "role": "prior application",
+                "focal_printed_pages": [
+                  266
+                ],
+                "appraisal": "Prior organizational design application used to establish the range of design practices.",
+                "alternative_or_limit": "Analogy rather than demonstrated procedural borrowing."
+              }
+            },
+            {
+              "work_id": "W2543519626",
+              "full_openalex_id": "https://openalex.org/W2543519626",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Design thinking as a disruptive discourse embracing conflict as a creative factor",
+              "title_sha256": "cb5dd2650f57deb5441bde25f014364027dff2221bd3f6bcde6ad08a3cbaf5b7",
+              "abstract_field_sha256": "05be7dba3f76bb75d32c1d713df40f8785682179efe3fbae9736ba5ceeb4f3eb",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "The design discipline is nowadays extending its boundaries,",
+              "focal_context_evidence": {
+                "key": "GalliSuteu2013",
+                "role": "prior application and implications",
+                "focal_printed_pages": [
+                  266,
+                  279
+                ],
+                "appraisal": "Design, conflict and disruption as related organizational applications.",
+                "alternative_or_limit": "Analogy and discussion-level support."
+              }
+            },
+            {
+              "work_id": "W1546088626",
+              "full_openalex_id": "https://openalex.org/W1546088626",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Students' Ways of Experiencing Human‐Centered Design",
+              "title_sha256": "9e2109d90acfe48f266c8bb14d48da9e7058bc01df17fc3b5aba9af92d04fbf9",
+              "abstract_field_sha256": "0c7167bb37e89a82b371c73337ad9b0324d055949d36968668d00f43e3802c18",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "B ackground Design is a central and distinguishing",
+              "focal_context_evidence": {
+                "key": "Zoltowski2012",
+                "role": "human-centered design implications",
+                "focal_printed_pages": [
+                  280
+                ],
+                "appraisal": "Supports empathy, humility and creativity in design.",
+                "alternative_or_limit": "Discussion-level support; no adoption of the original study’s full framework established."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 6,
+            "top_evidence_ids": [
+              [
+                "W612651853",
+                3
+              ],
+              [
+                "W6831071378",
+                1
+              ],
+              [
+                "W2173094353",
+                1
+              ],
+              [
+                "W4242982667",
+                1
+              ],
+              [
+                "W1494785284",
+                1
+              ],
+              [
+                "W1969418791",
+                1
+              ],
+              [
+                "W2170538679",
+                1
+              ],
+              [
+                "W2291288208",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "shared reference IDs supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W1494785284",
+                  "W1969418791",
+                  "W2170538679",
+                  "W2291288208",
+                  "W2905316561",
+                  "W612651853"
+                ],
+                "raw_support": 6,
+                "source": "W2141682775",
+                "target": "W2783048652",
+                "weight": 0.10811249552346708
+              },
+              {
+                "evidence": [
+                  "W1589454789",
+                  "W2075587842",
+                  "W612651853"
+                ],
+                "raw_support": 3,
+                "source": "W2543519626",
+                "target": "W2783048652",
+                "weight": 0.0581675050747111
+              },
+              {
+                "evidence": [
+                  "W612651853"
+                ],
+                "raw_support": 1,
+                "source": "W2141682775",
+                "target": "W2543519626",
+                "weight": 0.04891159880445185
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 4,
+          "size": 4,
+          "label": "Mixed conflict and diversity sources",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W2050562235",
+            "W2153660944"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W2076272996",
+              "title": "Promoting Sustained Engagement with Diversity: The Reciprocal Relationships between Informal and Formal College Diversity Experiences"
+            },
+            {
+              "work_id": "W2160660535",
+              "title": "Managing Ambivalent Prejudices"
+            }
+          ],
+          "interpretation_and_alternatives": "Neutral mixed label: conflict overviews connect with diversity-experience and ambivalent-prejudice papers, not a common demonstrated theory. Two of three within-group edges use a single unavailable reference ID; thin evidence makes thematic unity particularly uncertain.",
+          "coverage": {
+            "member_titles_inspected": 4,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 4,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2050562235",
+              "full_openalex_id": "https://openalex.org/W2050562235",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Rethinking intractable conflict: The perspective of dynamical systems.",
+              "title_sha256": "abf3ba6bcbeee4b69024545b12230e2c89f0d660b27285daf846717637812965",
+              "abstract_field_sha256": "370df7df664ea6da1bf112edcbdb0417683a5acec29b834047908eac37f6f7c6",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Intractable conflicts are demoralizing. Beyond destabilizing the families,",
+              "focal_context_evidence": {
+                "key": "Vallacher2010",
+                "role": "conflict definition",
+                "focal_printed_pages": [
+                  264
+                ],
+                "appraisal": "Footnote defines intractable conflict in dynamical-system terms.",
+                "alternative_or_limit": "Definition does not establish use of a dynamical-systems empirical model."
+              }
+            },
+            {
+              "work_id": "W2153660944",
+              "full_openalex_id": "https://openalex.org/W2153660944",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Introduction",
+              "title_sha256": "3d8ebba814c39a18678feb6015bc971c5603aaf487b51f141fd911ac77481409",
+              "abstract_field_sha256": "04e8b02bae3a7f6dcd33195b4b4ebd5380e3c198b0251c2f5f30eb2c8541ebc9",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Past approaches to the study of intractable conflict",
+              "focal_context_evidence": {
+                "key": "Gray2007",
+                "role": "conflict definition",
+                "focal_printed_pages": [
+                  264,
+                  267
+                ],
+                "appraisal": "Intractability, escalation and persistent conflict frame wicked organizational problems.",
+                "alternative_or_limit": "Indexed title Introduction differs from printed full article title but printed DOI retained."
+              }
+            },
+            {
+              "work_id": "W2076272996",
+              "full_openalex_id": "https://openalex.org/W2076272996",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Promoting Sustained Engagement with Diversity: The Reciprocal Relationships between Informal and Formal College Diversity Experiences",
+              "title_sha256": "4a0c389f897d255007e3a955a2051e869bcd7a95b707976746ae62bbcac97da8",
+              "abstract_field_sha256": "ec975db56ff0ef773f1a3edc2090c8310b005d8bf0606e3f5ab65c6a82019dcb",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "College diversity experiences have been praised not only",
+              "focal_context_evidence": {
+                "key": "Bowman2012",
+                "role": "problem framing",
+                "focal_printed_pages": [
+                  264
+                ],
+                "appraisal": "Cited in discussing representation and recruitment responses to diversity problems.",
+                "alternative_or_limit": "Focal criticism of a numbers-only framing should not be attributed as the entire argument of this cited original."
+              }
+            },
+            {
+              "work_id": "W2160660535",
+              "full_openalex_id": "https://openalex.org/W2160660535",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Managing Ambivalent Prejudices",
+              "title_sha256": "bc99bc41975567cd118a4c8e24b24b42b677ade0629a20878f8d8640cd30f2a6",
+              "abstract_field_sha256": "1110321ca0853c45639c45924d284602c4fa0bf21238d6b39455565a6ac6ad2c",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Not all biases are equivalent, and not all",
+              "focal_context_evidence": {
+                "key": "Fiske2012",
+                "role": "background problem framing",
+                "focal_printed_pages": [
+                  263
+                ],
+                "appraisal": "Supports discussion of skepticism or hostility around D&I.",
+                "alternative_or_limit": "May become structurally prominent through extensive indexing without being the focal analytical framework."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 3,
+            "top_evidence_ids": [
+              [
+                "W4285719527",
+                1
+              ],
+              [
+                "W1564879206",
+                1
+              ],
+              [
+                "W1577229075",
+                1
+              ],
+              [
+                "W2017472428",
+                1
+              ],
+              [
+                "W2051733957",
+                1
+              ],
+              [
+                "W2145759567",
+                1
+              ],
+              [
+                "W561920578",
+                1
+              ],
+              [
+                "W1545278396",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "shared reference IDs supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W1564879206",
+                  "W1577229075",
+                  "W2017472428",
+                  "W2051733957",
+                  "W2145759567",
+                  "W561920578"
+                ],
+                "raw_support": 6,
+                "source": "W2050562235",
+                "target": "W2153660944",
+                "weight": 0.11132127761689666
+              },
+              {
+                "evidence": [
+                  "W1545278396"
+                ],
+                "raw_support": 1,
+                "source": "W2076272996",
+                "target": "W2160660535",
+                "weight": 0.014740991400388204
+              },
+              {
+                "evidence": [
+                  "W4285719527"
+                ],
+                "raw_support": 1,
+                "source": "W2050562235",
+                "target": "W2076272996",
+                "weight": 0.014290089472673803
+              }
+            ]
+          }
+        },
+        {
+          "cluster": 5,
+          "size": 3,
+          "label": "Structurational divergence and constrained agency",
+          "label_status": "provisional scoped content descriptor; not validated theme",
+          "representative_ids": [
+            "W1978641147",
+            "W2729497829",
+            "W3018979688"
+          ],
+          "boundary_or_contrary_members": [
+            {
+              "work_id": "W3018979688",
+              "title": "Expanding structurational divergence theory by exploring the escalation of incompatible structures to conflict cycles in nursing"
+            }
+          ],
+          "interpretation_and_alternatives": "All three focal references concern SD/agency in nursing/organizational conflict, but include different stages and research designs. Shared authors/program and common measurement/theory sources may explain the tight group; no engineering-transfer validation.",
+          "coverage": {
+            "member_titles_inspected": 3,
+            "members_missing_metadata": [],
+            "indexed_abstract_openings_available": 2,
+            "original_fulltexts_inspected": 0
+          },
+          "member_appraisal": [
+            {
+              "work_id": "W2729497829",
+              "full_openalex_id": "https://openalex.org/W2729497829",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Damned If I Do and Damned If I Don’t",
+              "title_sha256": "ee8ffd1d72d2cd4295f196823b2ba30484af6a8432d13d0c3787e8f386bb25ab",
+              "abstract_field_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "abstract_status": "missing",
+              "evidence_basis": "title; prior focal citation-role appraisal where available",
+              "excerpt": "",
+              "abstract_limit": "Snapshot field null or empty.",
+              "focal_context_evidence": {
+                "key": "Nicotera2015",
+                "role": "interpretation and implications",
+                "focal_printed_pages": [
+                  278,
+                  279
+                ],
+                "appraisal": "Structure/agency constraints and other mechanisms supporting change.",
+                "alternative_or_limit": "Discussion use does not prove initial design influence."
+              }
+            },
+            {
+              "work_id": "W1978641147",
+              "full_openalex_id": "https://openalex.org/W1978641147",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Between Rocks and Hard Places",
+              "title_sha256": "7b1c9e339710612864cbaca579d56c696e6a822076168f678e368a47941bcc34",
+              "abstract_field_sha256": "04ec7786b7415b9e32e247a0491a2162a28743ed864aac1abb2534a462041caa",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Recurrent interpersonal conflict in organizational settings is common",
+              "focal_context_evidence": {
+                "key": "NicoteraMahon2012",
+                "role": "agency and structure interpretation",
+                "focal_printed_pages": [
+                  278
+                ],
+                "appraisal": "Agency/structure relation helps explain constraints on change.",
+                "alternative_or_limit": "Nested Sewell1992 attribution is indirect and absent from focal bibliography; no direct focal->Sewell edge."
+              }
+            },
+            {
+              "work_id": "W3018979688",
+              "full_openalex_id": "https://openalex.org/W3018979688",
+              "original_fulltext_appraised_by_this_specialist": false,
+              "title": "Expanding structurational divergence theory by exploring the escalation of incompatible structures to conflict cycles in nursing",
+              "title_sha256": "59dbf1a2d85377a7a40a545f20a80449979d3ff8f24eb0bd9d0a57249dc1b223",
+              "abstract_field_sha256": "d191facf65c155cd8f6a22cad70b254cabacc64632566b484c7a57302843a81f",
+              "abstract_status": "not_flagged_in_scoped_screen",
+              "evidence_basis": "title plus indexed abstract opening screened (first370 characters); not checked against original",
+              "excerpt": "Intractable workplace conflicts that impede individual and organizational",
+              "focal_context_evidence": {
+                "key": "MalterudNicotera2020",
+                "role": "discussion integration",
+                "focal_printed_pages": [
+                  279
+                ],
+                "appraisal": "Structural conflict and constrained organizational cultures.",
+                "alternative_or_limit": "Interpretive extension; no claim that nursing and engineering contexts are equivalent."
+              }
+            }
+          ],
+          "graph_context": {
+            "within_group_edges": 3,
+            "top_evidence_ids": [
+              [
+                "W1515810707",
+                3
+              ],
+              [
+                "W2033119634",
+                3
+              ],
+              [
+                "W2312724354",
+                3
+              ],
+              [
+                "W1887003266",
+                1
+              ],
+              [
+                "W2001863909",
+                1
+              ],
+              [
+                "W2006155468",
+                1
+              ],
+              [
+                "W2006770647",
+                1
+              ],
+              [
+                "W2038303793",
+                1
+              ]
+            ],
+            "top_evidence_meaning": "shared reference IDs supporting within-group edges",
+            "strongest_internal_edge_samples": [
+              {
+                "evidence": [
+                  "W1515810707",
+                  "W1887003266",
+                  "W2001863909",
+                  "W2006155468",
+                  "W2006770647",
+                  "W2033119634",
+                  "W2038303793",
+                  "W2122407370",
+                  "W2312724354",
+                  "W3044291841",
+                  "W3214923421",
+                  "W4242641294"
+                ],
+                "raw_support": 12,
+                "source": "W1978641147",
+                "target": "W2729497829",
+                "weight": 0.31622776601683794
+              },
+              {
+                "evidence": [
+                  "W1515810707",
+                  "W1976358832",
+                  "W1979868088",
+                  "W2033119634",
+                  "W2065643263",
+                  "W2066317965",
+                  "W2134049139",
+                  "W2134130132",
+                  "W2173850709",
+                  "W2312724354",
+                  "W2324789628",
+                  "W2489393468",
+                  "W2892343516",
+                  "W366717096"
+                ],
+                "raw_support": 14,
+                "source": "W1978641147",
+                "target": "W3018979688",
+                "weight": 0.21105794120443452
+              },
+              {
+                "evidence": [
+                  "W1515810707",
+                  "W1974135600",
+                  "W1978641147",
+                  "W1985160856",
+                  "W2033119634",
+                  "W2312724354"
+                ],
+                "raw_support": 6,
+                "source": "W2729497829",
+                "target": "W3018979688",
+                "weight": 0.19069251784911845
+              }
+            ]
+          }
+        }
+      ],
+      "isolates": [
+        "W1579325548",
+        "W1589454789",
+        "W178016035",
+        "W1889218672",
+        "W2161411308",
+        "W2291288208",
+        "W2611317624",
+        "W2763761408",
+        "W2913935104",
+        "W2914066619"
+      ],
+      "isolates_theme_assignment": "none; degree-zero status is a graph/coverage observation",
+      "focal_cluster": 2,
+      "focal_neighbor_ranking": [
+        {
+          "rank": 1,
+          "neighbor_id": "W3039787196",
+          "neighbor_title": "What You Need to Succeed: Examining Culture and Capital in Biomedical Engineering Undergraduate Education",
+          "cosine": 0.12309149097933272,
+          "shared_reference_count": 4,
+          "shared_reference_ids": [
+            "W2019006480",
+            "W2076272996",
+            "W2083566771",
+            "W2317359737"
+          ]
+        },
+        {
+          "rank": 2,
+          "neighbor_id": "W2980277331",
+          "neighbor_title": "Tensions in Applying a Design-Thinking Approach to Address Barriers to Increasing Diversity and Inclusion in a Large, Legacy Engineering Program",
+          "cosine": 0.10660035817780521,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2783048652"
+          ]
+        },
+        {
+          "rank": 3,
+          "neighbor_id": "W2800597722",
+          "neighbor_title": "Organizational Communication Design Logics: A Theory of Communicative Intervention and Collective Communication Design",
+          "cosine": 0.09422229518055113,
+          "shared_reference_count": 5,
+          "shared_reference_ids": [
+            "W2009611417",
+            "W2014806649",
+            "W2036050124",
+            "W2079501173",
+            "W2131764468"
+          ]
+        },
+        {
+          "rank": 4,
+          "neighbor_id": "W2951320737",
+          "neighbor_title": "Diversity and Inclusion in Engineering: Students’ Perceptions of Learning and Engaging with Difference",
+          "cosine": 0.08703882797784893,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2076272996"
+          ]
+        },
+        {
+          "rank": 5,
+          "neighbor_id": "W2783048652",
+          "neighbor_title": "Design Thinking and Organizational Culture: A Review and Framework for Future Research",
+          "cosine": 0.050964719143762556,
+          "shared_reference_count": 4,
+          "shared_reference_ids": [
+            "W1589454789",
+            "W1889218672",
+            "W2141682775",
+            "W2291288208"
+          ]
+        },
+        {
+          "rank": 6,
+          "neighbor_id": "W2744735080",
+          "neighbor_title": "Board # 159 : Understanding the Professional Formation of Engineers through the Lens of Design Thinking: Unpacking the Wicked Problem of Diversity and Inclusion",
+          "cosine": 0.04828045495852676,
+          "shared_reference_count": 2,
+          "shared_reference_ids": [
+            "W2083566771",
+            "W2647500623"
+          ]
+        },
+        {
+          "rank": 7,
+          "neighbor_id": "W2019006480",
+          "neighbor_title": "Doing gender in engineering workplace cultures. II. Gender in/authenticity and the in/visibility paradox",
+          "cosine": 0.045454545454545456,
+          "shared_reference_count": 2,
+          "shared_reference_ids": [
+            "W2005206274",
+            "W2083310192"
+          ]
+        },
+        {
+          "rank": 8,
+          "neighbor_id": "W2009611417",
+          "neighbor_title": "Designing Communication Process for the Design of an Idea Zone at a Science Center",
+          "cosine": 0.0430730492253948,
+          "shared_reference_count": 2,
+          "shared_reference_ids": [
+            "W178016035",
+            "W2014806649"
+          ]
+        },
+        {
+          "rank": 9,
+          "neighbor_id": "W2083566771",
+          "neighbor_title": "Mapping the Cultural Landscape in Engineering Education",
+          "cosine": 0.037688918072220454,
+          "shared_reference_count": 2,
+          "shared_reference_ids": [
+            "W2005206274",
+            "W2647500623"
+          ]
+        },
+        {
+          "rank": 10,
+          "neighbor_id": "W2729497829",
+          "neighbor_title": "Damned If I Do and Damned If I Don’t",
+          "cosine": 0.035533452725935076,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W1978641147"
+          ]
+        },
+        {
+          "rank": 11,
+          "neighbor_id": "W2543519626",
+          "neighbor_title": "Design thinking as a disruptive discourse embracing conflict as a creative factor",
+          "cosine": 0.03458572319330373,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W1589454789"
+          ]
+        },
+        {
+          "rank": 12,
+          "neighbor_id": "W2141682775",
+          "neighbor_title": "An Exploratory Study on the Evolution of Design Thinking: Comparison of Apple and Samsung",
+          "cosine": 0.03214121732666125,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2291288208"
+          ]
+        },
+        {
+          "rank": 13,
+          "neighbor_id": "W2036050124",
+          "neighbor_title": "Enhancing Communication Interventions and Evaluations through Communication Design",
+          "cosine": 0.027524094128159017,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2014806649"
+          ]
+        },
+        {
+          "rank": 14,
+          "neighbor_id": "W2131764468",
+          "neighbor_title": "Crafting Supportive Communication Online: A Communication Design Analysis of Conflict in an Online Support Group",
+          "cosine": 0.025125945381480302,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2014806649"
+          ]
+        },
+        {
+          "rank": 15,
+          "neighbor_id": "W3018979688",
+          "neighbor_title": "Expanding structurational divergence theory by exploring the escalation of incompatible structures to conflict cycles in nursing",
+          "cosine": 0.020327890704543543,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W1978641147"
+          ]
+        },
+        {
+          "rank": 16,
+          "neighbor_id": "W2593002250",
+          "neighbor_title": "The Expansive (Dis)Integration of Electrical Engineering Education",
+          "cosine": 0.018148850216015693,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2647500623"
+          ]
+        },
+        {
+          "rank": 17,
+          "neighbor_id": "W2538824855",
+          "neighbor_title": "Revitalizing Conflict Research with a Communication Perspective: Celebrating and Learning from Linda Putnam's Contributions to the Study of Conflict",
+          "cosine": 0.015000750056254689,
+          "shared_reference_count": 1,
+          "shared_reference_ids": [
+            "W2153660944"
+          ]
+        }
+      ],
+      "focal_rank_interpretation": "Closest normalized neighbor is Corple culture/capital project paper (4shared). Eddington tensions paper ranks second from1shared among2indexed refs; Barbour CAD paper ranks third normalized and has largest raw overlap5. Top normalized similarities do not rank conceptual influence; prior passages explicitly support CAD adoption despite focal partition in engineering-inclusion group."
+    }
+  ],
+  "identity_candidates": [
+    {
+      "network": "co_primary",
+      "cluster": 0,
+      "work_ids": [
+        "W4241107592",
+        "W2061092664"
+      ],
+      "reason": "near-identical Women in Engineering titles",
+      "decision": "unmerged; not adjudicated"
+    },
+    {
+      "network": "co_primary",
+      "cluster": 0,
+      "work_ids": [
+        "W4246654457",
+        "W2976134025"
+      ],
+      "reason": "On the Outskirts book/record candidates",
+      "decision": "unmerged; not adjudicated"
+    },
+    {
+      "network": "co_primary",
+      "cluster": 0,
+      "work_ids": [
+        "W2092702058",
+        "W3093374121"
+      ],
+      "reason": "Nuts and Bolts title candidates",
+      "decision": "unmerged; not adjudicated"
+    },
+    {
+      "network": "co_primary",
+      "cluster": 4,
+      "work_ids": [
+        "W1504564440",
+        "W4252590271"
+      ],
+      "reason": "Handbook Language and Social Interaction candidates",
+      "decision": "unmerged; not adjudicated"
+    },
+    {
+      "network": "co_primary",
+      "cluster": 4,
+      "work_ids": [
+        "W4253718661",
+        "W87429994"
+      ],
+      "reason": "The Design Way edition/record candidates",
+      "decision": "unmerged; not adjudicated"
+    },
+    {
+      "network": "co_primary",
+      "cluster": 7,
+      "work_ids": [
+        "W2341022915",
+        "W4230341080"
+      ],
+      "reason": "near-identical Contradictions/Dialectics titles",
+      "decision": "unmerged; not adjudicated"
+    },
+    {
+      "network": "co_primary",
+      "cluster": 9,
+      "work_ids": [
+        "W1781458262",
+        "W2568476927"
+      ],
+      "reason": "Reflective Practitioner edition/record candidates",
+      "decision": "unmerged; not adjudicated"
+    }
+  ],
+  "limits": [
+    "No originals retrieved or full texts appraised by this specialist during follow-up.",
+    "All linked-member titles inspected; indexed abstract openings screened where present, prior focal citation-role appraisals consulted. Plausible metadata is not independently verified original content.",
+    "Labels are provisional descriptive reading aids for one bounded ancestry-based corpus and one selected partition.",
+    "Co-citation is repeated co-use in selected bibliographies; coupling is shared-reference similarity. Neither establishes directional or causal intellectual influence, author motivation, endorsement, topic identity or novelty.",
+    "Co-citation large blocks can arise from only two related citing works; edge counts are not counts of independent scholarly judgments.",
+    "Books/chapters/reviews/editions and source-level metadata remain distinct raw records; no automatic identity repair.",
+    "Isolates are not interpreted as intellectual themes and unknown reference coverage is not intellectual absence."
+  ],
+  "substantive_findings": [
+    {
+      "claim": "Coupling separates a coherent CAD/communication-design neighborhood from the engineering-inclusion group containing the focal article.",
+      "alternative": "Partition reflects shared-reference patterns and bibliography coverage, not a contradiction of explicit focal CAD influence."
+    },
+    {
+      "claim": "Focal normalized proximity is strongest to related engineering-inclusion/project papers; Barbour CAD has greatest raw overlap among its neighbors.",
+      "alternative": "Short indexed lists inflate relative cosine for Eddington tensions source; same-team/project provenance limits independent corroboration."
+    },
+    {
+      "claim": "Co-citation highlights gendered engineering practice, SD/nursing theory-measurement resources, design/business resources and communication-design context, among smaller source neighborhoods.",
+      "alternative": "Dense blocks are often driven by only two co-citing publications and include duplicate/edition/review candidates. They are not established intellectual schools."
+    }
+  ]
+}

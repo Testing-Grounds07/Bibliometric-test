@@ -8,7 +8,7 @@ export function normalizedId(id){const match=typeof id==='string'&&/^(?:https?:\
 export function evidenceExchange(reference,snapshot,settings){
  if(!Array.isArray(snapshot.works)||snapshot.works.length>10000)throw error('Bridge evidence must contain at most 10000 original records.',413);
  for(const work of snapshot.works){normalizedId(work.id);if(Array.isArray(work.referenced_works))for(const id of work.referenced_works)normalizedId(id);}
- return {schema_version:EXCHANGE,codec:CODEC,parent:{evidence_id:reference.id,evidence_checksum:reference.artifact.checksum,artifact_codec:'bm-json-sorted-v1',acquisition:snapshot.specification||null,retrieved_at:snapshot.retrievedAt||null,total:snapshot.total??null,exhausted:snapshot.exhausted??null,capped:snapshot.exhausted!==true,public_evidence:snapshot.publicEvidence===true},...wire('records',snapshot.works),...wire('settings',settings)};
+ return {schema_version:EXCHANGE,codec:CODEC,parent:{evidence_id:reference.id,evidence_checksum:reference.artifact.checksum,artifact_codec:'bm-json-sorted-v1',acquisition:snapshot.specification||null,retrieved_at:snapshot.retrievedAt||null,total:snapshot.total??null,exhausted:snapshot.exhausted??null,capped:snapshot.exhausted!==true,public_evidence:snapshot.publicEvidence===true},...wire('records',snapshot.works),...(Array.isArray(snapshot.metadata)?wire('reference_metadata',snapshot.metadata):{}),...wire('settings',settings)};
 }
 export function pipelineSettings(input){
  exact(input,['evidenceId','idempotencyKey','protocol','network','analysis','eligibility']);
@@ -43,7 +43,7 @@ export function verifyExecutedSources(entries,prefix,record,identity){
  if(!Array.isArray(sources)||!sources.length)throw error('Executed source manifest is missing.',409);
  for(const source of sources){
   if(typeof source?.path!=='string'||!source.path.startsWith('runtime-source/')||source.path.includes('..')||source.path.includes('\\'))throw error('Executed source path is invalid.',409);
-  const name=source.path.split('/').at(-1),bytes=entries.get(prefix+source.path);
+  const name=source.path.replace(/^runtime-source\/(?:bnr\/)?/,''),bytes=entries.get(prefix+source.path);
   if(names.has(name)||!bytes||digest(bytes)!==source.sha256||expected&&expected.get(name)!==source.sha256)throw error('Executed source bytes/manifest differ from admitted implementation.',409);names.add(name);
  }
  if(expected&&(names.size!==expected.size||[...expected.keys()].some(name=>!names.has(name))))throw error('Executed source manifest is incomplete for admitted implementation.',409);

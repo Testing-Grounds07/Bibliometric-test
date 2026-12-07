@@ -1,0 +1,17 @@
+{
+  "order": [
+    "Start with protocol.json, candidate.json, review-provenance.json and file-manifest.json.",
+    "Original metadata and prior reference crosswalk are in source/. Copy source/ to a sibling folder named eddington-lineage-20261021/snapshot when executing the original run-study.py, or adjust its explicit P input path in a COPY and record that change. Run in a fresh output directory, not over retained results.",
+    "Install the exact versions in runtime.json. run-study.py uses registered bnr network/analysis/reliability functions and durable BNR primary stages. BNR source/runtime itself is separately installed and not embedded in the artifact.",
+    "For independent reproduction, check-independent.py and prepare-check-manifest.py need only Python standardlibrary; adjust their explicit prior source path to included source/ in a COPY. Their documented manifest format is in checker-readme.txt.",
+    "All9complete graphs/partitions, memberships, exact edge evidence, projections, primary stage receipts and protocol versions are retained. First-seed policy is explicit; a new optimizer/library release can differ."
+  ],
+  "limits": [
+    "No new snapshot acquisition; missing metadata/printed identities remain unresolved.",
+    "No new original fulltext appraisal in this follow-up.",
+    "Full snapshot shard hashes not assessed.",
+    "Original/failed attempt-1-results and earlier primary jobs retained locally, not duplicated in this bundle.",
+    "App keywords/current-model descriptions are separate overlays, not retained reviewed group appraisal."
+  ],
+  "scientific_candidate_sha256": "54b7553915976d30e066e2418a6462e9de72e92ac8c15b437b39e44ff6ec0aaa"
+}

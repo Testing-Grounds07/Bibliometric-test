@@ -1,0 +1,190 @@
+{
+  "schema_version": "bnr.backend-release.v1",
+  "version": "0.5.0",
+  "path_base": "BiblioMap repository root unless an absolute path is present",
+  "recorded_at": "2026-10-24T09:30:04.046154+00:00",
+  "backend_implementation": "accepted",
+  "live_app_cutover": false,
+  "interface_work": "deferred by scope",
+  "inventory": {
+    "version": "1.1",
+    "tracking_entries": 51,
+    "historical": 37,
+    "registered_extensions": 2,
+    "structural_layer_families": 6,
+    "added_workflows": 6,
+    "user_goal_families": 10,
+    "canonical_sha256": "d32d2f47d3d15889f8ac5d2598070aa45310100ef20957d45a95ae5b5b116f1d",
+    "planning_baseline_sha256": "8d15b5207c11662c15fa1500d8ed97c20bc719e34c87ca363d8630bd821e38ae"
+  },
+  "engine": {
+    "sha256": "1d4b3447f58b8d7b24d15e7add6b62dbdd0849359d473796490c2f10e042bfe9",
+    "sources": 140,
+    "version": "0.5.0"
+  },
+  "packages": [
+    {
+      "path": "../bibliometric-network-researcher/dist/bibliometric_network_researcher-0.5.0-py3-none-any.whl",
+      "bytes": 729120,
+      "sha256": "ecd29e8701ba56cbbf739fd9189e4712700858e7b040c8125456995e4f816ca7"
+    },
+    {
+      "path": "../bibliometric-network-researcher/dist/bibliometric-network-researcher-skill.zip",
+      "bytes": 737697,
+      "sha256": "fe14b8e8070cf3c0cb2415611387d5fa0ffb4b5e7ae427296891f90f278116e5"
+    },
+    {
+      "path": "../bibliometric-network-researcher/dist/bibliometric-network-researcher-plugin.zip",
+      "bytes": 1494610,
+      "sha256": "3650957f4d6cf58d8b40d755d735c06c346d2f830775e40b5117084c78666725"
+    },
+    {
+      "path": "../bibliometric-network-researcher/dist/bibliometric-network-researcher-source-0.5.0.zip",
+      "bytes": 989532,
+      "sha256": "2e96fbd4d83c063bc7cc39572bf593a27324db64c1c1dc782b5519b0a65b7b81"
+    }
+  ],
+  "verification": {
+    "python": {
+      "passed": 221,
+      "subtests_passed": 6,
+      "warnings": 4,
+      "seconds": 394.45,
+      "log": "../bibliometric-network-researcher/.runs/unified-final-python-acceptance.log",
+      "sha256": "327af3f187faf92205f2e232ddbc92d1483a4ccd92eaadc1b8d8a5dcbaca1539"
+    },
+    "protected_project": {
+      "passed": 82,
+      "skipped": 0,
+      "seconds": 392.8967433,
+      "log": ".trials/unified-engine/final-javascript-tests.log",
+      "sha256": "9c0cd7e1adffa8536a707c92a8c2928d6cb41bad52148f98b5ffa15066bb1382"
+    },
+    "original_method_contracts": {
+      "passed": 251,
+      "skipped": 0,
+      "seconds": 21.333322,
+      "log": ".trials/unified-engine/final-scientific-contract-tests.log",
+      "sha256": "ab5087f84773875aec0cb0ea1b5aac8814f3d73a47892b53ffb0002910c5802a"
+    }
+  },
+  "installed_skill": {
+    "status": "installed",
+    "version": "0.5.0",
+    "skill": "C:\\Users\\Austin\\.codex\\skills\\bibliometric-network-researcher",
+    "engine_root": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher",
+    "operator_config": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\connector\\unified-config-0.5.json",
+    "workspace_preserved": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\connector\\workspace",
+    "backup": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\unified-skill-install-73afe7e8a2c147f3ad1cd16c157c8b20\\previous-skill",
+    "old_config_sha256": "ae3b3713ec5408bdd6bfd8339ab82faae15e15c680cc8bb538941c6978890a16",
+    "skill_zip_sha256": "fe14b8e8070cf3c0cb2415611387d5fa0ffb4b5e7ae427296891f90f278116e5",
+    "live_app_cutover": false
+  },
+  "installed_skill_proof": {
+    "receipt": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\installed-shared-skill-proof-b433d89f800341c2ae8f2059ddfb9592\\receipt.json",
+    "status": "passed",
+    "skill": "C:\\Users\\Austin\\.codex\\skills\\bibliometric-network-researcher",
+    "engine_root": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher",
+    "engine_version": "0.5.0",
+    "cli_plan": {
+      "results": [
+        {
+          "step_id": "map",
+          "stage": "native",
+          "job_id": "20261024T092140764977-1cb0186a",
+          "result_sha256": "01a17b092ae8cf82a1c3b8f8eda62fc60bed2432ef78bac7bc52db826111c98d"
+        }
+      ]
+    },
+    "mcp": {
+      "engine_sha256": "1d4b3447f58b8d7b24d15e7add6b62dbdd0849359d473796490c2f10e042bfe9",
+      "tools": 49,
+      "configured_model_operations": [
+        "encode",
+        "headings",
+        "describe",
+        "native_keywords",
+        "native_description"
+      ],
+      "guide_discoverable": true,
+      "operator_identity": "1e82d7985f0291242875be516e1cb192a9c1ad00ec3276b3b6c3772fa6e0ef55"
+    },
+    "scope": "Installed CLI actual native calculation and official SDK full operator catalog; no inference/live App mutation"
+  },
+  "clean_wheel_proof": {
+    "status": "passed",
+    "package": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\unified-package-rehearsal\\installed\\Lib\\site-packages\\bnr\\__init__.py",
+    "resource_root": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\unified-package-rehearsal\\installed\\Lib\\site-packages\\bnr\\assets",
+    "study": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\unified-package-rehearsal\\outside-071a9270bb0b4faaa53b4aea408df3fa\\example-001",
+    "results": [
+      {
+        "step_id": "map",
+        "stage": "native",
+        "job_id": "20261024T092247874646-2b18a615",
+        "result_sha256": "221dc4c3a76d8f4469d1838ff047201aa141f73ea08699fa072da994497cc6bb"
+      },
+      {
+        "step_id": "summary",
+        "stage": "bibliometrics",
+        "job_id": "20261024T092250028824-227632ff",
+        "result_sha256": "ce15bc785f75c691fcb416382029f0755f67b4e9b851558bf74b4cdfd831ab20"
+      }
+    ],
+    "compute_origin": "installed wheel outside checkout",
+    "scientific_assurance": "not_assessed"
+  },
+  "source_package_app_runner_proof": {
+    "status": "passed",
+    "engineRoot": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\unified-source-release-216bf00cd37045a5bfa9bec2ecd982fb\\bibliometric-network-researcher-0.5.0",
+    "engineIdentity": "1d4b3447f58b8d7b24d15e7add6b62dbdd0849359d473796490c2f10e042bfe9",
+    "sources": 140,
+    "results": [
+      {
+        "step_id": "map",
+        "stage": "native",
+        "job_id": "20261024T092359973344-c1df8327",
+        "result_sha256": "6ac3524d90cf2a3434f2417ba47af9ed370f9e407660f595353452f2923b4206"
+      },
+      {
+        "step_id": "summary",
+        "stage": "bibliometrics",
+        "job_id": "20261024T092402257307-34d15d76",
+        "result_sha256": "ea25992db669b26f3e6a32a56ec20a810d1a2622af3f775c459ea6e462f921d9"
+      }
+    ],
+    "bridge": "actual BiblioMap runner outside source checkout",
+    "operatorProfile": "native Node fixture; models not invoked"
+  },
+  "resource_receipt": "../bibliometric-network-researcher/.runs/unified-benchmark-b447721e78b54ddabba4bd45b65e5f21/receipt.json",
+  "recovery_receipt": ".trials/unified-engine/recovery-b07043ff7e004bc7b06278950bd8c18f/receipt.json",
+  "test_database_cleanup": {
+    "status": "removed",
+    "container": "607b1311227d0b1ae00c8d2a3d3888d60b3ca467658bc2296440ccfbf60bae72",
+    "volumes": [
+      "ca053efb6bc94021bff352e4e03a9b58b096821adf53dd6f62cb9280356f8d87",
+      "99a2d63bde22277acf7140135fdb7e1a770a6f4722095f613bd9adcf90c45671"
+    ],
+    "recovery_volumes": "retained",
+    "user_containers": "untouched"
+  },
+  "deployment_preflight": {
+    "status": "preflighted",
+    "activated": false,
+    "engineRoot": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher",
+    "shortWorkspace": "C:\\Users\\Austin\\.bnr\\bibliomap-shared",
+    "providerPathReady": true,
+    "nativeModels": [
+      "keywords",
+      "description"
+    ],
+    "memory_mb": 8192
+  },
+  "review": {
+    "unresolved_P1_P2": 0,
+    "type": "iterative independent engineering review and independent installed-skill forward use",
+    "forward_use_report": "../bibliometric-network-researcher/.runs/forward-use-0.5.0-bded5e6634c94403b5a31582278eb12b/FORWARD-USE-REPORT.md",
+    "forward_use_status": "passed: real installed launcher, raw-fixture independent oracle, explicit plan/replay, five-job exact archive import with no compute"
+  },
+  "scientific_assurance": "not_assessed",
+  "expert_approval": "not_assessed"
+}

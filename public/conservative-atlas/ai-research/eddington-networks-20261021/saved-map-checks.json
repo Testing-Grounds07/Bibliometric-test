@@ -1,0 +1,29 @@
+[
+  {
+    "map": "Co-citation \u00b7 predecessors\u2019 shared foundations",
+    "id": "6d55dc99-80df-4306-a17b-3aba1ca68f28",
+    "sources": 44,
+    "nodes": 109,
+    "edges": 334,
+    "scope": "Exact induced display graph, edge support/weight/evidence, original membership and source binding checked against frozen result; imported modularity manifest matches",
+    "status": "passed"
+  },
+  {
+    "map": "Bibliographic coupling \u00b7 focal article and predecessors",
+    "id": "5cf6955b-9d05-4b19-a899-eb19f18a0e12",
+    "sources": 45,
+    "nodes": 45,
+    "edges": 89,
+    "scope": "Exact induced display graph, edge support/weight/evidence, original membership and source binding checked against frozen result; imported modularity manifest matches",
+    "status": "passed"
+  },
+  {
+    "map": "Bibliographic coupling \u00b7 200-work ancestry overview",
+    "id": "79d0c216-f6a2-458b-8630-0a04fd0736c1",
+    "sources": 1562,
+    "nodes": 200,
+    "edges": 10287,
+    "scope": "Exact induced display graph, edge support/weight/evidence, original membership and source binding checked against frozen result; imported modularity manifest matches",
+    "status": "passed"
+  }
+]

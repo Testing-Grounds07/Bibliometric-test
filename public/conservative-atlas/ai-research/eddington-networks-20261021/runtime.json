@@ -1,0 +1,12 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "pyarrow": "23.0.1",
+    "networkx": "3.7",
+    "igraph": "1.0.0",
+    "leidenalg": "0.12.0"
+  },
+  "executed_script_sha256": "c8d7464f1ef4c18063a8c2a815b28e8c264d3625ee23b16b3de22ffc201aacfb",
+  "source_record_hash": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+  "prior_source_unchanged": true
+}

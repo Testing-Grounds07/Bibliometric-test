@@ -23,6 +23,39 @@ async def main():
             assert page["total"] == 4 and page["records"][0]["display_name"] == "μ original"
             rejected = await call("bibliomap_read", {"connection_id": "disposable", "operation": "evidence_page", "request": {"url": "http://attacker.invalid"}})
             assert rejected["code"] == "invalid_spec"
+            common = await call("engine_catalog", {})
+            protected = await call("bibliomap_read", {"connection_id":"disposable","operation":"engine_catalog"})
+            assert "operation_contracts" in common, common
+            assert "engine" in protected, protected
+            assert common["operation_contracts"]==protected["engine"]["operation_contracts"]
+            assert common["bibliometric_families"]==protected["engine"]["bibliometric_families"]
+            original_sources=[];offset=0
+            while True:
+                source_page=await call("bibliomap_read",{"connection_id":"disposable","operation":"engine_sources","request":{"offset":offset,"limit":100}})
+                original_sources.extend(source_page["sources"])
+                if source_page["next_offset"]is None:break
+                offset=source_page["next_offset"]
+            assert original_sources==common["runtime"]["sources"]
+            from bnr.contracts import load_json
+            from bnr.resources import resource_root
+            plan={"schema_version":"bnr.engine-plan.v1","steps":[{"id":"sdk-map","stage":"construct_network","parameters":{"method":"bibliographic_coupling","counting":"full","normalization":"raw","min_support":1,"min_occurrence":1,"min_weight":0},"dependencies":{"build_corpus":"corpus","audit_corpus":"audit"},"related_jobs":[],"job_bindings":{},"artifact_bindings":{}}]}
+            submitted=await call("bibliomap_engine",{"connection_id":"disposable","operation":"submit","request":{"evidenceId":os.environ["BM_TEST_EVIDENCE"],"expectedEvidenceChecksum":page["parent"]["evidence_checksum"],"idempotencyKey":"sdk-unified-proof","protocol":load_json(resource_root()/"examples/protocol.json"),"plan":plan}})
+            assert "id"in submitted,submitted
+            for _ in range(300):
+                executed=await call("bibliomap_job",{"connection_id":"disposable","job_id":submitted["id"]})
+                if executed["status"]in {"succeeded","failed","cancelled"}:break
+                await asyncio.sleep(.05)
+            assert executed["status"]=="succeeded",executed
+            offset=0;graph_file=None
+            while graph_file is None:
+                manifest=await call("bibliomap_engine",{"connection_id":"disposable","operation":"page","request":{"result_id":executed["resultId"],"offset":offset,"limit":100}})
+                graph_file=next((row for row in manifest["files"]if row["path"].endswith("/graph.json")),None)
+                offset=manifest["next_offset"]
+                assert graph_file is not None or offset is not None
+            chunk=await call("bibliomap_engine",{"connection_id":"disposable","operation":"bytes","request":{"result_id":executed["resultId"],"index":graph_file["index"],"max_bytes":32000}})
+            import base64
+            graph=json.loads(base64.b64decode(chunk["data_base64"]))
+            assert len(graph["nodes"])==4 and len(graph["edges"])==1
             status = await call("bibliomap_job", {"connection_id": "disposable", "job_id": os.environ["BM_TEST_JOB"]})
             assert status["status"] == "succeeded"
             summary = await call("bibliomap_read", {"connection_id": "disposable", "operation": "result_page", "request": {"result_id": status["resultId"]}})

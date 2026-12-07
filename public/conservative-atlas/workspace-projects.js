@@ -19,17 +19,28 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  }
  const button=(text,action)=>{const node=element('button',text,'secondary');node.type='button';node.onclick=()=>action().catch(error=>message(errorMessage(error)));return node;};
  const field=(parent,title,type='text',value='')=>{const label=element('label',title),input=element(type==='textarea'?'textarea':'input');if(type!=='textarea')input.type=type;input.value=value;input.setAttribute('aria-label',title);label.append(input);parent.append(label);return input;};
- const panel=window.atlasWorkspaceShell.addTool('projects','Projects');panel.classList.add('project-tools');
+ const panel=window.atlasWorkspaceShell.addTool('projects','Projects');panel.classList.add('project-tools');window.ATLAS_USABILITY?.mount();
  const status=element('p','','project-status');status.setAttribute('role','status');panel.append(status);
  const message=text=>{status.textContent=text;};
  const section=title=>{const node=element('section','','project-section');node.append(element('h3',title));panel.append(node);return node;};
  const disclosure=(title,id,open=false)=>{const root=element('details','','project-section project-disclosure'),summary=element('summary'),count=element('span','','project-count'),body=element('div','','project-section-body');root.id=id;root.open=open;summary.append(element('span',title),count);root.append(summary,body);panel.append(root);return {root,body,count};};
- let project=null,selectedSearch=null,packet=null,jobId=null,working=false,buildGeneration=0,projectGeneration=0,drillMembers=null,generationJobId=null;
+ let project=null,selectedSearch=null,packet=null,jobId=null,working=false,buildGeneration=0,projectGeneration=0,drillMembers=null,generationJobId=null,snapshotGeneration=0,mapName='',explicitBaseline=false;
  const originalSnapshot=structuredClone(window.atlasSharedCanvas.captureProject());
  const api=async(route,method='GET',body)=>{
-  const response=await fetch('workspace-api'+route,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body,(key,value)=>value instanceof Set?[...value]:value):undefined});
-  let result;try{result=await response.json();}catch{throw Error('Project service returned an incomplete response. Retry shortly.');}
-  if(!response.ok)throw Error(result.error||'Project request failed.');return result;
+  const attempts=method==='GET'?3:1;
+  for(let attempt=0;attempt<attempts;attempt++){
+   let response,result;
+   try{
+    response=await fetch('/conservative-atlas/workspace-api'+route,{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body,(key,value)=>value instanceof Set?[...value]:value):undefined});
+    result=await response.json();
+   }catch(problem){
+    console.warn('Project response could not be read',{route,status:response?.status,type:response?.headers?.get('content-type'),reason:problem?.message});
+    if(attempt+1<attempts)continue;
+    throw Error('Project service returned an incomplete response. Reload to try again.');
+   }
+   if(!response.ok){if(response.status>=500&&attempt+1<attempts)continue;throw Error(result.error||'Project request failed.');}
+   return result;
+  }
  };
  const projects=section('Project'),projectLabel=element('label','Open project'),projectSelect=element('select');projectSelect.setAttribute('aria-label','Open project');projectLabel.append(projectSelect);projects.append(projectLabel);
  const projectActions=element('div','','project-actions'),nameEditor=element('form','','project-name-editor');nameEditor.id='projectNameEditor';nameEditor.hidden=true;projects.append(projectActions,nameEditor);
@@ -77,10 +88,10 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
   try{
    const captured=window.atlasSharedCanvas.captureProject(),transport=await window.ATLAS_EVIDENCE.compactSnapshotTransport(captured,packet?.evidence.articles||[],packet?.snapshotSources);
    const request={projectId,corpusId:packet?.corpusId,copyEvidenceAcknowledged:copyDisplayed.checked,name:findingName.value,findings,...transport};if(new TextEncoder().encode(JSON.stringify(request)).length>30000000)throw Error(packet?.snapshotSources?'This lossless snapshot still exceeds the existing 30 MB save limit. No sources or fields were dropped.':'This map exceeds the existing 30 MB save limit. Reopen its saved study to load pinned source checksums, then retry saving.');
-   const saved=await api('/snapshots','POST',request);
+   const saved=await api('/snapshots','POST',request);if(project?.id===projectId)mapName=saved.name;
    await api('/projects/'+projectId,'PATCH',{description:findings});if(project?.id===projectId)await openProject(projectId,false);window.dispatchEvent(new CustomEvent('atlas:map-saved',{detail:{projectId,mapId:saved.id}}));message('Saved “'+saved.name+'”.');
   }finally{working=false;save.disabled=false;}
- });finding.append(save);
+ });const saveActions=element('div','','project-save-actions');saveActions.append(save);finding.append(saveActions);
  const searchDisclosure=disclosure('New search','projectNewSearch'),searchSection=searchDisclosure.body,form=element('form');searchSection.append(form);
  const terms=field(form,'Search terms','search','adaptive leadership');terms.required=true;terms.maxLength=500;
  const phraseLabel=element('label','', 'project-checkbox'),phrase=element('input');phrase.type='checkbox';phrase.checked=true;phraseLabel.append(phrase,document.createTextNode('Exact phrase'));form.append(phraseLabel);
@@ -103,7 +114,7 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  const filterLabel=element('label','Corpus filter'),preset=element('select');preset.setAttribute('aria-label','Corpus filter');for(const [value,label]of[['conservative','Conservative'],['balanced','Balanced Core'],['inclusive','Inclusive Scholarly']])preset.append(new Option(label,value));filterLabel.append(preset);preview.append(filterLabel);
  const prepareLabel=element('label','','project-checkbox'),prepare=element('input');prepare.type='checkbox';prepare.checked=true;prepareLabel.append(prepare,document.createTextNode('Prepare higher orders, keywords & Qwen names'));preview.append(prepareLabel);
  const build=button('Open co-citation map',async()=>{drillMembers=null;return buildMap({searchId:selectedSearch.id,preset:preset.value});});preview.append(build,element('p','Filters check scholarly metadata; topical relevance needs review.'));
- const baseline=button('Return to adaptive leadership map',async()=>{if(working)throw Error('Wait for generation to finish, or cancel it first.');window.ATLAS_STARTUP_NAVIGATION?.baseline();buildGeneration++;packet=null;selectedSearch=null;window.atlasSharedCanvas.installCorpus(null);restoreSnapshot(structuredClone(originalSnapshot));updateProjectContext();message('Original adaptive leadership map restored.');});const baselineDisclosure=disclosure('Original study','projectOriginalStudy');baselineDisclosure.body.append(baseline);
+ const baseline=button('Return to adaptive leadership map',async()=>{if(working)throw Error('Wait for generation to finish, or cancel it first.');window.ATLAS_STARTUP_NAVIGATION?.baseline();buildGeneration++;snapshotGeneration++;mapName='';explicitBaseline=true;packet=null;selectedSearch=null;window.atlasSharedCanvas.installCorpus(null);restoreSnapshot(structuredClone(originalSnapshot));updateProjectContext();message('Original adaptive leadership map restored.');});const baselineDisclosure=disclosure('Original study','projectOriginalStudy');baselineDisclosure.body.append(baseline);
  const activeActions=element('div','','project-active-actions');activeActions.append(cancel);panel.append(projects,status,activeActions,savedDisclosure.root,researchReports,historyDisclosure.root,findingDisclosure.root,searchDisclosure.root,baselineDisclosure.root);
  const controls=element('section','','project-section');controls.id='projectNetworkControls';controls.hidden=true;controls.append(element('h3','Search network'));
  const referenceControls=element('div');referenceControls.id='projectReferenceControls';controls.append(referenceControls);
@@ -116,6 +127,7 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  const rebuild=button('Rebuild network',async()=>window.ATLAS_PROJECTS.rebuild());
  const parent=button('Return to full search network',async()=>{drillMembers=null;return window.ATLAS_PROJECTS.rebuild();});parent.hidden=true;
  referenceControls.append(rebuild,parent);
+ const filterImpact=element('p','','filter-impact');filterImpact.id='projectFilterImpact';filterImpact.setAttribute('role','status');controls.append(filterImpact);
  const generationStatus=element('p');generationStatus.setAttribute('role','status');
  const generate=button('Generate full analysis',async()=>generateAnalysis(false)),regenerate=button('Rerun generation',async()=>generateAnalysis(true)),cancelGeneration=button('Cancel generation',async()=>{if(generationJobId)await api('/jobs/'+generationJobId+'/cancel','POST',{});});cancelGeneration.hidden=true;
  controls.append(generate,regenerate,cancelGeneration,generationStatus);
@@ -124,9 +136,10 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  async function refreshProjects(selected=project?.id){const ticket=projectGeneration,result=await api('/projects');if(ticket!==projectGeneration)return;projectSelect.replaceChildren(new Option('Choose a project…',''),...result.projects.map(item=>new Option(item.name,item.id)));projectSelect.value=selected||'';}
  async function openProject(id,resetNotes=true){
   const ticket=++projectGeneration;window.dispatchEvent(new CustomEvent('atlas:project-opening',{detail:{projectId:id}}));save.disabled=true;run.disabled=true;notes.disabled=true;if(resetNotes)message('Opening project…');
-  let result;try{result=await api('/projects/'+id);}finally{if(ticket===projectGeneration){save.disabled=working;run.disabled=!!jobId;notes.disabled=false;}}
+  if(window.ATLAS_USABILITY&&project?.id!==id)window.ATLAS_USABILITY.sync({project:{id,name:[...(projectSelect.options||[])].find(option=>option.value===id)?.textContent||'project'},packet:null,loading:true});
+  let result;try{result=await api('/projects/'+id);}catch(error){if(ticket===projectGeneration){projectSelect.value=project?.id||'';updateProjectContext();window.dispatchEvent(new CustomEvent('atlas:project-open-failed',{detail:{projectId:project?.id||null}}));}throw error;}finally{if(ticket===projectGeneration){save.disabled=working;run.disabled=!!jobId;notes.disabled=false;}}
   if(ticket!==projectGeneration)return;
-  if(project?.id!==id){selectedSearch=null;preview.hidden=true;copyDisplayed.checked=false;}project=result.project;projectSelect.value=id;projectName.value=project.name;if(resetNotes)notes.value=project.description||'';
+  if(project?.id!==id){buildGeneration++;snapshotGeneration++;mapName='';explicitBaseline=false;findingName.value='Research map';findingDisclosure.root.open=false;if(!result.searches.length){terms.value='';from.value='';through.value='';}selectedSearch=null;preview.hidden=true;copyDisplayed.checked=false;}project=result.project;projectSelect.value=id;projectName.value=project.name;if(resetNotes)notes.value=project.description||'';
   localStorage.setItem('bibliomap.project',id);historyCount.textContent=String(result.searches.length);savedCount.textContent=String(result.analyses.filter(item=>item.parameters.workspaceVersion===1).length);history.replaceChildren(element('h3','Search history'));
   for(const search of result.searches){const row=element('div','','project-record');row.append(button(search.name,async()=>openSearch(search.id)),element('small',((search.query.retrieved??search.query.limit)||search.result_count).toLocaleString()+' retrieved'+(search.query.cleanup?' · '+search.query.cleanup.cleanedSources.toLocaleString()+' after cleanup':'')+' · '+new Date(search.query.searchedAt||search.created_at).toLocaleDateString()));history.append(row);}
   if(!result.searches.length)history.append(element('p','No saved searches yet.'));
@@ -141,7 +154,7 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
   }
   if(savedMaps.children.length===1)savedMaps.append(element('p','Save a map to record its settings and findings.'));
   updateProjectContext();
-  if(resetNotes)message(mismatchedCanvas()?'Project selected. The canvas still shows the previous study; open a search map to replace it.':'Project and displayed study ready.');
+  if(resetNotes)message(mismatchedCanvas()?'Project ready. Search for papers or open one of its saved maps.':'Project and displayed study ready.');
   window.dispatchEvent(new CustomEvent(resetNotes?'atlas:project-opened':'atlas:project-reports-ready',{detail:{projectId:id}}));
   return result;
  }
@@ -161,21 +174,21 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  }
  async function buildMap(options){
   if(working)throw Error('A map operation is already running.');
-  const ticket=++buildGeneration,algorithm=document.getElementById('clusteringMethod').value,selectedModel=document.getElementById('networkModel').value,hypergraphSearch=algorithm==='hypergraph'?(document.getElementById('clusteringSearch')?.value||'mixed'):undefined;
+  const projectTicket=projectGeneration,projectId=project?.id;const ticket=++buildGeneration,algorithm=document.getElementById('clusteringMethod').value,selectedModel=document.getElementById('networkModel').value,hypergraphSearch=algorithm==='hypergraph'?(document.getElementById('clusteringSearch')?.value||'mixed'):undefined;
   if(algorithm==='hypergraph'&&!['mixed','leiden-seeded','group-moves','annealing'].includes(hypergraphSearch))throw Error('Choose a supported direct hypergraph search.');
   working=true;window.atlasSharedCanvas.refreshAnalysisControls?.();build.disabled=true;rebuild.disabled=true;document.getElementById('workspace-coupling').disabled=true;message('Building co-citation map and retrieving reference titles…');
   document.getElementById('analysisNote').textContent='Preparing project map…';window.ATLAS_EVIDENCE.cancelCanvasReliability();
   try{
    let next=await api('/map','POST',{...options,threshold:+minimum.value,support:+support.value,resolution:resolution.value,members:drillMembers,order:connection.value==='single'?+selectedOrder.value:connection.value,maximumOrder:+maximumOrder.value});
-   if(ticket!==buildGeneration)return;
+   if(ticket!==buildGeneration||projectTicket!==projectGeneration||project?.id!==projectId)return;
    const networkModel=algorithm==='hypergraph'||selectedModel==='hypergraph'?'hypergraph':next.graph.order===2?'pairwise':'higher-order';next.graph.networkModel=networkModel;
    if(algorithm!=='leiden'||networkModel==='hypergraph'){
     await window.ATLAS_EVIDENCE.loadCommunities();
     const community=window.ATLAS_COMMUNITIES.start(next.graph,algorithm,next.graph.bundles||[],message,{networkModel,...(algorithm==='hypergraph'?{hypergraphSearch}:{})});next.graph=await community.promise;
     next.graph.appliedSettings={settings:{label:next.graph.clustering.label}};
    }
-   if(ticket!==buildGeneration)return;
-   packet=next;next.graph.projectDrillMembers=drillMembers;parent.hidden=!drillMembers;window.atlasSharedCanvas.installCorpus(next);minimum.value=next.graph.threshold;support.value=next.graph.minimumSupport;updateOrderControls();updateProjectContext();window.atlasWorkspaceShell.show('analysis');
+   if(ticket!==buildGeneration||projectTicket!==projectGeneration||project?.id!==projectId)return;
+   mapName='';explicitBaseline=false;packet=next;next.graph.projectDrillMembers=drillMembers;parent.hidden=!drillMembers;window.atlasSharedCanvas.installCorpus(next);minimum.value=next.graph.threshold;support.value=next.graph.minimumSupport;updateOrderControls();updateProjectContext();window.atlasWorkspaceShell.show('analysis');
    const counts=next.counts;message(next.evidence.articles.length+' sources · '+next.graph.nodes.length+' cited works · '+next.graph.stats.clusters+' clusters.'+(counts?' '+counts.unknown+' uncertain; '+counts.excluded+' excluded by metadata.':''));
   }finally{working=false;build.disabled=false;rebuild.disabled=false;document.getElementById('workspace-coupling').disabled=false;window.atlasSharedCanvas.refreshAnalysisControls?.();}
   if(options.searchId&&prepare.checked)await generateAnalysis(false);
@@ -192,13 +205,13 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  async function generateAnalysis(force){
   if(!packet)throw Error('Open a project search map first.');if(working)throw Error('Wait for the current operation to finish.');
   const locked=new Map([...referenceControls.querySelectorAll('input,select,button'),save,run,build,projectSelect,document.getElementById('clusteringMethod')].map(control=>[control,control.disabled]));for(const control of locked.keys())control.disabled=true;
-  const target=packet.corpusId;working=true;window.atlasSharedCanvas.refreshAnalysisControls?.();generate.disabled=regenerate.disabled=true;cancelGeneration.hidden=false;cancelGeneration.disabled=true;generationStatus.textContent='Starting analysis generation…';
+  const target=packet.corpusId,projectTicket=projectGeneration;working=true;window.atlasSharedCanvas.refreshAnalysisControls?.();generate.disabled=regenerate.disabled=true;cancelGeneration.hidden=false;cancelGeneration.disabled=true;generationStatus.textContent='Starting analysis generation…';
   try{
    const job=await api('/generate','POST',{corpusId:target,threshold:+minimum.value,support:+support.value,members:drillMembers,force});generationJobId=job.id;cancelGeneration.disabled=false;
    let result;
    while(generationJobId){result=await api('/jobs/'+generationJobId);generationStatus.textContent=result.message||result.error||'Generating…';document.getElementById('analysisNote').textContent='Preparing analysis: '+generationStatus.textContent;if(['complete','failed','cancelled'].includes(result.status))break;await new Promise(resolve=>setTimeout(resolve,1000));}
    if(result.status!=='complete')throw Error(result.error||'Generation did not complete.');
-   if(packet?.corpusId!==target)return;
+   if(packet?.corpusId!==target||projectTicket!==projectGeneration)return;
    packet.generation=result.result;working=false;generationJobId=null;
    if(!window.atlasSharedCanvas.isCoupling()){if(result.result.maximumOrder>2){connection.value='all';maximumOrder.max=result.result.maximumOrder;maximumOrder.value=result.result.maximumOrder;}await buildMap({corpusId:target});}
    working=true;window.atlasSharedCanvas.refreshAnalysisControls?.();await window.atlasSharedCanvas.reloadThemes();if(force)window.ATLAS_DESCRIPTIONS.rerunAll();
@@ -211,13 +224,20 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
  }
  async function openSnapshot(id){
   if(working||jobId)throw Error('Wait for the current operation to finish.');
-  message('Opening saved map…');const saved=await api('/snapshots/'+id);buildGeneration++;
+  message('Opening saved map…');const navigationVersion=window.ATLAS_STUDY?.state().navigation??0,request=++snapshotGeneration,projectTicket=projectGeneration,projectId=project?.id;const saved=await api('/snapshots/'+id);if(request!==snapshotGeneration||projectTicket!==projectGeneration||project?.id!==projectId||navigationVersion!==undefined&&navigationVersion!==(window.ATLAS_STUDY?.state().navigation??0))return;buildGeneration++;
   const nextPacket=saved.baseline?null:{...saved.packet,graph:saved.snapshot.reference?.graph||saved.snapshot.graph};
-  await window.atlasSharedCanvas.installSavedSnapshot(nextPacket,saved.snapshot);packet=nextPacket;drillMembers=saved.snapshot.graph.projectDrillMembers||null;parent.hidden=!drillMembers;window.atlasWorkspaceShell.refresh();
+  await window.atlasSharedCanvas.installSavedSnapshot(nextPacket,saved.snapshot);if(request!==snapshotGeneration||projectTicket!==projectGeneration||project?.id!==projectId||navigationVersion!==undefined&&navigationVersion!==(window.ATLAS_STUDY?.state().navigation??0))return;mapName=saved.analysis.name;explicitBaseline=!!saved.baseline;packet=nextPacket;drillMembers=saved.snapshot.graph.projectDrillMembers||null;parent.hidden=!drillMembers;window.atlasWorkspaceShell.refresh();
   findingName.value=saved.analysis.name;notes.value=saved.analysis.findings||'';if(packet){minimum.value=packet.graph.threshold;support.value=packet.graph.minimumSupport;connection.value=packet.graph.order==='all'?'all':packet.graph.order>2?'single':'2';selectedOrder.value=packet.graph.order>2?packet.graph.order:3;updateOrderControls();}
-  updateProjectContext();message('Opened saved map and findings.'+(saved.snapshot.graph.deduplication?'':' Historical snapshot: rebuild from its search to apply title-and-author deduplication.'));window.dispatchEvent(new CustomEvent('atlas:map-opened',{detail:{projectId:project?.id,mapId:id}}));
+  updateProjectContext();message('Opened saved map and findings.'+(saved.snapshot.graph.deduplication?'':' Historical snapshot: rebuild from its search to apply title-and-author deduplication.'));window.dispatchEvent(new CustomEvent('atlas:map-opened',{detail:{projectId:project?.id,mapId:id,navigationVersion}}));
  }
- function updateProjectContext(){const label=document.querySelector('.shell-project'),name=packet?packet.name:'Adaptive leadership',count=packet?packet.evidence.articles.length.toLocaleString():'2,855',mismatch=mismatchedCanvas();if(label){label.textContent='Canvas: '+name+' · '+count+' sources';label.title=mismatch?'Selected project/search has not replaced this displayed evidence. Open its map explicitly.':'Displayed study and evidence.';}canvasNotice.textContent='Displayed study: '+name+' · '+count+' sources.'+(mismatch?' The selected project/search has not replaced this map. Saving requires an explicit evidence-copy confirmation.':'');copyLabel.hidden=!mismatch;}
+ function updateProjectContext(){
+  const context={project,packet,mapName,original:explicitBaseline},empty=window.ATLAS_USABILITY?.presentation(context).empty||false;
+  const label=document.querySelector('.shell-project'),name=empty?project.name:packet?packet.name:'Adaptive leadership',count=empty?'0':packet?packet.evidence.articles.length.toLocaleString():'2,855',mismatch=mismatchedCanvas();
+  if(label){label.textContent=empty?'Project: '+name+' · No map open':'Canvas: '+name+' · '+count+' sources';label.title=empty?'Open a saved map or search for papers.':'Displayed study and evidence.';}
+  canvasNotice.textContent=empty?'No map open in this project.':'Displayed study: '+name+' · '+count+' sources.'+(mismatch?' Saving requires an explicit evidence-copy confirmation.':'');copyLabel.hidden=empty||!mismatch;
+  filterImpact.textContent=window.ATLAS_USABILITY?.filterImpact(packet)||'Display filters only hide items; analytical settings change the network.';
+  if(empty)window.ATLAS_STARTUP_NAVIGATION?.saved();window.ATLAS_USABILITY?.sync(context);
+ }
  projectSelect.onchange=()=>{closeNameEditor();if(projectSelect.value)openProject(projectSelect.value).catch(error=>message(errorMessage(error)));else{projectGeneration++;save.disabled=working;run.disabled=!!jobId;notes.disabled=false;window.dispatchEvent(new CustomEvent('atlas:project-opening',{detail:{projectId:null}}));project=null;projectName.value='';notes.value='';preview.hidden=true;historyCount.textContent=savedCount.textContent='0';history.replaceChildren(element('h3','Search history'));savedMaps.replaceChildren(element('h3','Saved maps'));updateProjectContext();}};
  form.onsubmit=async event=>{
   event.preventDefault();if(nameBusy||working||jobId)return;
@@ -230,6 +250,6 @@ const errorMessage = problem => window.ATLAS_EVIDENCE?.errorMessage?.(problem) |
    if(result.status==='complete'){await openProject(project.id,false);await openSearch(result.searchId);message('Search saved. Open its co-citation map below.');}else message(result.error||'Search stopped.');
   }catch(error){message(errorMessage(error));}finally{working=false;jobId=null;save.disabled=false;run.disabled=false;projectSelect.disabled=false;cancel.hidden=true;cancel.disabled=false;}
  };
- window.ATLAS_PROJECTS={isBusy:()=>working||!!jobId,setNetworkModel:async model=>{if(model==='pairwise')connection.value='2';else if(connection.value==='2'&&(packet?.generation?.maximumOrder||packet?.graph.higherOrderArtifact?.maximumOrder||2)>2)connection.value='all';updateOrderControls();await window.ATLAS_PROJECTS.rebuild();},rebuild:async()=>{if(!packet)return;try{await buildMap({corpusId:packet.corpusId});}catch(error){message(errorMessage(error));document.getElementById('analysisNote').textContent='Analysis failed: '+errorMessage(error);const algorithm=window.atlasSharedCanvas.graph().clustering?.algorithm;document.getElementById('clusteringMethod').value=['infomap','hypergraph','sbm'].includes(algorithm)?algorithm:'leiden';}},drill:async cluster=>{drillMembers=window.atlasSharedCanvas.graph().nodes.filter(node=>String(node.cluster)===String(cluster)).map(node=>node.id);if(drillMembers.length>1)await window.ATLAS_PROJECTS.rebuild();},openSnapshot,openProject,restoreBaseline:()=>baseline.click(),activeProject:()=>project,activeCorpus:()=>packet};
+ window.ATLAS_PROJECTS={isBusy:()=>working||!!jobId,setNetworkModel:async model=>{if(model==='pairwise')connection.value='2';else if(connection.value==='2'&&(packet?.generation?.maximumOrder||packet?.graph.higherOrderArtifact?.maximumOrder||2)>2)connection.value='all';updateOrderControls();await window.ATLAS_PROJECTS.rebuild();},rebuild:async()=>{if(!packet)return;try{await buildMap({corpusId:packet.corpusId});}catch(error){message(errorMessage(error));document.getElementById('analysisNote').textContent='Analysis failed: '+errorMessage(error);const algorithm=window.atlasSharedCanvas.graph().clustering?.algorithm;document.getElementById('clusteringMethod').value=['infomap','hypergraph','sbm'].includes(algorithm)?algorithm:'leiden';}},drill:async cluster=>{drillMembers=window.atlasSharedCanvas.graph().nodes.filter(node=>String(node.cluster)===String(cluster)).map(node=>node.id);if(drillMembers.length>1)await window.ATLAS_PROJECTS.rebuild();},openSnapshot,openSearch,openProject,restoreBaseline:()=>baseline.click(),activeProject:()=>project,activeCorpus:()=>packet};
  window.ATLAS_PROJECTS.ready=refreshProjects(localStorage.getItem('bibliomap.project')).then(()=>{if(!location.pathname.includes('/projects')&&projectSelect.value)return openProject(projectSelect.value);}).catch(error=>message(errorMessage(error)));
 })();

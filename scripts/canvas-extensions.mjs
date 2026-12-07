@@ -34,6 +34,7 @@ async function run(kind, options) {
   job = workerTask(kind, structuredClone(current), options);
   let result = await job.promise;
   if (ticket !== generation) return;
+  if(result?._studyContinuation){record.status='Completed and saved: '+result._studyContinuation.title+'. The retained analytical network is unchanged.';return;}
   if (kind === 'temporal') {
    const selected = algorithm(current);
    if (selected !== 'leiden' || result.networkModel === 'hypergraph') {

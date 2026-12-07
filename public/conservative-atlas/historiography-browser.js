@@ -322,7 +322,11 @@
   async function prepareScientificExport(graph2) {
     const record = recordsByGraph.get(graph2), sources = record ? await fullEvidence(record) : Object.values(window.ATLAS_DATA?.articles || {});
     graph2.scientificManifest = await createScientificManifest(graph2, sources);
+    retainStudyIdentity(graph2, graph2.scientificManifest);
     return graph2.scientificManifest;
+  }
+  function retainStudyIdentity(graph2, manifest) {
+    if (graph2._studyView) manifest.retainedEngine = { ...structuredClone(graph2._studyView), projectId: graph2._projectId, checks: structuredClone(graph2._studyChecks || []), scope: "Canvas display export. Download the retained engine artifacts from Files & report for original analytical bytes and checksums." };
   }
   if (typeof window !== "undefined") window.ATLAS_SCIENCE = { prepareExport: prepareScientificExport, cancel: cancelScience };
   function stop(record) {
@@ -407,6 +411,10 @@
         });
       } else result = await workerTask(record, kind, options);
       if (ticket !== record.ticket) return;
+      if (result?._studyContinuation) {
+        record.status.textContent = "Completed and saved: " + result._studyContinuation.title + ". Open the saved result for its exact scope and output.";
+        return;
+      }
       if (kind === "construction" && !window.BIBLIOMAP?.active) {
         await loadCommunities();
         if (ticket !== record.ticket) return;
@@ -431,6 +439,7 @@
       }
       if (ticket !== record.ticket) return;
       if (kind === "manifest") {
+        retainStudyIdentity(record.graph, result);
         record.graph.scientificManifest = result;
         const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" })), anchor = element("a");
         anchor.href = url;
@@ -893,7 +902,7 @@
   var labelLabel = make("label", "Article labels");
   var labelMode = make("select");
   labelMode.setAttribute("aria-label", "History article labels");
-  for (const [value, title] of [["important", "Important articles"], ["all", "All labels"], ["none", "No labels"]]) labelMode.append(new Option(title, value));
+  for (const [value, title] of [["important", "Key article labels"], ["all", "All labels"], ["none", "No labels"]]) labelMode.append(new Option(title, value));
   labelLabel.append(labelMode);
   display.append(labelLabel, make("p", "Colors mark components of the full core, not thematic clusters. The display cap can hide connecting articles. Y positions are years; X positions are illustrative.", "field-note"));
   byId("displayPanel").querySelector(".shell-panel-body").append(display);
@@ -1170,7 +1179,15 @@
       }
     }
   }
+  function historyHighlightGraph(target, parent) {
+    if (!parent?._projectId || !target?.sourceCorpusId || target.sourceCorpusId !== parent.sourceCorpusId || target._projectId && target._projectId !== parent._projectId) return target;
+    if (target._studyView || target._legacyFindingId || target._resultId) return target._projectId ? target : { ...target, _projectId: parent._projectId };
+    if (target._highlightSourceTarget) return target;
+    const source = parent._highlightSourceTarget || (parent._legacyFindingId ? { findingId: parent._legacyFindingId } : parent._studyView || (parent._resultId ? { resultId: parent._resultId } : null));
+    return source ? { ...target, _projectId: parent._projectId, _highlightSourceTarget: structuredClone(source) } : target;
+  }
   function install(resetCamera) {
+    graph = historyHighlightGraph(graph, parentSnapshot?.graph || original.currentCorpus?.()?.graph);
     byId("analysisNote").textContent = "";
     const metadata = graph.historiography, sizes = /* @__PURE__ */ new Map();
     for (const node of graph.nodes) sizes.set(node.cluster, (sizes.get(node.cluster) || 0) + 1);
@@ -1237,10 +1254,11 @@
     if (!active2 || !graph || drawing) return;
     drawing = true;
     try {
+      window.ATLAS_HIGHLIGHTS?.select?.(graph);
       for (const checkbox of hiddenChoices.querySelectorAll("input[data-history-component]")) checkbox.checked = !view.hidden.includes(Number(checkbox.dataset.historyComponent));
       const size = /* @__PURE__ */ new Map();
       for (const node of graph.nodes) size.set(node.cluster, (size.get(node.cluster) || 0) + 1);
-      nodes = graph.nodes.filter((node) => (!view.hideUnlinked || node.degree > 0) && !view.hidden.includes(node.cluster) && (size.get(node.cluster) || 0) >= view.minimum && (view.component === "all" || String(node.cluster) === view.component));
+      nodes = graph.nodes.filter((node) => (window.ATLAS_HIGHLIGHTS?.accepts?.(graph, node) ?? true) && (!view.hideUnlinked || node.degree > 0) && !view.hidden.includes(node.cluster) && (size.get(node.cluster) || 0) >= view.minimum && (view.component === "all" || String(node.cluster) === view.component));
       const ids = new Set(nodes.map((node) => node.id)), keep = new Set(graph.historiography.reduction.kept);
       links = graph.links.filter((edge) => ids.has(edge.source) && ids.has(edge.target) && (!view.reduced || keep.has(citationKey(edge))));
       viewport.replaceChildren();
@@ -1281,6 +1299,7 @@
             inspectNode(node.id);
           }
         };
+        window.ATLAS_HIGHLIGHTS?.decorateNode(group, graph, node, Math.min(15, 3 + Math.sqrt(node.citations) * 1.6));
         group.onpointerenter = (event) => {
           if (event.pointerType !== "touch") {
             hovered = node.id;
@@ -1308,7 +1327,7 @@
       timelineButton.setAttribute("aria-pressed", String(!view.evidence));
       tableButton.setAttribute("aria-pressed", String(view.evidence));
       empty.hidden = !!nodes.length;
-      if (!nodes.length) empty.replaceChildren(make("h3", graph.historiography.coreArticles ? "No articles match these display filters" : "No articles in this citation core"), make("p", graph.historiography.coreArticles ? "Reset the component filter, hidden components or minimum size." : "A recursive k-core is more restrictive than a citation count. No threshold was lowered automatically."), action("Explore all source articles", () => {
+      if (!nodes.length) empty.replaceChildren(make("h3", graph.historiography.coreArticles ? "No articles match these display filters" : "No articles in this citation core"), make("p", graph.historiography.coreArticles ? "Check Important only, the component filter, hidden components or minimum size." : "A recursive k-core is more restrictive than a citation count. No threshold was lowered automatically."), action("Explore all source articles", () => {
         coreInput.value = 0;
         build();
       }), action("Reset history display", () => {
@@ -1330,12 +1349,20 @@
         for (const node of nodes) {
           const row = make("tr"), title = make("td");
           title.append(action(node.title || node.id, () => inspectNode(node.id)));
+          window.ATLAS_HIGHLIGHTS?.mountArticle(title, graph, node.id, { label: node.title || node.label || node.id });
+          window.ATLAS_HIGHLIGHTS?.decorateRow?.(row, graph, node);
           row.append(make("td", node.rank), title, make("td", node.yearLabel || node.year || "Unknown"), make("td", node.citations), make("td", node.corpusCitations), make("td", node.cluster || "Unlinked"));
           table.append(row);
         }
         historyTable.append(table);
       }
-      searchResults.replaceChildren(...nodes.filter(matches).slice(0, 100).map((node) => action(short(node) + " \xB7 " + node.citations + " core citations", () => inspectNode(node.id))));
+      searchResults.replaceChildren(...nodes.filter(matches).slice(0, 100).map((node) => {
+        const row = make("div", "", "history-article-row");
+        row.append(action(short(node) + " \xB7 " + node.citations + " core citations", () => inspectNode(node.id)));
+        window.ATLAS_HIGHLIGHTS?.mountArticle(row, graph, node.id, { label: node.title || node.label || node.id });
+        window.ATLAS_HIGHLIGHTS?.decorateRow?.(row, graph, node);
+        return row;
+      }));
       ownCaption.textContent = "Arrows: citing \u2192 cited paper \xB7 older years above newer years \xB7 node size: incoming citations from the full core \xB7 colors: citation components, not validated themes. " + links.length + " / " + graph.links.length + " selected citation links shown" + (view.reduced ? graph.historiography.reduction.hasCycle ? " \xB7 component-safe reduction; cyclic links protected" : " \xB7 transitive reduction on" : " \xB7 all direct links") + ". X positions do not measure similarity.";
       byId("status").textContent = nodes.length + " / " + graph.nodes.length + " selected history articles \xB7 " + links.length + " citation arrows \xB7 k=" + graph.historiography.settings.core;
       byId("stats").textContent = nodes.length + " history articles / " + links.length + " citation arrows";
@@ -1358,6 +1385,7 @@
     link.target = "_blank";
     link.rel = "noopener";
     parent.append(link);
+    window.ATLAS_HIGHLIGHTS?.mountArticle(parent, graph, article.id, { label: article.title || article.label || article.id });
   }
   function overview() {
     const detail = byId("details");
@@ -1393,6 +1421,7 @@
         const other = graph.nodes.find((item) => item.id === (incoming ? edge.source : edge.target));
         const row = make("p");
         row.append(action(short(other), () => inspectNode(other.id)), document.createTextNode(view.reduced && !graph.historiography.reduction.kept.includes(citationKey(edge)) ? " \xB7 redundant arrow hidden" : ""));
+        window.ATLAS_HIGHLIGHTS?.mountArticle(row, graph, other.id, { label: other.title || other.label || other.id });
         section.append(row);
       }
       detail.append(section);
@@ -1593,5 +1622,11 @@
     audit.open = true;
     audit.scrollIntoView({ block: "nearest" });
   }, true);
-  window.ATLAS_HISTORY = { open, deactivate, graph: () => graph, active: () => active2 };
+  window.ATLAS_HISTORY = { open, deactivate, graph: () => graph, active: () => active2, refreshHighlights() {
+    if (!active2 || !graph) return;
+    if (selected) inspectNode(selected, false);
+    else if (selectedEdge) inspectEdge(graph.links.find((edge) => citationKey(edge) === selectedEdge), false);
+    else render();
+  } };
 })();
+//# sourceMappingURL=historiography-browser.js.map

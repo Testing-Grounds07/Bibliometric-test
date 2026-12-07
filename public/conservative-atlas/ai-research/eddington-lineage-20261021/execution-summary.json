@@ -1,0 +1,99 @@
+{
+  "engine_validation": {
+    "schema_version": "bnr.validation.v1",
+    "network_job": "20261021T184648587240-051ef1df",
+    "corpus_job": "20261021T184647505313-d07272c7",
+    "checks": {
+      "focal bibliography versus indexed references": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "raw/eligible/analyzed counts and reference missingness": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "independent directed edge reconstruction": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "SPC exact tiny fixture and independent recurrence/path check": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "one-versus-two-generation sensitivity": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "all available cross-links versus depth-limited edge sensitivity": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "citation-context appraisal including alternatives": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "fresh methods and statistics/reproducibility reviewers on frozen final candidate": {
+        "status": "not_assessed",
+        "reason": "No executed evidence in this validation increment"
+      },
+      "independent_reproduction": {
+        "status": "passed",
+        "errors": [],
+        "pairs_verified": 5711,
+        "nodes_verified": 1562,
+        "edges_verified": 5711,
+        "isolates_verified": 1,
+        "expected_node_count": 1562,
+        "expected_edge_count": 5711,
+        "expected_isolate_count": 1,
+        "checks": [
+          "exact_node_universe",
+          "duplicate_nodes_edges",
+          "exact_edge_universe_weights_evidence",
+          "exact_isolate_set"
+        ],
+        "work_operations": 2493838,
+        "implementation": "bnr.verifier all-pairs set intersections; separate from production postings loop"
+      },
+      "coverage": {
+        "status": "executed",
+        "audit_job": "20261021T184648062671-91d4cfac",
+        "claim": "Observed metadata coverage only; complete real bibliographies not established"
+      },
+      "construction_invariants": {
+        "status": "passed",
+        "evidence": "Separate projection comparison"
+      }
+    },
+    "assurance": "independently_verified",
+    "assurance_scope": "Numerical node and edge universes, weights/evidence and isolate set only; not scientific study validation",
+    "scientific_validation": "not_assessed",
+    "expert_review": "not_assessed"
+  },
+  "engine_generic_report": {
+    "id": "20261021T184650351110-5d09f580",
+    "stage": "report",
+    "state": "failed",
+    "elapsed_seconds": 0.156,
+    "error": {
+      "status": "failed",
+      "code": "missing_prerequisite",
+      "message": "No completed run_analysis job",
+      "details": {}
+    },
+    "job_path": "C:\\Users\\Austin\\Documents\\Codex\\bibliometric-network-researcher\\.runs\\eddington-lineage-20261021\\snapshot\\study\\eddington-lineage-20261021-v3\\jobs\\20261021T184650351110-5d09f580",
+    "artifacts": [
+      "jobs/20261021T184650351110-5d09f580/progress.json"
+    ]
+  },
+  "custom_report_reason": "Generic BNR report requires a clustering run_analysis stage; clustering is deferred by user. This study instead uses the authored, evidence-bound lineage report. Generic report failure is retained, not represented as a successful stage.",
+  "scientific_check_evidence": {
+    "bibliography_audit": "printed-reference-crosswalk.json",
+    "coverage": "coverage.json",
+    "primary_path_check": "independent-check-result.json",
+    "sensitivity": "sensitivity-comparison.json; parent-computed, not all independently recomputed",
+    "citation_context": "citation-context-appraisal.json",
+    "review": "review-provenance.json"
+  },
+  "limit": "Custom planned-validation labels remain not_assessed inside the generic engine validation; their separate executed evidence and review scopes are linked here rather than changing engine receipts."
+}

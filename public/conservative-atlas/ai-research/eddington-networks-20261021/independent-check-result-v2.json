@@ -1,0 +1,196 @@
+{
+  "checker": "independent-all-pairs-v1",
+  "dependencies": "Python standard library only",
+  "fixture": {
+    "status": "passed",
+    "coupling_potential_pairs": 10,
+    "cocitation_potential_pairs": 3,
+    "analytic_modularity": 0.5,
+    "scope": "R1 set and normalization fixture; explicit self and duplicate exclusion; isolate-aware modularity fixture"
+  },
+  "scope_limits": [
+    "Does not certify OpenAlex identities, source completeness, semantic themes, optimizer optimality, or interpretation.",
+    "Every potential node pair is checked for each declared graph; no sampling.",
+    "Partition quality is recomputed only for explicitly declared memberships and backend quality paths."
+  ],
+  "manifest_sha256": "5159620c33eb75230de2a547c1bbf727db519688f116da8b346a16a2ed037aff",
+  "source_sha256": "f3aec6be960596fcf51cdfc464245e17d5fac88866738356ca4504d30089ced2",
+  "source_records": 1562,
+  "source_reference_preprocessing": {
+    "empty_reference_lists": 554,
+    "self_reference_items_excluded": 3
+  },
+  "variants": [
+    {
+      "name": "co_primary",
+      "status": "passed",
+      "graph_sha256": "039327f75d02cd191b9fb013b4140d6eb85ce8d2428ffee612802bd5a99927a3",
+      "nodes": 109,
+      "edges": 334,
+      "isolates": 20,
+      "all_potential_pairs_tested": 5886,
+      "method": "co_citation",
+      "source_count": 44,
+      "normalization": "association_strength_unscaled",
+      "analysis_sha256": "f2f19ed6358e1101b29977310deee26e97702d84cc62ba91fc39cab87bc74baf",
+      "weighted_modularity_checks": [
+        {
+          "membership_path": "runs.0.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.1.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.2.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.3.membership",
+          "independent_normalized_Q": 0.699704867544346,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6997048675443461,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.4.membership",
+          "independent_normalized_Q": 0.7025349622278803,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.7025349622278803,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 136.41666666666666,
+          "communities_including_isolates": 32,
+          "resolution": 1
+        }
+      ]
+    },
+    {
+      "name": "coupling_primary",
+      "status": "passed",
+      "graph_sha256": "70f6568d69de29aa8218ad16922cd104d3f4e7ec9e1025e7d520e02a456507f6",
+      "nodes": 45,
+      "edges": 89,
+      "isolates": 10,
+      "all_potential_pairs_tested": 990,
+      "method": "bibliographic_coupling",
+      "source_count": 45,
+      "normalization": "cosine",
+      "analysis_sha256": "51d2f242ad0cd7f1ad3f6d7a488e775263342bac11adbcc8bdb428187b4853a2",
+      "weighted_modularity_checks": [
+        {
+          "membership_path": "runs.0.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.1.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.2.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.3.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        },
+        {
+          "membership_path": "runs.4.membership",
+          "independent_normalized_Q": 0.6052990220067637,
+          "reported_qualities_checked": [
+            {
+              "backend": "leidenalg.ModularityVertexPartition",
+              "reported_value": 0.6052990220067639,
+              "factor_relative_to_normalized_Q": 1
+            }
+          ],
+          "total_unordered_edge_weight": 5.051415329498743,
+          "communities_including_isolates": 16,
+          "resolution": 1
+        }
+      ]
+    }
+  ],
+  "status": "passed"
+}

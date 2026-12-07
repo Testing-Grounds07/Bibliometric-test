@@ -1,12 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {select3DGroups,layerCoordinates,explodedDepth,matching3DGroups} from './hypergraph-3d-core.mjs';
+import {select3DGroups,layerCoordinates,explodedDepth,matching3DGroups,empty3DExplanation} from './hypergraph-3d-core.mjs';
 import {LAYER_STYLE,roundedLayerShape,layerAppearance,layerCaption,layerCaptionVisible,fittedLayerCamera} from './hypergraph-3d-style.mjs';
 import {PerspectiveCamera,Vector3} from 'three';
 
 const nodes=['a','b','c','d','e','f'].map((id,position)=>({id,cluster:position<3?1:2,x:position*20,y:position%3*50}));
 const groups=[{id:'one',members:['a','b','c'],articles:['s1','s2']},{id:'two',members:['a','b','d'],articles:['s1']},{id:'three',members:['d','e','f'],articles:['s1']}];
+
+test('empty 3D explains pairwise scope, cross-cluster evidence and actual rendering failures separately',()=>{
+ assert.match(empty3DExplanation({order:2}),/pairwise connections/);
+ assert.match(empty3DExplanation({order:3},{crossing:4}),/cross cluster boundaries/);
+ assert.doesNotMatch(empty3DExplanation({order:2,canvasKind:'coupling'}),/pairwise connections/);
+ assert.doesNotMatch(empty3DExplanation({order:2,hyperedges:groups}),/pairwise connections/);
+ assert.match(empty3DExplanation({order:2},{error:'Over budget'}),/Over budget/);
+ assert.doesNotMatch(empty3DExplanation({order:2},{error:'Over budget'}),/no saved larger groups/);
+});
 
 test('only the selected layer has a combination caption, while cluster headings remain visible',()=>{
  for(const active of [0,2,7])assert.deepEqual(Array.from({length:8},(_,position)=>position).filter(position=>layerCaptionVisible(position,active)),[active]);

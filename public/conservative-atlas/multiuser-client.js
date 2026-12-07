@@ -1,14 +1,35 @@
 (() => {
  'use strict';
  const originalFetch=window.fetch.bind(window);
- const ready=originalFetch('/auth/session').then(async response=>{const value=await response.json();if(!response.ok)throw Error(value.error);return value;});
+ const ready=originalFetch('/auth/session').then(async response=>{
+  let finalOrigin='unavailable',finalPathname='unavailable';try{const final=new URL(response.url||'/auth/session',location.href);finalOrigin=final.origin;finalPathname=final.pathname;}catch{/* Never log an unparsed URL. */}
+  console.info('BiblioMap session bootstrap response',JSON.stringify({status:response.status,contentType:response.headers.get('content-type'),redirected:response.redirected,finalOrigin,finalPathname}));
+  const value=await response.json();if(!response.ok)throw Error(value.error);return value;
+ });
  window.fetch=async(input,options={})=>{
   const url=new URL(typeof input==='string'?input:input.url,location.href),method=(options.method||'GET').toUpperCase();
   if(url.origin===location.origin&&!['GET','HEAD'].includes(method)){const session=await ready;options={...options,headers:{...options.headers,'X-CSRF-Token':session.csrf}};}
   return originalFetch(input,options);
  };
- async function api(route,method='GET',value){const response=await window.fetch('/conservative-atlas/workspace-api'+route,{method,headers:value?{'Content-Type':'application/json'}:{},body:value?JSON.stringify(value):undefined});const result=await response.json();if(!response.ok){if(response.status===401)window.dispatchEvent(new CustomEvent('bibliomap:session-expired'));throw Error(result.error||'Request failed.');}return result;}
+ async function api(route,method='GET',value,options={}){
+  const requestPath=String(route).split('?')[0],response=await window.fetch('/conservative-atlas/workspace-api'+route,{...options,method,headers:{...options.headers,...(value?{'Content-Type':'application/json'}:{})},body:value?JSON.stringify(value):undefined});let result;
+  try{result=await response.json();}catch(problem){
+   if(response.status===401)window.dispatchEvent(new CustomEvent('bibliomap:session-expired'));
+   const incompleteJSON=problem?.name==='SyntaxError'&&/Unexpected end of JSON input$/i.test(problem.message||''),bodyNetworkFailure=problem?.name==='TypeError'&&/failed to fetch|fetch failed|networkerror|network request failed|load failed|terminated/i.test(problem.message||'');
+   if(response.ok&&(incompleteJSON||bodyNetworkFailure)){console.warn('BiblioMap response incomplete',method,requestPath,response.status);throw Object.assign(Error('The successful response ended before its JSON was complete.'),{name:'IncompleteResponseError',code:'BIBLIOMAP_INCOMPLETE_SUCCESS_JSON',status:response.status,requestPath,cause:problem});}
+   console.warn('BiblioMap response JSON failed',JSON.stringify({method,requestPath,status:response.status,name:['TypeError','SyntaxError','AbortError','Error'].includes(problem?.name)?problem.name:'OtherError'}));
+   throw Object.assign(problem,{status:response.status,requestPath});
+  }
+  if(!response.ok){if(response.status===401)window.dispatchEvent(new CustomEvent('bibliomap:session-expired'));throw Object.assign(Error(result.error||'Request failed.'),{status:response.status});}return result;
+ }
  function stage(graph,kind,settings={},progress=()=>{},force=false){
+  const selected=graph||window.atlasSharedCanvas?.graph();
+  // The engine refuses these refits on Python-solver maps; say so before submitting a job.
+  if(['drill','temporal-series','coupling-scan'].includes(kind)&&selected?.clustering?.pairwiseBackend==='leidenalg')return {promise:Promise.reject(Error("These tools refit with the earlier JavaScript clustering, which would not match this map: it was clustered with the Python CPM solver. They are unavailable here; the map itself and its other checks are unaffected.")),cancel(){}};
+  if(selected?._backend==='independent-bnr-unified'){
+   if(!window.ATLAS_STUDY?.canvasStage)return {promise:Promise.reject(Error('Study controls are still loading. Reopen this result and try again.')),cancel(){}};
+   return window.ATLAS_STUDY.canvasStage(selected,kind,settings,progress,force);
+  }
   const controller=new AbortController();let subscription;
   const promise=(async()=>{
    if(remoteReadOnly())throw Error('This project is view-only. Open an existing result or ask an editor to run the analysis.');
