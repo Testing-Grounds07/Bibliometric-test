@@ -22,14 +22,16 @@ test('alias duplicates are not published as combinations and non-string node ide
 
 // Shape of the stored "Screened Leadership Development" compatibility-import view: exact graph
 // and partition retained, but no texts and empty state/controls (rejected before this fix).
-const importedView=()=>({graph:{method:'cocitation',externalCorpus:true,order:2,threshold:5,minimumSupport:2,resolution:0.010275288,networkModel:'pairwise',clustering:{algorithm:'leiden',label:'Leiden CPM · Python'},sourceCorpusId:'cccccccc-cccc-cccc-cccc-cccccccccccc',bundles:[],nodes:[{id:'W1',cluster:1},{id:'W2',cluster:1},{id:'W3',cluster:2}],links:[{source:'W1',target:'W2',count:7,strength:0.5},{source:'W2',target:'W3',count:3,strength:0.2}]},evidenceCorpusId:'cccccccc-cccc-cccc-cccc-cccccccccccc',controls:{},state:{},importProvenance:{kind:'locally_authorized_compatibility_import'},displayMetadata:null});
+const importedView=()=>({graph:{method:'cocitation',externalCorpus:true,order:2,threshold:5,minimumSupport:2,resolution:0.010275288,networkModel:'pairwise',clustering:{algorithm:'leiden',label:'Leiden CPM · Python'},sourceCorpusId:'cccccccc-cccc-cccc-cccc-cccccccccccc',bundles:[],nodes:[{id:'W1',cluster:1,title:'Case Study Research',publication_year:1984,x:32,y:0},{id:'W2',cluster:1,title:'Second work'},{id:'W3',cluster:2}],links:[{source:'W1',target:'W2',count:7,strength:0.5},{source:'W2',target:'W3',count:3,strength:0.2}]},evidenceCorpusId:'cccccccc-cccc-cccc-cccc-cccccccccccc',controls:{},state:{},importProvenance:{kind:'locally_authorized_compatibility_import'},displayMetadata:null});
 
 test('a stored compatibility-import view without its display layer opens with legacy defaults and an untouched graph',()=>{
  const analysis={id:'f',project_id:'p',corpus_id:'cccccccc-cccc-cccc-cccc-cccccccccccc',name:'OpenAlex · Screened Leadership Development · Auto CPM'},stored=importedView(),before=JSON.stringify(stored);
  assert.throws(()=>prepareCanvasSnapshot(stored,{corpusId:analysis.corpus_id}),/missing required graph, controls or display state/);
  const completed=completeLegacySnapshot(analysis,stored),restored=prepareCanvasSnapshot(completed,{corpusId:analysis.corpus_id,completedBrowse:true});
  assert.equal(JSON.stringify(stored),before);
- assert.deepEqual(completed.graph,stored.graph);assert.deepEqual(completed.importProvenance,stored.importProvenance);
+ const {nodes:_n,...rest}=completed.graph,{nodes:_s,...storedRest}=stored.graph;assert.deepEqual(rest,storedRest);
+ assert.deepEqual(completed.graph.nodes.map(n=>[n.id,n.cluster,n.x,n.y,n.title]),stored.graph.nodes.map(n=>[n.id,n.cluster,n.x,n.y,n.title||n.id]));
+ assert.deepEqual(completed.graph.nodes.map(n=>[n.label,n.year]),[['Case Study Research',1984],['Second work',null],['W3',null]]);assert.deepEqual(completed.importProvenance,stored.importProvenance);
  assert.equal(restored.texts.methodTitle,analysis.name);assert.equal(restored.state.method,'cocitation');assert.equal(restored.state.view,'network');
  assert.equal(restored.controls.minEdge.max,'7');assert.deepEqual(restored.controls.cluster.options,[['All clusters','all'],['Cluster 1','1'],['Cluster 2','2']]);
  assert.ok(restored.hiddenClusters instanceof Set);

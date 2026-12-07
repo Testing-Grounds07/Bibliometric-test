@@ -57,12 +57,16 @@ function legacyDisplay(analysis,graph,{sourceEvidence=true,unavailableBundles=0}
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 // Stored legacy snapshots from locally authorized compatibility imports kept the exact graph
 // and partition but no display layer (texts, and empty state/controls). Fill only what is
-// missing from the shared co-citation defaults; the graph and anything recorded are kept.
+// missing from the shared co-citation defaults; the network, partition and anything recorded are kept.
 export function completeLegacySnapshot(analysis,snapshot){
  if(!record(snapshot)||!record(snapshot.graph)||!Array.isArray(snapshot.graph.nodes)||!Array.isArray(snapshot.graph.links))return snapshot;
  if(record(snapshot.texts)&&record(snapshot.state)&&record(snapshot.controls)&&Object.keys(snapshot.state).length&&Object.keys(snapshot.controls).length)return snapshot;
  if(!['co_citation','cocitation'].includes(snapshot.graph.method))return snapshot;
- const display=legacyDisplay(analysis,snapshot.graph,{sourceEvidence:!!analysis.corpus_id});
+ // Node display fields the canvas reads (label, year, variants, rules), filled exactly as the
+ // legacy network adapter does. Identities, clusters, positions and links are unchanged.
+ const nodes=snapshot.graph.nodes.map(node=>{const title=node.title||node.label||String(node.id);return {...node,key:node.key??node.id,title,label:node.label||title,year:node.year??node.publication_year??null,variants:node.variants||[],rules:node.rules||[]};});
+ const graph={...snapshot.graph,nodes};
+ const display=legacyDisplay(analysis,graph,{sourceEvidence:!!analysis.corpus_id});
  const {state,controls,texts,...flags}=display;
- return {...flags,...snapshot,state:{...state,...(record(snapshot.state)?snapshot.state:{})},controls:{...controls,...(record(snapshot.controls)?snapshot.controls:{})},texts:{...texts,...(record(snapshot.texts)?snapshot.texts:{})}};
+ return {...flags,...snapshot,graph,state:{...state,...(record(snapshot.state)?snapshot.state:{})},controls:{...controls,...(record(snapshot.controls)?snapshot.controls:{})},texts:{...texts,...(record(snapshot.texts)?snapshot.texts:{})}};
 }
