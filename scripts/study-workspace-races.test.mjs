@@ -539,3 +539,26 @@ test('refresh chaining cannot import an old project response after switching pro
  const a=h.context.refresh(),checkA=assert.rejects(a,/selected project changed/i);h.setActive({id:'project-b'});h.state.generation++;const b=h.context.refresh();
  first.resolve({project:{id:'project-a',name:'Old project'}});latest.resolve({project:{id:'project-b',name:'New project'}});await Promise.all([checkA,b]);assert.equal(h.state.detail.project.id,'project-b');assert.equal(h.state.project.id,'project-b');
 });
+
+test('an imported portable result opens the exact advanced adjustment over its imported collection',async()=>{
+ const {importedAdjustInput,isImportedManifest}=await import('../public/conservative-atlas/study-imported.js');const {inferFamily}=await import('../public/conservative-atlas/study-model.js');
+ const h=harness(),shown=[],exec='e1',archive='a'.repeat(64),f=(path,sha='1'.repeat(64))=>({path,sha256:sha,bytes:1});h.load('sameDefinition');h.load('openAdjust');
+ const records={c:{stage:'build_corpus',parameters:{eligibility:{}},execution_context:{spec:{dependencies:{}}}},a:{stage:'audit_corpus',parameters:{},result:{corpus_job:'c'},execution_context:{spec:{dependencies:{build_corpus:{job_id:'c'}}}}},g:{stage:'native',parameters:{operation:'network',profile:'bibliomap_native_v1',settings:{method:'coupling',minimumShared:2,minimumCosine:0}},execution_context:{spec:{dependencies:{build_corpus:{job_id:'c'}}}}},k:{stage:'native',parameters:{native_graph_job:'g',operation:'clustering',profile:'bibliomap_native_v1',settings:{algorithm:'leiden',networkModel:'pairwise',resolution:'auto',seed:42,trials:10}},execution_context:{spec:{dependencies:{build_corpus:{job_id:'c'}}}}}};
+ h.state.input=null;h.state.savedDraft=null;h.state.selected={resultId:'imported-r',step:'k'};
+ h.state.manifest={execution_id:exec,results:['c','a','g','k'].map(id=>({job_id:id,step_id:id,stage:records[id].stage})),files:[f('import-receipt.json'),f('study-spec.json'),f('transfer-origin/'+exec+'/source.zip',archive),...Object.keys(records).map(id=>f('jobs/'+id+'/result.json'))]};
+ h.state.detail={evidence:[{id:'imported-evidence',archive_sha256:archive,createdAt:5}],results:[{id:'imported-r',computedAt:6}]};
+ h.context.client={json:async(_id,_manifest,path)=>path==='study-spec.json'?{schema_version:'bnr.study.v1',id:'orig',question:'Imported question',budget:{max_rows:10000,memory_mb:8192,threads:2}}:structuredClone(records[path.split('/')[1]])};
+ Object.assign(h.context,{isImportedManifest,importedAdjustInput,inferFamily,document:{activeElement:new Element()},drawerBody:new Element(),defaults,recipe,eligibility,resolveParent:async()=>null,drawSetup:(_parent,_adjust,advanced)=>shown.push(advanced)});
+ await h.context.openAdjust();
+ assert.deepEqual(shown,[true],'the exact advanced plan is shown because pairwise Auto CPM is not a guided recipe');
+ assert.equal(h.context.drawer.open,true);assert.equal(h.state.evidenceChoice,'imported-evidence');assert.equal(h.state.draft.family,'bibliographic_coupling');assert.equal(h.state.draft.question,'Imported question');
+ assert.deepEqual(h.state.customPlan.steps.map(s=>[s.id,s.job_bindings]),[['imported-1-native',{}],['imported-2-native',{native_graph_job:'imported-1-native'}]]);
+ assert.equal(h.state.protocolOverride.question,'Imported question');assert.notEqual(h.state.protocolOverride.id,'orig');assert.equal(h.state.continuation,null);
+});
+
+test('a non-imported result without saved inputs keeps the original adjustment message',async()=>{
+ const {importedAdjustInput,isImportedManifest}=await import('../public/conservative-atlas/study-imported.js');
+ const h=harness();h.load('openAdjust');h.state.input=null;h.state.manifest={files:[{path:'jobs/x/result.json'}],results:[]};
+ Object.assign(h.context,{isImportedManifest,importedAdjustInput:()=>assert.fail('not imported'),document:{activeElement:new Element()},drawSetup:()=>assert.fail('must not open')});
+ await h.context.openAdjust();assert.equal(h.context.drawer.open,false);assert(h.messages.some(m=>/Open a saved result before adjusting it/.test(String(m[0]))),JSON.stringify(h.messages));
+});
