@@ -59,9 +59,11 @@ test('deterministic bootstraps preserve draw count and report empirical recovery
 });
 
 test('published incidence preserves all sources and references, collapsing only audited duplicate identities', t => {
- if (!fs.existsSync('.trials/adaptive-leadership-full/works.json')) { t.skip('retained trial works (.trials/adaptive-leadership-full/works.json) are not in this checkout'); return; }
+ // BNR_TRIALS_ROOT names a retained .trials folder outside this checkout (default: ./.trials).
+ const trialWorks = (process.env.BNR_TRIALS_ROOT || '.trials') + '/adaptive-leadership-full/works.json';
+ if (!fs.existsSync(trialWorks)) { t.skip('retained trial works not found at ' + trialWorks + '; set BNR_TRIALS_ROOT'); return; }
  const data = JSON.parse(fs.readFileSync('public/conservative-atlas/source-evidence.json', 'utf8'));
- const works = new Map(JSON.parse(fs.readFileSync('.trials/adaptive-leadership-full/works.json', 'utf8')).map(work => [work.id, work]));
+ const works = new Map(JSON.parse(fs.readFileSync(trialWorks, 'utf8')).map(work => [work.id, work]));
  assert.equal(data.articles.length, 2855); assert.equal(new Set(data.articles.map(article => article.id)).size, 2855);
  const aliases=new Map(data.deduplication.mergedGroups.flatMap(group=>group.records.map(record=>[record.id,group.canonicalId])));
  for (const article of data.articles) assert.deepEqual([...article.references].sort(), [...new Set((works.get(article.id).referenced_works || []).map(id=>aliases.get(id)||id))].sort());
