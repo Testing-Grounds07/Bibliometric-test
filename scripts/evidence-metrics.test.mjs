@@ -58,7 +58,8 @@ test('deterministic bootstraps preserve draw count and report empirical recovery
  assert.equal(summary[1].meanJaccard, .5); assert.deepEqual(summary[1].interval, [.1, .9]); assert.equal(summary[1].meanRetention, .75);
 });
 
-test('published incidence preserves all sources and references, collapsing only audited duplicate identities', () => {
+test('published incidence preserves all sources and references, collapsing only audited duplicate identities', t => {
+ if (!fs.existsSync('.trials/adaptive-leadership-full/works.json')) { t.skip('retained trial works (.trials/adaptive-leadership-full/works.json) are not in this checkout'); return; }
  const data = JSON.parse(fs.readFileSync('public/conservative-atlas/source-evidence.json', 'utf8'));
  const works = new Map(JSON.parse(fs.readFileSync('.trials/adaptive-leadership-full/works.json', 'utf8')).map(work => [work.id, work]));
  assert.equal(data.articles.length, 2855); assert.equal(new Set(data.articles.map(article => article.id)).size, 2855);

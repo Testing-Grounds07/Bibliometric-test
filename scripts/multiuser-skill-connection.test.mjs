@@ -14,7 +14,7 @@ function fixture(role='editor'){
   action(parent,title,callback){const button={disabled:false,callback};buttons.set(title,button);return button;},
   location:{origin:'https://mx5.io'},URL:{createObjectURL(blob){blobs.push(blob);return 'blob:private-fixture';},revokeObjectURL(){}},
   document:{body:{append(){}},querySelectorAll:()=>[],getElementById:()=>({disabled:false})},setTimeout(callback){timeouts.push(callback);},message:value=>messages.push(value),
-  packet:null,remote:{},sharing:{},nativeImport:{},controls:{querySelectorAll:()=>[]},window:{atlasSharedCanvas:{refreshAnalysisControls(){}}}};
+  packet:null,remote:{},sharing:{},nativeImport:{},controls:{querySelectorAll:()=>[]},window:{atlasSharedCanvas:{refreshAnalysisControls(){},graph:()=>null}}};
  vm.createContext(context);vm.runInContext(grantUi,context);
  const permissions=source.split(/\r?\n/).find(line=>line.trimStart().startsWith('function permissions()'));assert(permissions);vm.runInContext(permissions,context);
  return {context,buttons,downloads,blobs,calls,timeouts,messages,permissions:()=>vm.runInContext('permissions()',context),connect:()=>buttons.get('Download AI skill connection').callback(),disconnect:()=>buttons.get('Disconnect downloaded connection').callback(),status:()=>vm.runInContext('skillStatus.textContent',context)};

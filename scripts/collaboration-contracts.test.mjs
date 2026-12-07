@@ -30,7 +30,7 @@ test('linked source memberships retain their exact parent construction and model
 });
 
 test('actual actor labels omit publication years and ego installation keeps unlinked seed visible',()=>{
- const app=readFileSync('public/conservative-atlas/app.js','utf8'),body=app.match(/function articleLabel\(n\)\{([^\r\n]+)\}\r?\n/)[1],label=new Function('n','graph','$','foundationLabelsActive','isCoupling','state','window',body);
+ const app=readFileSync('public/conservative-atlas/app.js','utf8'),body=app.match(/function articleLabel\(n\)\{([^\r\n]+)\}\r?\n/)[1],label=new Function('n','graph','$','foundationLabelsActive','isCoupling','state','window','const displayNode=node=>window?.ATLAS_DISPLAY_METADATA?.view(graph,node)||node;'+body);
  for(const entityKind of ['author','institution','country'])assert.equal(label({label:'Observed actor'}, {entityKind},()=>{throw Error('Actor labels must not inspect citation/year controls');}), 'Observed actor');
  assert.match(app,/mapVisibility.hideUnlinked=!graph.collaboration\?\.ego;if\(graph.collaboration\?\.ego\)mapVisibility.minimumClusterSize=1/);
 });

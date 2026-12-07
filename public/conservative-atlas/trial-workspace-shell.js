@@ -50,26 +50,30 @@
  const validationToggle = create('summary', 'Validation'); validation.append(validationToggle);
  const validationMenu = create('div', '', 'shell-validation-menu'); validation.append(validationMenu);
  const validationStatus = create('span', 'Not checked', 'shell-validation-status'); validationStatus.setAttribute('role', 'status'); validationToggle.append(validationStatus);
+ validationStatus.id='validationStatus';
  const validationActions = [];
  for (const [id, text, hint] of [['validationQuick', 'Quick check · 10 resamples', 'Preliminary evidence check; does not change the map.'], ['validationFull', 'Full check · 50 resamples', 'Reruns the selected method on resampled evidence.'], ['validationSettings', 'Find stable settings', 'Compares settings, then validates promising candidates on fresh resamples. May apply a validated setting.']]) {
   const button = create('button', text); button.type = 'button'; button.title = hint;
   button.onclick = () => { const target = byId(id); if (!target || target.disabled) return; validation.open = false; show('analysis'); const section = target.closest('details'); if (section) section.open = true; target.click(); entries.get('analysis').panel.querySelector('.shell-panel-heading button:last-child').focus({preventScroll:true}); };
   validationMenu.append(button); validationActions.push({id, button});
  }
- const validationDetails = create('button', 'Results & details'); validationDetails.id='validationResultsDetails'; validationDetails.type = 'button'; validationDetails.onclick = () => { validation.open = false; show('analysis', true); for (const id of ['researchChecks','canvasSettings','canvasReliability']) { const section = byId(id); if (section) section.open = true; } }; validationMenu.append(validationDetails);
+ const validationDetails = create('button', 'Results & details'); validationDetails.id='validationResultsDetails'; validationDetails.type = 'button'; validationDetails.onclick = () => { validation.open = false; show('analysis', true); if(window.ATLAS_USABILITY)window.ATLAS_USABILITY.revealCheck('evidence');else{const section=byId('canvasReliability');if(section)section.open=true;} }; validationMenu.append(validationDetails);
  validationMenu.append(create('p', 'Stability is not proof of a correct theme.'));
  buttons.append(validation);
  validation.addEventListener('keydown', event => { if (event.key === 'Escape') { validation.open = false; validationToggle.focus(); } });
  document.addEventListener('click', event => { if (!validation.contains(event.target)) validation.open = false; });
  function refreshValidation() {
   const reliability = byId('canvasReliability'), settings = byId('canvasSettings');
+  const coreShared=reliability?.dataset.validationMode==='core-shared';
+  for(const {id,button}of validationActions){if(id==='validationQuick'){button.textContent=coreShared?'Connection sensitivity · 10 draws':'Quick check · 10 resamples';button.title=coreShared?'Resamples citation incidence events on fixed saved nodes; does not refit groups or assess cluster stability.':'Preliminary evidence check; does not change the map.';}else if(id==='validationFull'){button.textContent=coreShared?'Connection sensitivity · 50 draws':'Full check · 50 resamples';button.title=coreShared?'Explicit conditional connection check; no optimizer rerun or group-recovery rating. The saved workload budget still applies.':'Reruns the selected method on resampled evidence.';}}
   const waiting = reliability?.dataset.validationState === 'pending';
-  const nativeStatus = concepts.validationSummary(reliability?.dataset, settings?.dataset), retainedStatus=window.ATLAS_RESEARCH_CHECKS?.summary(window.atlasSharedCanvas?.graph());
+  const nativeStatus = coreShared?{label:'Group stability not assessed',detail:reliability.dataset.validationStatus}:concepts.validationSummary(reliability?.dataset, settings?.dataset), retainedStatus=window.ATLAS_RESEARCH_CHECKS?.summary(window.atlasSharedCanvas?.graph());
   const status = retainedStatus && ['Not checked','Text sensitivity not checked','Text check unavailable'].includes(nativeStatus.label) ? retainedStatus : nativeStatus, text = status.label;
   if (validationStatus.textContent !== text) validationStatus.textContent = text;
   validationStatus.title = status.detail;
   for (const {id, button} of validationActions) { const target = byId(id); button.disabled = !target || target.disabled || waiting; }
   validation.hidden = window.atlasSharedCanvas?.summary()?.algorithm === 'historiography';
+  validationStatus.hidden=validation.hidden;
  }
  const panels = create('div', '', 'shell-panels'); panels.id = 'workspacePanels';
  const entries = new Map();let startupToolChoice=null;
@@ -80,31 +84,41 @@
   const close = create('button', 'Close'); close.type = 'button'; close.setAttribute('aria-label', 'Close ' + title); close.onclick = () => show(null, true); heading.append(close); panel.append(heading);
   const body = create('div', '', 'shell-panel-body'); panel.append(body); panels.append(panel); buttons.append(toggle);
   toggle.onclick = () => {if(!window.ATLAS_STARTUP_NAVIGATION?.ready())startupToolChoice=id;show(panel.hidden ? id : null, true);};
+  toggle.addEventListener('keydown', event => { if (event.key === 'Escape' && active === id) { event.preventDefault(); show(null, true); } });
   panel.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); show(null, true); } });
   entries.set(id, {toggle, panel, body});
  }
  for (const [id, title] of [['analysis', 'Analysis'], ['display', 'Display'], ['search', 'Search'], ['inspect', 'Inspect']]) addPanel(id, title);
  const clearSelection = create('button', 'Clear selection'); clearSelection.type = 'button'; clearSelection.id = 'clearInspectSelection'; clearSelection.hidden = true;
  const inspectHeading = entries.get('inspect').panel.querySelector('.shell-panel-heading'); inspectHeading.insertBefore(clearSelection, inspectHeading.lastElementChild);
- clearSelection.onclick = () => { window.atlasSharedCanvas.clearSelection(); entries.get('inspect').toggle.focus({preventScroll: true}); };
+ clearSelection.onclick = () => { window.atlasSharedCanvas.clearSelection(); focusReturn(entries.get('inspect')); };
  let active, lastSelection = null, selectionIntent = null, keyboardActivation = -Infinity;
+ function focusReturn(entry){if(entry?.returnFocus)entry.returnFocus();else entry?.toggle.focus({preventScroll:true});}
  function show(id, returnFocus = false) {
+  if(id==='search'&&window.ATLAS_LIBRARY?.searchEmbedded){show(null);if(window.ATLAS_LIBRARY.openSearch()&&returnFocus){if(window.ATLAS_LIBRARY.focusSearch)window.ATLAS_LIBRARY.focusSearch();else byId('query')?.focus({preventScroll:true});}return;}
   const previous = active; active = id;
   surface.dataset.tool = id || '';
-  for (const [key, entry] of entries) { entry.panel.hidden = key !== id; entry.toggle.setAttribute('aria-expanded', String(key === id)); }
+  for (const [key, entry] of entries) { entry.panel.hidden = key === 'search' && window.ATLAS_LIBRARY?.searchEmbedded ? false : key !== id; entry.toggle.setAttribute('aria-expanded', String(key === id)); }
   fitPanel();
-  if (!id && returnFocus) entries.get(previous)?.toggle.focus({preventScroll: true});
+  if (!id && returnFocus) focusReturn(entries.get(previous));
   if (id && returnFocus) entries.get(id).panel.querySelector('.shell-panel-heading button:last-child').focus({preventScroll: true});
  }
  function fitPanel() {
   if (!active) return;
-  const viewport = window.visualViewport, height = viewport?.height || innerHeight, offset = viewport?.offsetTop || 0;
-  const top = Math.max(offset + 12, Math.min(controls.getBoundingClientRect().bottom + 8, offset + height * .24));
+  const viewport = window.visualViewport, height = viewport?.height || innerHeight, width = viewport?.width || innerWidth, offset = viewport?.offsetTop || 0, viewportLeft = viewport?.offsetLeft || 0;
+  const entry=entries.get(active),toggle = entry.anchor||entry.toggle, disclosure = toggle.closest('details');
+  const anchor = disclosure && !disclosure.open ? disclosure.querySelector('summary') : toggle;
+  const bounds = anchor.getBoundingClientRect(), panelWidth = Math.min(420, Math.max(0, width - 24));
+  const left = Math.max(viewportLeft + 12, Math.min(entry.alignRight?bounds.right-panelWidth:bounds.left, viewportLeft + width - panelWidth - 12));
+  const minimumHeight = Math.min(240, Math.max(0, height - 24));
+  const top = Math.max(offset + 12, Math.min(bounds.bottom + 8, offset + height - minimumHeight - 12));
+  panels.style.setProperty('--panel-left', left + 'px');
+  panels.style.setProperty('--panel-width', panelWidth + 'px');
   panels.style.setProperty('--panel-top', top + 'px');
-  panels.style.setProperty('--panel-height', Math.max(100, height + offset - top - 16) + 'px');
+  panels.style.setProperty('--panel-height', Math.max(0, height + offset - top - 12) + 'px');
  }
  window.addEventListener('resize', fitPanel);
- window.addEventListener('scroll', fitPanel, {passive: true});
+ window.addEventListener('scroll', fitPanel, {passive: true, capture: true});
  window.visualViewport?.addEventListener('resize', fitPanel);
  window.visualViewport?.addEventListener('scroll', fitPanel);
  const intro = document.querySelector('.map-intro'); intro.before(controls);
@@ -114,7 +128,7 @@
  const analysis = entries.get('analysis').body, display = entries.get('display').body, search = entries.get('search').body, inspect = entries.get('inspect').body;
  function fieldGroup(parent, title, id) {
   const section = create('section', '', 'shell-field-group'), heading = create('h3', title), body = create('div', '', 'shell-field-body');
-  heading.id = id + 'Heading'; section.setAttribute('aria-labelledby', heading.id); section.append(heading, body); parent.append(section); return body;
+  heading.id = id + 'Heading'; body.id=id; section.setAttribute('aria-labelledby', heading.id); section.append(heading, body); parent.append(section); return body;
  }
  const networkSettings = fieldGroup(analysis, 'Network settings', 'networkSettings');
  const settingsHost = create('div', '', 'shell-check-section'), reliabilityHost = create('div', '', 'shell-check-section'); analysis.append(settingsHost, reliabilityHost);
@@ -146,7 +160,7 @@
  controls.append(toolbar);
  const masthead = document.querySelector('.masthead'), workspaceTabs = document.querySelector('.workspace-tabs');
  if (workspaceTabs) masthead.insertBefore(workspaceTabs, masthead.querySelector('.header-actions'));
- const project = create('p', 'Adaptive leadership · 2,855 source articles', 'shell-project'); document.querySelector('.brand h1').after(project);
+ const project = create('p', 'Adaptive leadership · 2,855 source articles', 'shell-project'); document.querySelector('.masthead .brand h1').after(project);
  const more = create('details', '', 'shell-more'); more.append(create('summary', 'More')); const menu = create('div', '', 'shell-more-menu'); more.append(menu);
  const appearanceMenu = fieldGroup(menu, 'Appearance', 'moreAppearance'), exportMenu = fieldGroup(menu, 'Export', 'moreExport'), resourceMenu = fieldGroup(menu, 'Resources', 'moreResources');
  for (const id of ['themeToggle', 'motionToggle']) move(byId(id), appearanceMenu);
@@ -158,7 +172,7 @@
  const threeLab=create('a','Exploded 3D lab · all clusters');threeLab.href='hypergraph-3d-test.html';threeLab.target='_blank';threeLab.rel='noopener';resourceMenu.append(threeLab);
  const reset = byId('reset'); reset.textContent = 'Reset analysis & view'; reset.title = 'Restore the initial analysis, scope and canvas settings; this is not Clear search.'; move(reset, resourceMenu);
  const compact = matchMedia('(max-width:700px)');
- const placeExpand = () => move(byId('expandMap'), compact.matches ? resourceMenu : exports);
+ const placeExpand = () => {if(window.ATLAS_TOOLBAR?.placeExpand){window.ATLAS_TOOLBAR.placeExpand();return;}move(byId('expandMap'), compact.matches ? resourceMenu : exports);};
  compact.addEventListener('change', placeExpand); placeExpand();
  function fitMenu() {
   if (!more.open) return;
@@ -195,11 +209,11 @@
   move(byId('canvasSettings'), settingsHost); move(byId('canvasExtensions'), settingsHost); move(byId('canvasReliability'), reliabilityHost);
   clearQuery.disabled = !query.value;
   const cluster = byId('clusterOverview');
-  if (cluster && cluster.parentElement !== column) column.insertBefore(cluster, surface);
+  if (cluster && !window.ATLAS_LIBRARY?.placeClusters?.(cluster) && cluster.parentElement !== column) column.insertBefore(cluster, surface);
   if (cluster) {
    let info = byId('shellClusterInfo') || cluster.querySelector('.shell-cluster-info');
    if (!info) { info = create('details', '', 'shell-cluster-info'); info.append(create('summary', 'About these groups')); cluster.append(info); }
-   const paragraphs = [...cluster.querySelectorAll('p.cluster-help:not(#clusterHighlightStatus):not(#clusterNameProgress)')];
+   const paragraphs = [...cluster.querySelectorAll('p.cluster-help:not(#clusterHighlightStatus):not(#clusterNameProgress):not([data-project-naming])')];
    if (paragraphs.length) { for (const paragraph of info.querySelectorAll('p')) paragraph.remove(); for (const paragraph of paragraphs) move(paragraph, info); }
    info.id = 'shellClusterInfo'; move(info, help);
    for (const theme of cluster.querySelectorAll('.cluster-theme-heading')) if (theme.title !== theme.textContent) theme.title = theme.textContent;
@@ -213,11 +227,11 @@
   const couplingHeader = byId('evidence-settings');
   const newActions = couplingHeader?.querySelectorAll('button');
   if (newActions?.length) {
-   for (const old of menu.querySelectorAll('.shell-coupling-action')) old.remove();
+   for (const old of [...exportMenu.querySelectorAll('.shell-coupling-action'),...resourceMenu.querySelectorAll('.shell-coupling-action')]) old.remove();
    for (const button of newActions) { button.classList.add('shell-coupling-action'); move(button, button.dataset.workspaceGroup === 'export' ? exportMenu : resourceMenu); }
   }
-  for (const button of menu.querySelectorAll('.shell-coupling-action')) button.hidden = !document.body.classList.contains('coupling-canvas');
-  fitMenu();
+  for (const button of [...exportMenu.querySelectorAll('.shell-coupling-action'),...resourceMenu.querySelectorAll('.shell-coupling-action')]) button.hidden = !document.body.classList.contains('coupling-canvas');
+  fitMenu(); fitPanel(); window.ATLAS_LIBRARY?.sync?.(); window.ATLAS_TOOLBAR?.sync?.();
   const note = byId('analysisNote')?.textContent || '', progress = byId('evidence-workspace')?.querySelector('.evidence-progress')?.textContent || '';
   const busyPattern = /^(Loading|Preparing|Analyzing|Reconstructing|Counting|Clustering|Stability|Infomap:|Hypergraph modularity:|Auto CPM:|Block model:|Subcluster analysis failed|Community analysis failed|Analysis failed)/i;
   const visibleStatus = busyPattern.test(progress) && document.body.classList.contains('coupling-canvas') ? progress : busyPattern.test(note) ? note : '';
@@ -225,11 +239,11 @@
   status.hidden = !visibleStatus;
   const works = byId('workList'), stats = byId('stats')?.textContent || '', info = window.atlasSharedCanvas?.summary();
   const coupling = document.body.classList.contains('coupling-canvas');
-  const banner = document.querySelector('.method-bar strong'), bannerText = (info?.semantic||info?.collaboration) ? info.title+' · '+(info.entityKind==='source'?'source articles':(info.entityKind==='country'?'countries':info.entityKind+'s')) : info?.algorithm === 'historiography' ? 'Citation history · source articles' : coupling ? 'Coupling · source articles' : 'Co-citation · cited works';
+  const banner = document.querySelector('.method-bar strong'), bannerText = info?.generic ? info.title : (info?.semantic||info?.collaboration) ? info.title+' · '+(info.entityKind==='source'?'source articles':(info.entityKind==='country'?'countries':info.entityKind+'s')) : info?.algorithm === 'historiography' ? 'Citation history · source articles' : coupling ? 'Coupling · source articles' : 'Co-citation · cited works';
   if (banner && banner.textContent !== bannerText) banner.textContent = bannerText;
   const format = value => Number.isFinite(value) ? Number(value.toPrecision(4)) : 'preparing';
   const setting = !info ? '' : info.methodDisplayLabel ? info.methodDisplayLabel : info.algorithm === 'not_requested' ? 'Construction only · communities not requested' : info.algorithm === 'trial' ? info.trialLabel : info.algorithm === 'historiography' ? 'Citation history · k=' + info.historyCore : info.algorithm === 'sbm' ? 'Nested block model' : info.algorithm === 'infomap' ? 'Infomap · Markov time ' + format(info.markovTime) : info.algorithm === 'hypergraph' ? 'Hypergraph · ' + info.objective : 'Leiden · CPM ' + format(info.resolution) + (info.automatic ? ' · Auto' : '');
-  const counts = info ? info.shown + '/' + info.total + ((info.semantic||info.collaboration)?' '+(info.entityKind==='source'?'sources':(info.entityKind==='country'?'countries':info.entityKind+'s'))+' shown':coupling ? ' sources shown' : ' works shown') + (info.hideUnlinked ? ' · unlinked hidden' : '') + (info.minimumClusterSize > 1 ? ' · clusters ≥' + info.minimumClusterSize + ' '+(info.entityKind==='country'?'countries':info.entityKind?info.entityKind+'s':'works') : '') + (info.hiddenClusters ? ' · ' + info.hiddenClusters + ' groups hidden' : '') : stats;
+  const counts = info ? info.shown + '/' + info.total + (info.generic?' '+info.generic+' shown':(info.semantic||info.collaboration)?' '+(info.entityKind==='source'?'sources':(info.entityKind==='country'?'countries':info.entityKind+'s'))+' shown':coupling ? ' sources shown' : ' works shown') + (info.hideUnlinked ? ' · unlinked hidden' : '') + (info.minimumClusterSize > 1 ? ' · clusters ≥' + info.minimumClusterSize + ' '+(info.entityKind==='country'?'countries':info.entityKind?info.entityKind+'s':'works') : '') + (info.hiddenClusters ? ' · ' + info.hiddenClusters + ' groups hidden' : '') : stats;
   const next = visibleStatus ? /analysis failed|could not finish|not completed/i.test(visibleStatus) ? 'Analysis did not finish' : 'Updating this map…' : setting + ' · ' + counts + (info?.extensionLabel ? ' · ' + info.extensionLabel : '');
   if (context.textContent !== next) context.textContent = next;
   if (context.title !== stats) context.title = stats;
@@ -262,6 +276,7 @@
   show,
   showAutomatic(id){if(startupToolChoice!==null){const selected=startupToolChoice;startupToolChoice=null;show(selected);return;}show(id);},
   addTool(id, title) { addPanel(id, title); return entries.get(id).body; },
+  setPanelAnchor(id,anchor,{alignRight=false,returnFocus}={}){const entry=entries.get(id);if(!entry)return;Object.assign(entry,{anchor,alignRight,returnFocus});fitPanel();},
   selected(key) { selectionIntent = {key, keyboard: performance.now() - keyboardActivation < 5000}; keyboardActivation = -Infinity; schedule(); },
   reveal(node) { for (const [id, entry] of entries) if (entry.panel.contains(node)) { show(id); for (let ancestor = node; ancestor && ancestor !== entry.body; ancestor = ancestor.parentElement) if (ancestor.tagName === 'DETAILS') ancestor.open = true; return; } },
   placeCoupling(node) { move(node, networkSettings); },

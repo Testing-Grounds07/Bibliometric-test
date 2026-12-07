@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 test('semantic shared canvas gates citation actions and restores captured controls/camera',()=>{
- const app=readFileSync('public/conservative-atlas/app.js','utf8');assert.match(app,/showSemantic:showSemanticCanvas/);assert.match(app,/restore:restoreSavedCanvas/);assert.match(app,/if\(\['semantic','collaboration'\].includes\(session.graph.canvasKind\)\)[^\r\n]*showSemanticCanvas\(session.graph,semanticParent\);restoreCanvas\(session\)/);
+ const app=readFileSync('public/conservative-atlas/app.js','utf8');assert.match(app,/showSemantic:showSemanticCanvas/);assert.match(app,/restore:restoreSavedCanvas/);assert.match(app,/if\(\['semantic','collaboration'\].includes\(session.graph.canvasKind\)\)[^\r\n]*showSemanticCanvas\(session.graph,semanticParent,\{preserveLayout:true\}\);restoreCanvas\(session\)/);
  assert.match(app,/if\(graph.trial\|\|isEntityMap\(\)\|\|graph.temporalSelection\)return/);assert.match(app,/if\(!isCoupling\(\)&&!isEntityMap\(\)&&!graph.temporalSelection&&!graph.trial\)action\(dialog,'Explore subclusters'/);assert.match(app,/if\(!isEntityMap\(\)&&!graph.temporalSelection\)action\(dialog,'Explode cluster combinations'/);
  assert.match(app,/for\(const id of \['clusteringMethod','networkModel','modelResolution','threshold'\]\)\$\(id\).disabled=true/);assert.match(app,/canvasMode\(isCoupling\(\)\)/);
  assert.match(app,/isEntityMap\(\)&&\(graph.entityKind==='source'\|\|graph.collaboration\)\?edge.strength/);assert.match(app,/graph.entityKind==='source'\)themePanel\(detail/);

@@ -102,8 +102,9 @@ test('actual model and algorithm handlers select the prescribed Python Auto star
  const setter=body.match(/setNetworkModel:model=>(rebuild\(.*?\)),drill,/)[1];env.model='pairwise';env.packet.settings={method:'cocitation',algorithm:'leiden',networkModel:'higher-order',seed:7,trials:2,resolution:.02};await vm.runInContext(setter,env);assert.equal(calls.at(-1)[2].settings.seed,42);assert.equal(calls.at(-1)[2].settings.trials,10);
 });
 
-test('actual retained field-free adjustment reaches the ngraph solver without Python dispatch',async()=>{
+test('actual retained field-free adjustment reaches the ngraph solver without Python dispatch',async t=>{
  const engineAdapter=process.env.BNR_ENGINE_ROOT?pathToFileURL(path.join(process.env.BNR_ENGINE_ROOT,'src/bnr/native/adapter.mjs')).href:new URL('../../engine/src/bnr/native/adapter.mjs',import.meta.url).href;
+ if(!fs.existsSync(new URL(engineAdapter))){t.skip('engine adapter not found; set BNR_ENGINE_ROOT');return;}
  const {executeNative,legacySettings}=await import(engineAdapter);
  const saved={method:'cocitation',algorithm:'leiden',networkModel:'pairwise',resolution:.02,seed:42,trials:2},settings=updatedAnalysisSettings(saved,{support:1}),calls=[];
  const body=fs.readFileSync('scripts/multiuser/computations.mjs','utf8'),graph={method:'cocitation',networkModel:'pairwise',order:2,nodes:['a','b','c'].map(id=>({id,frequency:2,articles:['s1','s2']})),links:[{source:'a',target:'b',strength:2,articles:['s1','s2']},{source:'b',target:'c',strength:1,articles:['s2']}]};
