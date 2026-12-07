@@ -68,7 +68,7 @@ function harness(){
  const resultLabel=new Element('original label'),resultTabs=new Element('original tabs'),resultPage=new Element('original view');
  const installed=[],restored=[],persisted=[],messages=[],statuses=[];
  let active=state.project;
- const context={state,body,resultLabel,resultTabs,remote:{},views:new Map([['results',resultPage],['analyze',new Element()]]),clone:structuredClone,JSON,Error,crypto:{randomUUID:()=> 'fixture-request'},
+ const context={state,body,resultLabel,resultTabs,remote:{},snapshotTransfer:null,AbortController,views:new Map([['results',resultPage],['analyze',new Element()]]),clone:structuredClone,JSON,Error,crypto:{randomUUID:()=> 'fixture-request'},
   context:()=>({project:state.project.id,generation:state.generation}),currentProject:()=>active,
   guard:ctx=>{if(active.id!==ctx.project||ctx.generation!==state.generation)throw Error('The selected project changed.');},
   node:(tag,text)=>new Element(text),button:(label,callback)=>Object.assign(new Element(label),{callback}),field:()=>new Element(),
@@ -151,7 +151,7 @@ test('reopening the first non-network result preserves studyView without a prior
  const saved={resultId:'a'.repeat(64),step:'overview',run:0,view:'table'},patches=[];
  const detail={project:{id:'project-a',name:'A',role:'editor'},workspace:{revision:4,evidenceId:'evidence-a',studyView:saved},evidence:[],findings:[]};
  const input=()=>({value:'',textContent:''});
- const c={projectGeneration:0,requestGeneration:0,remote:{},restoring:false,project:null,projectName:input(),projectSelect:input(),revision:0,controls:new Element(),packet:null,readOnly:false,workspaceExtras:{},evidenceId:null,preset:input(),threshold:input(),support:input(),order:input(),manualResolution:'auto',busySaving:false,pendingSave:false,
+ const c={projectGeneration:0,requestGeneration:0,remote:{},snapshotTransfer:null,restoring:false,project:null,projectName:input(),projectSelect:input(),revision:0,controls:new Element(),packet:null,readOnly:false,workspaceExtras:{},evidenceId:null,preset:input(),threshold:input(),support:input(),order:input(),manualResolution:'auto',busySaving:false,pendingSave:false,
   api:async(path,method,value)=>{if(method==='PATCH'){patches.push({path,value:structuredClone(value)});return {revision:5};}return detail;},refreshHistory:async()=>detail,captureDisplay:()=>({view:'network',query:'previous canvas'}),setChip(){},message(){},errorMessage:e=>e.message,
   document:{querySelector:()=>null},CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail;}},
   window:{atlasWorkspaceShell:{refresh(){}},ATLAS_HISTORY:{deactivate(){}},atlasSharedCanvas:{graph:()=>({}),installCorpus(){}},dispatchEvent(){}},openResult:async()=>{throw Error('No native result should be opened');},openSnapshot:async()=>{throw Error('No snapshot should be opened');},restoreDisplay(){},setTimeout};
@@ -203,7 +203,7 @@ test('a rejected second run does not clear the first run ownership or status',as
 test('native and typed-network display snapshots remain separately bound during autosave',async()=>{
  const multiuser=readFileSync(new URL('../public/conservative-atlas/multiuser-workspace.js',import.meta.url),'utf8'),patches=[];
  const nativeDisplay={controls:{query:{value:'native query'}},threeDCamera:{zoom:2}},typedDisplay={controls:{query:{value:'typed query'}},threeDCamera:{zoom:9}};
- const c={project:{id:'project-a'},packet:{id:'native-result'},workspaceExtras:{canvasResultId:'native-result',canvasDisplay:nativeDisplay,studyView:{resultId:'typed-result',step:'fit',run:0,view:'network'}},restoring:false,busySaving:false,pendingSave:false,revision:7,evidenceId:'frozen-evidence',captureDisplay:()=>typedDisplay,message(){},errorMessage:e=>e.message,window:{atlasSharedCanvas:{graph:()=>({_resultId:'typed-result'})}},api:async(path,method,value)=>{patches.push(structuredClone(value));return {revision:8};},setTimeout};
+ const c={project:{id:'project-a'},packet:{id:'native-result'},snapshotTransfer:null,readOnly:false,workspaceExtras:{canvasResultId:'native-result',canvasDisplay:nativeDisplay,studyView:{resultId:'typed-result',step:'fit',run:0,view:'network'}},restoring:false,busySaving:false,pendingSave:false,revision:7,evidenceId:'frozen-evidence',captureDisplay:()=>typedDisplay,message(){},errorMessage:e=>e.message,window:{atlasSharedCanvas:{graph:()=>({_resultId:'typed-result'})}},api:async(path,method,value)=>{patches.push(structuredClone(value));return {revision:8};},setTimeout};
  vm.createContext(c);vm.runInContext(production('saveWorkspace',multiuser),c);await c.saveWorkspace();
  assert.equal(patches[0].state.resultId,'native-result');assert.deepEqual(patches[0].state.display,nativeDisplay);assert.deepEqual(patches[0].state.studyView.display,typedDisplay);assert.deepEqual(c.workspaceExtras.canvasDisplay,nativeDisplay);
 });
@@ -251,9 +251,14 @@ test('a delayed continuation adjustment cannot open over a newly selected result
  parent.resolve({resultId:'parent-a',checksum:'checksum-a',bindings:{prior:'old-fit'}});await pending;
  assert.equal(h.context.drawer.open,false);assert.deepEqual(setups,[]);assert.equal(h.state.selected.resultId,'result-b');
 });
+// openSnapshot loads saved views through the chunked transport module (covered by its own
+// tests). These race tests concern navigation ownership, so the extracted production opener
+// gets a stand-in module whose loader reads the whole saved view through the same api seam.
+function openerSource(name,body){const code=production(name,body),dynamic="await import('./snapshot-parts.js')";if(name!=='openSnapshot')return code;assert(code.includes(dynamic),'openSnapshot no longer loads snapshot-parts.js');return code.replace(dynamic,'await snapshotPartsModule()');}
+const snapshotPartsModule=async()=>({loadSnapshotParts:async({findingId,request,assertCurrent})=>{const saved=await request('/snapshots/'+findingId);assertCurrent();return saved;}});
 function markerHarness(){
  const h=harness(),listeners=new Map(),opened=[],legacy=[];
- Object.assign(h.context,{project:{id:'project-a'},remote:{},restoring:false,requestGeneration:0,workspaceExtras:{},packet:null,readOnly:false,URLSearchParams,findingName:{value:''},notes:{value:''},setChip(){},saveWorkspace:async()=>{},install:async()=>assert.fail('A unified marker must not enter the native graph installer'),CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail;}}});
+ Object.assign(h.context,{snapshotPartsModule,project:{id:'project-a'},remote:{},restoring:false,requestGeneration:0,workspaceExtras:{},packet:null,readOnly:false,URLSearchParams,findingName:{value:''},notes:{value:''},setChip(){},saveWorkspace:async()=>{},install:async()=>assert.fail('A unified marker must not enter the native graph installer'),CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail;}}});
  h.context.projects.studyState=()=>({view:h.context.workspaceExtras.studyView||null});h.context.window.ATLAS_STARTUP_NAVIGATION={saved(){}};
  h.context.window.addEventListener=(type,callback)=>listeners.set(type,callback);h.context.window.dispatchEvent=event=>listeners.get(event.type)?.(event);
  h.context.window.atlasSharedCanvas.installSavedSnapshot=async(...value)=>legacy.push(value);
@@ -263,7 +268,7 @@ function markerHarness(){
 }
 test('typed finding marker opens its exact retained view and a later legacy finding clears it',async()=>{
  const h=markerHarness(),multiuser=readFileSync(new URL('../public/conservative-atlas/multiuser-workspace.js',import.meta.url),'utf8');
- vm.runInContext(production('openSnapshot',multiuser),h.context);
+ vm.runInContext(openerSource('openSnapshot',multiuser),h.context);
  const savedView={resultId:'typed-result',step:'saved-step',run:2,layer:1,view:'chart',display:{threeDCamera:{zoom:3}}};
  h.context.api=async route=>route.endsWith('/typed-finding')?{analysis:{project_id:'project-a',name:'Typed finding',view_state:{findings:'Typed notes'}},packet:{id:'typed-result',backend:'unified-bnr'},display:{studyView:savedView}}:{analysis:{project_id:'project-a',name:'Legacy finding',view_state:{findings:'Legacy notes'}},legacy:true,snapshot:{graph:{id:'legacy'}},packet:null};
  await h.context.openSnapshot('typed-finding');
@@ -287,7 +292,7 @@ test('the actual computation result reader recognizes unified and portable marke
  }
 });
 for(const operation of ['openResult','openSnapshot'])test(`a stale ${operation} marker cannot delegate after another selection during refresh`,async()=>{
- const h=markerHarness(),multiuser=readFileSync(new URL('../public/conservative-atlas/multiuser-workspace.js',import.meta.url),'utf8'),refresh=deferred(),started=deferred();vm.runInContext(production(operation,multiuser),h.context);
+ const h=markerHarness(),multiuser=readFileSync(new URL('../public/conservative-atlas/multiuser-workspace.js',import.meta.url),'utf8'),refresh=deferred(),started=deferred();vm.runInContext(openerSource(operation,multiuser),h.context);
  h.context.api=async()=>operation==='openResult'?{id:'stale-a',backend:'unified-bnr'}:{analysis:{project_id:'project-a',name:'A',view_state:{findings:''}},packet:{id:'stale-a',backend:'unified-bnr'},display:{studyView:{step:'fit',run:0,view:'chart'}}};
  h.context.window.ATLAS_STUDY.refresh=()=>{started.resolve();return refresh.promise;};
  const pending=h.context[operation]('stale-a');await started.promise;
@@ -377,10 +382,19 @@ test('a successful delegated typed opener persists its own Results navigation',a
 
 test('a delayed finding response cannot open after the user navigates away',async()=>{
  const h=markerHarness(),multiuser=readFileSync(new URL('../public/conservative-atlas/multiuser-workspace.js',import.meta.url),'utf8'),response=deferred();enableNavigation(h);
- vm.runInContext(production('openSnapshot',multiuser),h.context);h.context.api=()=>response.promise;
+ vm.runInContext(openerSource('openSnapshot',multiuser),h.context);h.context.api=()=>response.promise;
  const pending=h.context.openSnapshot('saved-finding');h.context.go('analyze');
- response.resolve({analysis:{project_id:'project-a',name:'Finding A',view_state:{findings:''}},packet:{id:'typed-a',backend:'unified-bnr'},display:{studyView:{step:'fit',view:'table'}}});await pending;
+ response.resolve({analysis:{project_id:'project-a',name:'Finding A',view_state:{findings:''}},packet:{id:'typed-a',backend:'unified-bnr'},display:{studyView:{step:'fit',view:'table'}}});
+ // A superseded open stops explicitly, so link routing never reports it as restored.
+ await assert.rejects(pending,{name:'AbortError'});
  assert.equal(h.opened.length,0);assert.equal(h.state.page,'analyze');assert.equal(h.context.workspaceExtras.studyView,undefined);
+});
+test('a saved finding superseded by navigation is not reported as an error in the findings list',async()=>{
+ const h=harness();h.load('openSavedFinding');h.load('findingRow');
+ h.context.projects.openSnapshot=async()=>{throw Object.assign(Error('Map navigation changed. The incomplete view was not installed.'),{name:'AbortError'});};
+ await h.context.findingRow({id:'finding-a',name:'A'}).childNodes.at(-1).callback();assert.deepEqual(h.messages,[]);
+ h.context.projects.openSnapshot=async()=>{throw Error('Saved map is unavailable');};
+ await h.context.findingRow({id:'finding-a',name:'A'}).childNodes.at(-1).callback();assert.deepEqual(h.messages,[['Saved map is unavailable',true]]);
 });
 
 test('a saved native history finishing preparation cannot override later navigation',async()=>{
