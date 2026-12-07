@@ -62,7 +62,13 @@ test('imported citation-history and text-theme views open with the empty display
  assert.deepEqual(history.historyView,historyView().historyView);assert.equal(history.state.method,'historiography');assert.equal(history.state.view,'network');assert.equal(history.hideUnlinked,false);
  const theme=completeLegacySnapshot({},themeView());
  assert.equal(theme.state.method,'semantic');assert.equal(theme.state.name,'waller-backward-text-themes');assert.equal(theme.state.width,980);assert.equal(theme.hideUnlinked,true);assert.equal(theme.themeVisibility,true);
- assert.deepEqual(theme.reference.texts,{});assert.deepEqual(theme.reference.graph,themeView().reference.graph);assert.deepEqual(theme.reference.historyView,{zoom:1});
+ assert.deepEqual(theme.reference.texts,{});assert.deepEqual(theme.reference.graph,themeView().reference.graph);
+ // The stored Waller theme view's parent is a citation-history view over a different paper
+ // collection: it is left out (it is its own saved finding) rather than failing the whole view.
+ const foreign=themeView();foreign.reference.evidenceCorpusId='other';foreign.reference.graph={...foreign.reference.graph,sourceCorpusId:'other'};
+ const opened=completeLegacySnapshot({},foreign);assert.equal(opened.reference,null);assert.equal(foreign.reference.evidenceCorpusId,'other');
+ assert.throws(()=>prepareCanvasSnapshot({...opened,reference:completeLegacySnapshot({},foreign.reference)},{corpusId:'c'}),/different corpora/);
+ prepareCanvasSnapshot(opened,{corpusId:'c'});assert.deepEqual(theme.reference.historyView,{zoom:1});
 });
 
 test('legacy coupling and direct-citation networks open on the display canvas under their own method',()=>{

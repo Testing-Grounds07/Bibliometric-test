@@ -94,7 +94,12 @@ function completeWorkspaceSnapshot(analysis,snapshot,kind){
  const state=history?{method:'historiography',name:'citation-history',selected:null,selectedEdge:null,zoom:1,tx:0,ty:0,view:'network'}
   :{name:'semantic-'+(snapshot.graph.semantic?.kind||'themes'),method:'cocitation',selected:null,selectedEdge:null,zoom:1,tx:0,ty:0,view:'network',drag:null,moved:false,width:980,height:700,hover:null};
  const flags={hideUnlinked:!history,minimumClusterSize:1,hiddenClusters:[],filteredClusters:null,pinnedCluster:null,includeConnected:false,activeBundle:null,expanded:false};
- const reference=record(snapshot.reference)?completeLegacySnapshot(analysis,snapshot.reference):snapshot.reference;
+ // An imported parent view built over a different paper collection cannot open with this
+ // view's evidence (the loader rejects mixed corpora). It is not drawn here; the parent stays
+ // its own saved finding (e.g. graph.textStudy.parentFindingId) and the stored record is unchanged.
+ const corpus=snapshot.evidenceCorpusId||snapshot.graph.sourceCorpusId,parent=snapshot.reference;
+ const foreign=record(parent)&&!!corpus&&[parent.evidenceCorpusId,parent.graph?.sourceCorpusId].some(id=>id&&id!==corpus);
+ const reference=foreign?null:record(parent)?completeLegacySnapshot(analysis,parent):parent;
  const completed={...flags,...snapshot,state:{...state,...(record(snapshot.state)?snapshot.state:{})},controls:record(snapshot.controls)?snapshot.controls:{},texts:record(snapshot.texts)?snapshot.texts:{}};
  if(reference!==undefined)completed.reference=reference;
  return completed;
